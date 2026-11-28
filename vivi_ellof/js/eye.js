@@ -5,8 +5,11 @@
 
 export function buildEye(THREE, tex, Q = {}) {
   const T = THREE.TSL;
-  const { uv, vec2, vec3, float, texture, uniform, length, atan, smoothstep, mix, max, abs, mod, PI, positionLocal,
+  const { uv, vec2, vec3, float, texture, uniform, length, atan, smoothstep: smoothstepGPU, mix, max, abs, mod, PI, positionLocal,
     positionWorld, mx_noise_float, bumpMap, asin, clamp, normalize, fract, pow } = T;
+  /* smoothstep с перевёрнутыми краями (a > b) в GLSL и WGSL не определён: на части видеокарт
+     он возвращает мусор. Своя версия работает в обе стороны */
+  const smoothstep = (a, b, x) => { const A = T.float(a), t = T.clamp(T.float(x).sub(A).div(T.float(b).sub(A)), 0, 1); return t.mul(t).mul(T.float(3).sub(t.mul(2))); };
 
   const root = new THREE.Group();
   const eyeball = new THREE.Group();

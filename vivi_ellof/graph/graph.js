@@ -11,8 +11,11 @@
 import * as THREE from '../vendor/three-webgpu.min.js';
 
 const T = THREE.TSL;
-const { vec2, vec3, vec4, float, uniform, sin, fract, abs, smoothstep, length, mix, time, uv,
+const { vec2, vec3, vec4, float, uniform, sin, fract, abs, smoothstep: smoothstepGPU, length, mix, time, uv,
   positionLocal, positionWorld, cameraPosition, attribute, instancedBufferAttribute, max } = T;
+/* smoothstep с перевёрнутыми краями (a > b) в GLSL и WGSL не определён: на части видеокарт
+   он возвращает мусор. Своя версия работает в обе стороны */
+const smoothstep = (a, b, x) => { const A = T.float(a), t = T.clamp(T.float(x).sub(A).div(T.float(b).sub(A)), 0, 1); return t.mul(t).mul(T.float(3).sub(t.mul(2))); };
 
 const TXT = {
   ru: { hint: 'веди курсор к краю, чтобы повернуться / esc: назад', enter: 'войти', closed: 'доступ закрыт', damaged: 'фрагмент повреждён',
@@ -34,12 +37,13 @@ const KEYS = [
   { id: 'anomaly', sector: 4, label: { ru: 'Аномалия', en: 'Anomaly' }, text: { ru: '', en: '' } }
 ];
 
-/* сектора памяти: направление центра и цвет */
+/* области памяти Архитектора поделены по персонажам (решение автора 28.11):
+   у него общие воспоминания с Виви, потому что её сознание скопировано в него */
 const SECTORS = [
-  { name: 'vivi', col: [1.0, 0.62, 0.32], w: 1.2 },      /* копия Виви: тёплый янтарь */
-  { name: 'people', col: [0.95, 0.45, 0.72], w: 1.0 },   /* фрагменты людей: пыльная роза */
-  { name: 'lab', col: [0.3, 0.85, 0.9], w: 1.0 },        /* лаборатория: холодный бирюзовый */
-  { name: 'worlds', col: [0.62, 0.5, 1.0], w: 1.1 },     /* миры: лиловый */
+  { name: 'vivi', col: [1.0, 0.62, 0.32], w: 1.2 },      /* Виви: тёплый янтарь */
+  { name: 'him', col: [0.95, 0.45, 0.72], w: 1.0 },      /* человек, которого она любила: пыльная роза */
+  { name: 'team', col: [0.3, 0.85, 0.9], w: 1.0 },       /* команда лаборатории: холодный бирюзовый */
+  { name: 'architect', col: [0.62, 0.5, 1.0], w: 1.1 },  /* сам Архитектор: лиловый */
   { name: 'anomaly', col: [1.0, 0.22, 0.25], w: 0.35 },  /* аномалии: красный */
   { name: 'protocol', col: [0.8, 0.86, 0.95], w: 0.7 }   /* протокол: бледный, разбросан везде */
 ];
@@ -644,6 +648,11 @@ export async function mount(opts) {
     if (scene.backgroundRotation) scene.backgroundRotation.y += dt * 0.0015;
     pipe.render();
   });
+
+  /* вернулись из воспоминания: взгляд сразу на его точку */
+  const from = new URLSearchParams(location.search).get('from');
+  const fi = keyObjs.findIndex((o) => o.k.id === from);
+  if (fi >= 0) { const d = keyObjs[fi].pos.clone().normalize(); yaw = Math.atan2(d.x, -d.z); pitch = Math.asin(d.y); }
 
   window.__graph = { N, NE, keys: keyObjs.length,
     keyScreen: (i) => { tmp.copy(keyObjs[i].pos).project(cam); return [(tmp.x + 1) / 2 * innerWidth, (1 - tmp.y) / 2 * innerHeight, tmp.z]; },

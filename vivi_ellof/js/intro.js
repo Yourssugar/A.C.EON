@@ -13,8 +13,11 @@
 export function makeIntro(THREE, atlasInfo, uRes, uCell, tx) {
   tx = tx || {};
   const T = THREE.TSL;
-  const { vec2, vec3, float, floor, fract, texture, uniform, screenUV, hash, length, smoothstep, mix, max,
+  const { vec2, vec3, float, floor, fract, texture, uniform, screenUV, hash, length, smoothstep: smoothstepGPU, mix, max,
     abs, atan, sin, pow, exp, step, select, clamp, time, PI, mod, dot, min } = T;
+  /* smoothstep с перевёрнутыми краями (a > b) в GLSL и WGSL не определён: на части видеокарт
+     он возвращает мусор. Своя версия работает в обе стороны */
+  const smoothstep = (a, b, x) => { const A = T.float(a), t = T.clamp(T.float(x).sub(A).div(T.float(b).sub(A)), 0, 1); return t.mul(t).mul(T.float(3).sub(t.mul(2))); };
   const { tex: atlas, N } = atlasInfo;
   const ND = 16, EDGE_S = 17, EDGE_H = 18, EDGE_B = 19, DIG0 = 20;
 

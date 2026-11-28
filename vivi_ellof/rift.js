@@ -10,22 +10,25 @@
    Модули: js/eye.js (глаз), js/gaze.js (движение глаза), js/lab.js (лаборатория), js/ascii.js (символы). */
 /* у модулей версия в адресе: после обновления на GitHub Pages браузер не смешает старые и новые файлы */
 import * as THREE from './vendor/three-webgpu.min.js';
-import { buildEye } from './js/eye.js?v=20261128c';
-import { createGaze } from './js/gaze.js?v=20261128c';
-import { buildLab, FLOOR } from './js/lab.js?v=20261128c';
-import { buildItems } from './js/items.js?v=20261128c';
-import { buildRoom, buildLights, ROOM } from './js/room.js?v=20261128c';
-import { buildDecor } from './js/decor.js?v=20261128c';
-import { createVoice } from './js/voice.js?v=20261128c';
-import { createStream } from './js/stream.js?v=20261128c';
-import { buildProps, PROP_NAMES } from './js/props.js?v=20261128c';
-import { createQuest } from './js/quest.js?v=20261128c';
-import { makeAscii, atlasTexture } from './js/ascii.js?v=20261128c';
-import { makeIntro } from './js/intro.js?v=20261128c';
-import { makeTerminal } from './js/terminal.js?v=20261128c';
+import { buildEye } from './js/eye.js?v=20261128d';
+import { createGaze } from './js/gaze.js?v=20261128d';
+import { buildLab, FLOOR } from './js/lab.js?v=20261128d';
+import { buildItems } from './js/items.js?v=20261128d';
+import { buildRoom, buildLights, ROOM } from './js/room.js?v=20261128d';
+import { buildDecor } from './js/decor.js?v=20261128d';
+import { createVoice } from './js/voice.js?v=20261128d';
+import { createStream } from './js/stream.js?v=20261128d';
+import { buildProps, PROP_NAMES } from './js/props.js?v=20261128d';
+import { createQuest } from './js/quest.js?v=20261128d';
+import { makeAscii, atlasTexture } from './js/ascii.js?v=20261128d';
+import { makeIntro } from './js/intro.js?v=20261128d';
+import { makeTerminal } from './js/terminal.js?v=20261128d';
 
-const { positionLocal, time, sin, cos, vec2, vec3, float, instanceIndex, pass, screenUV, length, smoothstep,
+const { positionLocal, time, sin, cos, vec2, vec3, float, instanceIndex, pass, screenUV, length, smoothstep: smoothstepGPU,
   mrt, output, convertToTexture, mx_noise_float, positionWorld, normalView, abs, vec4, mix, uniform } = THREE.TSL;
+/* smoothstep с перевёрнутыми краями (a > b) в GLSL и WGSL не определён: на части видеокарт
+   он возвращает мусор. Своя версия работает в обе стороны */
+const smoothstep = (a, b, x) => { const A = THREE.TSL.float(a), t = THREE.TSL.clamp(THREE.TSL.float(x).sub(A).div(THREE.TSL.float(b).sub(A)), 0, 1); return t.mul(t).mul(THREE.TSL.float(3).sub(t.mul(2))); };
 const BASE = new URL('./', import.meta.url);
 
 const TXT = {
@@ -198,7 +201,7 @@ export async function mount(opts = {}) {
   /* звук тоже сразу: трек продолжается без паузы, искажения нарастают плавно */
   let sound = startSound(opts.audio || null);
   /* голос Архитектора: фразы из vivi_ellof/voice/ (список в voice.json), пока файлов нет, молчит */
-  const voice = createVoice(BASE, '20261128c');
+  const voice = createVoice(BASE, '20261128d');
   voice.attach(sound);
   const vs = { mode: '', patrolT: 30, pupil: false, modem: false };
 

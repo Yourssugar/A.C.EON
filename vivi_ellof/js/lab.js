@@ -8,8 +8,11 @@ export const CHAIR = { x: -1.2, z: 6.2 };
 
 export function buildLab(THREE, tex, Q = {}) {
   const T = THREE.TSL;
-  const { uv, vec2, vec3, float, texture, mrt, positionWorld, mx_fractal_noise_float, smoothstep, length, mix,
+  const { uv, vec2, vec3, float, texture, mrt, positionWorld, mx_fractal_noise_float, smoothstep: smoothstepGPU, length, mix,
     time, bumpMap, sin, uniform, normalView, abs } = T;
+  /* smoothstep с перевёрнутыми краями (a > b) в GLSL и WGSL не определён: на части видеокарт
+     он возвращает мусор. Своя версия работает в обе стороны */
+  const smoothstep = (a, b, x) => { const A = T.float(a), t = T.clamp(T.float(x).sub(A).div(T.float(b).sub(A)), 0, 1); return t.mul(t).mul(T.float(3).sub(t.mul(2))); };
   const root = new THREE.Group();
 
   /* ---------- ядро: масса ткани вокруг глаза ---------- */

@@ -31,8 +31,11 @@ export function atlasTexture(THREE) {
 
 export function makeAscii(THREE, { col, mask, depth, atlasInfo, glyphs }) {
   const T = THREE.TSL;
-  const { vec2, vec3, vec4, float, floor, fract, texture, uniform, screenUV, hash, dot, length, smoothstep, mix,
+  const { vec2, vec3, vec4, float, floor, fract, texture, uniform, screenUV, hash, dot, length, smoothstep: smoothstepGPU, mix,
     max, min, step, atan, PI, select, time, perspectiveDepthToViewZ, normalize, clamp } = T;
+  /* smoothstep с перевёрнутыми краями (a > b) в GLSL и WGSL не определён: на части видеокарт
+     он возвращает мусор. Своя версия работает в обе стороны */
+  const smoothstep = (a, b, x) => { const A = T.float(a), t = T.clamp(T.float(x).sub(A).div(T.float(b).sub(A)), 0, 1); return t.mul(t).mul(T.float(3).sub(t.mul(2))); };
 
   const { tex: atlas, N } = atlasInfo || atlasTexture(THREE);
   const ND = DENSE.length;

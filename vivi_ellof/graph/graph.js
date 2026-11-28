@@ -557,10 +557,17 @@ export async function mount(opts) {
   let zoom = 0, focus = null, focusK = 0, touch = false;
   const camPos = new THREE.Vector3(), look = new THREE.Vector3(), tmp = new THREE.Vector3();
   let downAt = 0, downX = 0, downY = 0;
-  cv.addEventListener('pointerdown', (e) => { drag = true; touch = e.pointerType === 'touch'; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); downAt = performance.now(); downX = e.clientX; downY = e.clientY; });
+  let downHit = null;
+  cv.addEventListener('pointerdown', (e) => {
+    drag = true; touch = e.pointerType === 'touch'; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); downAt = performance.now(); downX = e.clientX; downY = e.clientY;
+    /* что под курсором в момент нажатия (на телефоне до касания курсора нет вовсе) */
+    mx = e.clientX; my = e.clientY; has = true; downHit = pick();
+  });
   addEventListener('pointerup', (e) => {
     drag = false;
-    if (performance.now() - downAt < 300 && Math.hypot(e.clientX - downX, e.clientY - downY) < 6) click();
+    if (performance.now() - downAt < 450 && Math.hypot(e.clientX - downX, e.clientY - downY) < 8) click(downHit);
+    downHit = null;
+    if (touch) has = false;
   });
   addEventListener('pointermove', (e) => {
     has = e.pointerType !== 'touch'; mx = e.clientX; my = e.clientY; idle = 0;
@@ -587,8 +594,9 @@ export async function mount(opts) {
     });
     return best;
   }
-  function click() {
-    if (hovered) openCard(hovered);
+  function click(hit) {
+    hit = hit || hovered;
+    if (hit) openCard(hit);
     else if (focus) unfocus();
   }
   function openCard(o) {
@@ -638,7 +646,8 @@ export async function mount(opts) {
     cam.position.copy(camPos);
     cam.lookAt(tmp.copy(camPos).add(look));
 
-    hovered = drag ? null : pick();
+    /* пока кнопка нажата, но мышь не сдвинулась, это ещё клик, а не перетаскивание: точку под курсором не теряем */
+    hovered = drag && Math.hypot(mx - downX, my - downY) > 6 ? null : pick();
     cv.style.cursor = hovered ? 'pointer' : drag ? 'grabbing' : 'grab';
     keyObjs.forEach((o) => {
       const on = o === hovered || o === focus;

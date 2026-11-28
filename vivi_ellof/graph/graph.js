@@ -99,8 +99,9 @@ export async function mount(opts) {
   const cell = 10, grid = new Map();
   const key = (x, y, z) => ((Math.floor(x / cell) + 64) * 131 + (Math.floor(y / cell) + 64)) * 131 + (Math.floor(z / cell) + 64);
   for (let i = 0; i < N; i++) { const k = key(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); (grid.get(k) || grid.set(k, []).get(k)).push(i); }
-  const near = (i, rad, max) => {
-    const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], out = [];
+  const near = (i, rad, max) => nearAt(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], rad, max, i);
+  const nearAt = (x, y, z, rad, max, i) => {
+    const out = [];
     const r = Math.ceil(rad / cell);
     for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) for (let c = -r; c <= r; c++) {
       const list = grid.get(key(x + a * cell, y + b * cell, z + c * cell)); if (!list) continue;
@@ -118,6 +119,20 @@ export async function mount(opts) {
   const NE = E.length / 2;
 
   /* ---------- дрейф: одна функция для точек и концов нитей ---------- */
+  /* ---------- общие часы и волны ----------
+     uNow: секунды с начала, одни для шейдеров и JS (рождения, новые связи, молнии).
+     Две волны: от точки удара расходится светящаяся сферическая оболочка. */
+  const t0 = performance.now();
+  const uNow = uniform(0);
+  const W = [0, 1].map(() => ({ c: uniform(new THREE.Vector3(0, 0, 0)), t: uniform(-100), col: uniform(new THREE.Color(1, 1, 1)) }));
+  const wave = (wp) => W.reduce((acc, w) => {
+    const age = uNow.sub(w.t);
+    const shell = smoothstep(5, 0, abs(length(wp.sub(w.c)).sub(age.mul(38))));
+    return acc.add(w.col.mul(shell.mul(T.exp(age.mul(-0.55))).mul(age.greaterThan(0).select(float(1), float(0)))));
+  }, vec3(0, 0, 0));
+  let waveSlot = 0;
+  const fireWave = (v, col) => { const w = W[waveSlot++ % 2]; w.c.value.copy(v); w.t.value = uNow.value; w.col.value.setRGB(col[0], col[1], col[2]); };
+
   const drift = (p) => vec3(
     sin(time.mul(0.13).add(p.y.mul(0.07)).add(p.z.mul(0.05))),
     sin(time.mul(0.11).add(p.z.mul(0.06)).add(p.x.mul(0.04))),
@@ -155,8 +170,10 @@ export async function mount(opts) {
     m.positionNode = wp;
     /* мерцание: у каждой точки своя частота */
     const tw = sin(time.mul(c0.w.mul(9).add(0.6)).add(p0.x.mul(1.7))).mul(0.25).add(0.85);
-    m.scaleNode = c0.w.mul(tw);
-    m.colorNode = vec3(c0.x, c0.y, c0.z).mul(1.6);
+    /* центры иногда вспыхивают */
+    const flare = c0.w.greaterThan(0.45).select(T.pow(max(sin(time.mul(0.35).add(p0.y.mul(0.9))), 0), 40).mul(3), float(0));
+    m.scaleNode = c0.w.mul(tw).mul(flare.mul(0.6).add(1));
+    m.colorNode = vec3(c0.x, c0.y, c0.z).mul(float(1.6).add(flare)).add(wave(wp).mul(2.2));
     m.opacityNode = T.texture(dot, uv()).a.mul(dfade(wp));
     const geo = new THREE.PlaneGeometry(1, 1);
     geo.boundingSphere = box.getBoundingSphere(new THREE.Sphere()); geo.boundingSphere.radius += 2;
@@ -193,8 +210,9 @@ export async function mount(opts) {
     const alive = smoothstep(-0.55, 0.25, sin(time.mul(lf.y).add(lf.x)));
     /* импульс: яркая точка бежит вдоль связи */
     const imp = smoothstep(0.07, 0.0, abs(fract(time.mul(lf.w).add(lf.z)).sub(et))).mul(lf.w.greaterThan(0).select(float(1), float(0)));
-    m.colorNode = attribute('ecol', 'vec3').mul(float(0.55).add(imp.mul(4)));
-    m.opacityNode = alive.mul(float(0.22).add(imp.mul(0.8))).mul(dfade(positionWorld));
+    const wv = wave(positionWorld);
+    m.colorNode = attribute('ecol', 'vec3').mul(float(0.55).add(imp.mul(4))).add(wv.mul(1.6));
+    m.opacityNode = alive.mul(float(0.22).add(imp.mul(0.8)).add(length(wv).mul(0.5))).mul(dfade(positionWorld));
     scene.add(new THREE.LineSegments(g, m));
   });
 
@@ -290,6 +308,159 @@ export async function mount(opts) {
     lm.opacityNode = float(0.22);
     const fl = new THREE.LineSegments(lg, lm); fl.frustumCulled = false; scene.add(fl);
   }
+
+  /* ---------- жизнь: рождения точек, новые и рвущиеся связи, молнии ----------
+     Всё пулами фиксированного размера: JS пишет новую запись в следующий слот кольца,
+     дальше анимацию ведёт шейдер по uNow. События чаще появляются там, куда смотрит камера. */
+  const FX = (() => {
+    const viewPoint = () => {
+      /* случайная точка в поле зрения: направление взгляда +- 35 градусов, 12-90 метров */
+      const d = look.clone().add(new THREE.Vector3(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(1.1)).normalize();
+      return d.multiplyScalar(12 + Math.pow(R(), 0.8) * 78).add(cam.position);
+    };
+    const nodeNear = (v, rad) => { const n = nearAt(v.x, v.y, v.z, rad, 1, -1); return n.length ? n[0] : -1; };
+    const NP = (i) => new THREE.Vector3(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]);
+
+    /* рождения: вспышка, точка вырастает с перелётом, живёт, гаснет */
+    const NB = 96;
+    const bPos = new THREE.InstancedBufferAttribute(new Float32Array(NB * 3), 3);
+    const bInf = new THREE.InstancedBufferAttribute(new Float32Array(NB * 4).fill(-100), 4);   /* born, life, size, sector */
+    const bCol = new THREE.InstancedBufferAttribute(new Float32Array(NB * 3), 3);
+    bPos.setUsage(THREE.DynamicDrawUsage); bInf.setUsage(THREE.DynamicDrawUsage); bCol.setUsage(THREE.DynamicDrawUsage);
+    {
+      const p0 = instancedBufferAttribute(bPos), inf = instancedBufferAttribute(bInf), bc = instancedBufferAttribute(bCol);
+      const age = uNow.sub(inf.x);
+      const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      const wp = p0.add(drift(p0));
+      m.positionNode = wp;
+      const pop = smoothstep(0, 0.25, age).mul(float(1).add(T.exp(age.mul(-6)).mul(2.5)));
+      const out = smoothstep(inf.y, inf.y.sub(2), age);
+      m.scaleNode = inf.z.mul(pop).mul(out).mul(age.greaterThan(0).select(float(1), float(0)));
+      m.colorNode = bc.mul(float(1.8).add(T.exp(age.mul(-3)).mul(8)));
+      m.opacityNode = T.texture(dot, uv()).a.mul(dfade(wp));
+      const geo = new THREE.PlaneGeometry(1, 1); geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2000);
+      const mesh = new THREE.Mesh(geo, m); mesh.count = NB; scene.add(mesh);
+    }
+    let bi = 0;
+
+    /* живые связи: растут от одного конца к другому, держатся, гаснут; или рвутся, отползая к концу */
+    const ND = 700;
+    const dPos = new THREE.BufferAttribute(new Float32Array(ND * 6), 3);
+    const dCol = new THREE.BufferAttribute(new Float32Array(ND * 6), 3);
+    const dInf = new THREE.BufferAttribute(new Float32Array(ND * 8).fill(-100), 4);   /* start, grow, life, mode */
+    const dT = new THREE.BufferAttribute(new Float32Array(ND * 2), 1);
+    for (let i = 0; i < ND; i++) dT.setX(i * 2 + 1, 1);
+    [dPos, dCol, dInf].forEach((a) => a.setUsage(THREE.DynamicDrawUsage));
+    {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', dPos); g.setAttribute('dcol', dCol); g.setAttribute('dinf', dInf); g.setAttribute('dt', dT);
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2000);
+      const m = new THREE.LineBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      m.positionNode = positionLocal.add(drift(positionLocal));
+      const inf = attribute('dinf', 'vec4'), et = attribute('dt', 'float');
+      const age = uNow.sub(inf.x);
+      const pr = T.clamp(age.div(inf.y), 0, 1);
+      const grow = inf.w.lessThan(0.5);
+      /* растущая: видна часть до pr; рвущаяся: видна часть после pr (отползает к концу) */
+      const vis = grow.select(et.lessThan(pr), et.greaterThan(pr)).select(float(1), float(0));
+      const tip = smoothstep(0.07, 0, abs(et.sub(pr))).mul(pr.lessThan(1).select(float(1), float(0)));
+      const fadeOut = grow.select(smoothstep(inf.z, inf.z.sub(1.5), age), float(1));
+      const run = smoothstep(0.06, 0, abs(fract(age.mul(0.45)).sub(et))).mul(grow.select(float(1), float(0)));
+      m.colorNode = attribute('dcol', 'vec3').mul(float(0.9).add(tip.mul(6)).add(run.mul(3)));
+      m.opacityNode = vis.mul(fadeOut).mul(float(0.35).add(tip)).mul(age.greaterThan(0).select(float(1), float(0))).mul(dfade(positionWorld));
+      scene.add(new THREE.LineSegments(g, m));
+    }
+    let di = 0;
+    const link = (a, b, col, mode, grow, life) => {
+      const k = di++ % ND;
+      dPos.setXYZ(k * 2, a.x, a.y, a.z); dPos.setXYZ(k * 2 + 1, b.x, b.y, b.z);
+      dCol.setXYZ(k * 2, col[0], col[1], col[2]); dCol.setXYZ(k * 2 + 1, col[0], col[1], col[2]);
+      for (let v = 0; v < 2; v++) dInf.setXYZW(k * 2 + v, uNow.value, grow, life, mode);
+      dPos.needsUpdate = dCol.needsUpdate = dInf.needsUpdate = true;
+    };
+
+    function birth() {
+      const v = viewPoint();
+      const n = nodeNear(v, 14); if (n < 0) return;
+      const col = sc[S[n]].col;
+      const p = NP(n).add(new THREE.Vector3(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(5));
+      const k = bi++ % NB;
+      bPos.setXYZ(k, p.x, p.y, p.z);
+      bInf.setXYZW(k, uNow.value, 8 + R() * 14, 0.18 + R() * 0.3, 0);
+      bCol.setXYZ(k, col[0], col[1], col[2]);
+      bPos.needsUpdate = bInf.needsUpdate = bCol.needsUpdate = true;
+      /* новорождённая точка тянет связи к соседям */
+      nearAt(p.x, p.y, p.z, 12, 2 + ((R() * 3) | 0), -1).forEach((j, q) => {
+        setTimeout(() => link(p, NP(j), col, 0, 0.6 + R() * 0.8, 6 + R() * 10), 250 + q * 220);
+      });
+    }
+    function rewire() {
+      /* где-то в кадре одна связь рвётся, рядом появляется новая */
+      const v = viewPoint();
+      const n = nodeNear(v, 14); if (n < 0) return;
+      const nb = near(n, 12, 4); if (nb.length < 2) return;
+      const col = sc[S[n]].col;
+      link(NP(n), NP(nb[0]), col, 1, 0.5 + R() * 0.6, 2);
+      link(NP(n), NP(nb[nb.length - 1]), col, 0, 0.7 + R() * 0.9, 5 + R() * 12);
+    }
+
+    /* молнии: ломаная с ответвлениями между двумя узлами, мигает и гаснет за доли секунды */
+    const NBolt = 4, BV = 160;
+    const bolts = Array.from({ length: NBolt }, () => {
+      const pos = new THREE.BufferAttribute(new Float32Array(BV * 3), 3); pos.setUsage(THREE.DynamicDrawUsage);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', pos); g.setDrawRange(0, 0);
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 2000);
+      const uI = uniform(0), uC = uniform(new THREE.Color(1, 1, 1));
+      const m = new THREE.LineBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+      m.colorNode = uC.mul(uI.mul(5)); m.opacityNode = T.clamp(uI, 0, 1);
+      const l = new THREE.LineSegments(g, m); scene.add(l);
+      return { pos, g, uI, uC, t: -10 };
+    });
+    let boltI = 0;
+    function jag(a, b, depth, out) {
+      if (depth === 0) { out.push(a, b); return; }
+      const mid = a.clone().lerp(b, 0.5);
+      const len = a.distanceTo(b);
+      mid.add(new THREE.Vector3(R() - 0.5, R() - 0.5, R() - 0.5).multiplyScalar(len * 0.35));
+      jag(a, mid, depth - 1, out); jag(mid, b, depth - 1, out);
+      if (depth >= 3 && R() < 0.45) {
+        const br = mid.clone().add(b.clone().sub(a).applyAxisAngle(new THREE.Vector3(R(), R(), R()).normalize(), 0.7).multiplyScalar(0.3 + R() * 0.3));
+        jag(mid, br, depth - 2, out);
+      }
+    }
+    function strike() {
+      const v = viewPoint();
+      const n = nodeNear(v, 16); if (n < 0) return;
+      const a = NP(n);
+      const far = nearAt(a.x, a.y, a.z, 30, 12, n); if (!far.length) return;
+      const b = NP(far[far.length - 1]);
+      const segs = []; jag(a, b, 5, segs);
+      const bo = bolts[boltI++ % NBolt];
+      const n2 = Math.min(segs.length, BV);
+      for (let i = 0; i < n2; i++) bo.pos.setXYZ(i, segs[i].x, segs[i].y, segs[i].z);
+      bo.pos.needsUpdate = true; bo.g.setDrawRange(0, n2);
+      const col = sc[S[n]].col; bo.uC.value.setRGB(0.6 + col[0] * 0.4, 0.6 + col[1] * 0.4, 0.6 + col[2] * 0.4);
+      bo.t = uNow.value;
+      fireWave(b, col);
+      if (R() < 0.6) setTimeout(birth, 120);
+    }
+
+    let tb = 0, tr = 0, ts = 1.5;
+    return {
+      strike, birth,
+      update(dt) {
+        tb -= dt; tr -= dt; ts -= dt;
+        if (tb <= 0) { tb = 0.12 + R() * 0.3; birth(); }
+        if (tr <= 0) { tr = 0.15 + R() * 0.35; rewire(); }
+        if (ts <= 0) { ts = 1.0 + R() * 2.6; strike(); }
+        bolts.forEach((bo) => {
+          const a = uNow.value - bo.t;
+          /* вспышка, провал, вторая вспышка, затухание */
+          bo.uI.value = a < 0 ? 0 : a < 0.06 ? 1 : a < 0.11 ? 0.25 : a < 0.2 ? 0.9 : Math.max(0, 0.9 - (a - 0.2) * 3.2);
+        });
+      }
+    };
+  })();
 
   /* ---------- ключевые точки ---------- */
   const keyTex = (k) => {
@@ -426,6 +597,7 @@ export async function mount(opts) {
   let last = performance.now();
   renderer.setAnimationLoop(() => {
     const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    uNow.value = (now - t0) / 1000;
     idle += dt;
     /* прицел: смещение курсора от центра задаёт скорость поворота, с мёртвой зоной и плавным разгоном */
     const dz = (v) => Math.sign(v) * Math.pow(Math.max(0, Math.abs(v) - 0.14) / 0.86, 1.5);
@@ -467,6 +639,7 @@ export async function mount(opts) {
       label.style.opacity = '1';
     } else label.style.opacity = '0';
 
+    FX.update(dt);
     farG.rotation.y += dt * 0.004;
     if (scene.backgroundRotation) scene.backgroundRotation.y += dt * 0.0015;
     pipe.render();
@@ -475,5 +648,5 @@ export async function mount(opts) {
   window.__graph = { N, NE, keys: keyObjs.length,
     keyScreen: (i) => { tmp.copy(keyObjs[i].pos).project(cam); return [(tmp.x + 1) / 2 * innerWidth, (1 - tmp.y) / 2 * innerHeight, tmp.z]; },
     face: (i) => { const d = keyObjs[i].pos.clone().normalize(); yaw = Math.atan2(d.x, -d.z); pitch = Math.asin(d.y); vyaw = vpitch = 0; },
-    stop: () => { has = false; } };
+    stop: () => { has = false; }, fx: FX };
 }

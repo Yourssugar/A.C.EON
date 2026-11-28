@@ -10,19 +10,19 @@
    Модули: js/eye.js (глаз), js/gaze.js (движение глаза), js/lab.js (лаборатория), js/ascii.js (символы). */
 /* у модулей версия в адресе: после обновления на GitHub Pages браузер не смешает старые и новые файлы */
 import * as THREE from './vendor/three-webgpu.min.js';
-import { buildEye } from './js/eye.js?v=20261128d';
-import { createGaze } from './js/gaze.js?v=20261128d';
-import { buildLab, FLOOR } from './js/lab.js?v=20261128d';
-import { buildItems } from './js/items.js?v=20261128d';
-import { buildRoom, buildLights, ROOM } from './js/room.js?v=20261128d';
-import { buildDecor } from './js/decor.js?v=20261128d';
-import { createVoice } from './js/voice.js?v=20261128d';
-import { createStream } from './js/stream.js?v=20261128d';
-import { buildProps, PROP_NAMES } from './js/props.js?v=20261128d';
-import { createQuest } from './js/quest.js?v=20261128d';
-import { makeAscii, atlasTexture } from './js/ascii.js?v=20261128d';
-import { makeIntro } from './js/intro.js?v=20261128d';
-import { makeTerminal } from './js/terminal.js?v=20261128d';
+import { buildEye } from './js/eye.js?v=20261128e';
+import { createGaze } from './js/gaze.js?v=20261128e';
+import { buildLab, FLOOR } from './js/lab.js?v=20261128e';
+import { buildItems } from './js/items.js?v=20261128e';
+import { buildRoom, buildLights, ROOM } from './js/room.js?v=20261128e';
+import { buildDecor } from './js/decor.js?v=20261128e';
+import { createVoice } from './js/voice.js?v=20261128e';
+import { createStream } from './js/stream.js?v=20261128e';
+import { buildProps, PROP_NAMES } from './js/props.js?v=20261128e';
+import { createQuest } from './js/quest.js?v=20261128e';
+import { makeAscii, atlasTexture } from './js/ascii.js?v=20261128e';
+import { makeIntro } from './js/intro.js?v=20261128e';
+import { makeTerminal } from './js/terminal.js?v=20261128e';
 
 const { positionLocal, time, sin, cos, vec2, vec3, float, instanceIndex, pass, screenUV, length, smoothstep: smoothstepGPU,
   mrt, output, convertToTexture, mx_noise_float, positionWorld, normalView, abs, vec4, mix, uniform } = THREE.TSL;
@@ -36,12 +36,14 @@ const TXT = {
     noticed: '> АНОМАЛИЯ ОБНАРУЖЕНА', open: '> РАСШИФРОВАНО: ',
     caught: 'НАБЛЮДАТЕЛЬ ОБНАРУЖЕН.', tries: 'осталось наблюдений: ', none: 'наблюдений больше нет.',
     memory: 'ВОСПОМИНАНИЕ', memClosed: 'этот фрагмент пока не открывается.', thing: 'ПРЕДМЕТ', person: 'ЧЕЛОВЕК',
-    speech: ['ТЫ не ОНА', 'ПОИСК.'] },
+    speech: ['ТЫ не ОНА', 'ПОИСК.'], all: '> ВСЕ ФРАГМЕНТЫ РАСШИФРОВАНЫ',
+    touch: 'веди пальцем: метка движется за ним. отпусти, чтобы замереть. коснись, чтобы открыть' },
   en: { obs: '> OBSERVATION STARTED', left: 'UNTIL DETONATION', sec: 's', wait: 'i am waiting',
     noticed: '> ANOMALY DETECTED', open: '> DECODED: ',
     caught: 'OBSERVER DETECTED.', tries: 'observations left: ', none: 'no observations left.',
     memory: 'MEMORY', memClosed: 'this fragment does not open yet.', thing: 'OBJECT', person: 'PERSON',
-    speech: ['YOU are not HER', 'SEARCH.'] }
+    speech: ['YOU are not HER', 'SEARCH.'], all: '> ALL FRAGMENTS DECODED',
+    touch: 'drag a finger: the mark follows it. let go to hold still. tap to open' }
 };
 
 /* ---------- память изнанки: отдельно от памяти сайта (aceon:trace) ---------- */
@@ -100,7 +102,7 @@ export async function mount(opts = {}) {
 
   const line = document.createElement('div');
   line.style.cssText = 'position:absolute;left:28px;top:24px;font-size:12px;letter-spacing:3px;color:#c23a44;'
-    + 'opacity:0;transition:opacity 2.5s ease;pointer-events:none;white-space:nowrap;';
+    + 'opacity:0;transition:opacity 2.5s ease;pointer-events:none;max-width:calc(100vw - 56px);line-height:1.6;';
   root.appendChild(line);
   /* свой курсор: тонкое кольцо и точка. Когда глаз тебя потерял, курсор почти гаснет.
      state: 'idle' обычный, 'hover' над тем, что можно трогать, 'hold' пока держишь (для осколков) */
@@ -201,14 +203,14 @@ export async function mount(opts = {}) {
   /* звук тоже сразу: трек продолжается без паузы, искажения нарастают плавно */
   let sound = startSound(opts.audio || null);
   /* голос Архитектора: фразы из vivi_ellof/voice/ (список в voice.json), пока файлов нет, молчит */
-  const voice = createVoice(BASE, '20261128d');
+  const voice = createVoice(BASE, '20261128e');
   voice.attach(sound);
   const vs = { mode: '', patrolT: 30, pupil: false, modem: false };
 
   let sayT = 0;
-  const say = (txt) => {
+  const say = (txt, ms) => {
     line.textContent = txt; line.style.opacity = '0.95';
-    clearTimeout(sayT); sayT = setTimeout(() => { line.style.opacity = '0'; }, 3800);
+    clearTimeout(sayT); sayT = setTimeout(() => { line.style.opacity = '0'; }, ms || 3800);
   };
   const comma = lang !== 'en';
   hud.querySelector('#vv-l').textContent = L.left;
@@ -443,16 +445,38 @@ export async function mount(opts = {}) {
 
   /* ---------- курсор ---------- */
   const ptr = { nx: 0, ny: 0, has: false, last: performance.now(), out: false, speed: 0, stillT: 0, mt: performance.now() };
-  root.addEventListener('pointermove', (e) => {
-    const nx = e.clientX / innerWidth * 2 - 1, ny = -(e.clientY / innerHeight * 2 - 1), tn = performance.now();
+  function moveCursor(x, y) {
+    const nx = x / innerWidth * 2 - 1, ny = -(y / innerHeight * 2 - 1), tn = performance.now();
     if (ptr.has) {
       const d = Math.hypot(nx - ptr.nx, ny - ptr.ny) / 2, dts = Math.max(0.008, (tn - ptr.mt) / 1000);
       ptr.speed = Math.max(ptr.speed, d / dts);
     }
-    ptr.mt = tn; ptr.nx = nx; ptr.ny = ny;
+    ptr.mt = tn; ptr.nx = nx; ptr.ny = ny; ptr.x = x; ptr.y = y;
     ptr.has = true; ptr.out = false; ptr.last = performance.now();
-    if (!coarse) cur.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    cur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  /* на телефоне палец не курсор: метка ездит за пальцем как по тачпаду и остаётся на месте, когда отпускаешь.
+     Так видно, куда смотришь, палец не закрывает цель, а замереть значит просто убрать палец.
+     Короткое касание без движения работает как клик по метке */
+  const isTouch = (e) => e.pointerType === 'touch' || e.pointerType === 'pen';
+  let tch = null, tchMoved = 0;
+  root.addEventListener('pointerdown', (e) => {
+    if (!isTouch(e)) return;
+    tch = { id: e.pointerId, x: e.clientX, y: e.clientY }; tchMoved = 0;
+    if (!ptr.has) moveCursor(innerWidth / 2, innerHeight * 0.72);
   });
+  root.addEventListener('pointermove', (e) => {
+    if (!isTouch(e)) { moveCursor(e.clientX, e.clientY); return; }
+    if (!tch || e.pointerId !== tch.id) return;
+    const dx = e.clientX - tch.x, dy = e.clientY - tch.y;
+    tch.x = e.clientX; tch.y = e.clientY; tchMoved += Math.abs(dx) + Math.abs(dy);
+    const G = 1.25;
+    moveCursor(Math.min(innerWidth - 2, Math.max(2, (ptr.x ?? innerWidth / 2) + dx * G)),
+      Math.min(innerHeight - 2, Math.max(2, (ptr.y ?? innerHeight * 0.72) + dy * G)));
+  });
+  const tchEnd = (e) => { if (tch && e.pointerId === tch.id) tch = null; };
+  root.addEventListener('pointerup', tchEnd);
+  root.addEventListener('pointercancel', tchEnd);
   document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) ptr.out = true; });
   document.addEventListener('mouseover', () => { ptr.out = false; });
 
@@ -501,12 +525,13 @@ export async function mount(opts = {}) {
   const goPhase = (p, now, t0) => { phase = p; phT = now; phAcc = t0 || 0; };
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const camP = new THREE.Vector3(), camL = new THREE.Vector3(), toEye = new THREE.Vector3();
-  let lastT = performance.now(), pull = 0, camX = 0, camY = 0;
+  let lastT = performance.now(), pull = 0, camX = 0, camY = 0, trapK = 0;
   /* осмотр: курсор у края экрана поворачивает голову, колесо наклоняет вперёд и назад */
   let hlY = 0, hlP = 0, lean = 0, leanT = 0;
   let hoverIt = -1;
   root.addEventListener('click', () => {
     if (panelOpen) { closePanel(); return; }
+    if (tchMoved > 14) return;   /* палец вёл метку, это не касание */
     if (hoverIt >= 0 && items && mem.open.indexOf(items.list[hoverIt].id) >= 0) openPanel(items.list[hoverIt]);
   });
   root.addEventListener('wheel', (e) => { leanT = Math.max(-6, Math.min(3, leanT - Math.sign(e.deltaY) * 0.8)); e.preventDefault(); }, { passive: false });
@@ -524,8 +549,13 @@ export async function mount(opts = {}) {
     goPhase('grow', now, 3);
     setTimeout(() => { veil.style.opacity = '0'; }, 250);
   }
+  let touchHint = false;
   function startPlay(now, keepSpeech) {
     if (keepSpeech) speech.dataset.k = '1'; else speech.style.opacity = '0';
+    if (coarse) {
+      if (!ptr.has) moveCursor(innerWidth / 2, innerHeight * 0.72);
+      if (!touchHint) { touchHint = true; setTimeout(() => say(L.touch, 7000), 3400); }
+    }
     goPhase('play', now); prChecked = now;
     if (quest) quest.start();
     hud.style.opacity = '0.7';
@@ -556,13 +586,13 @@ export async function mount(opts = {}) {
     const st = qa && (capAt || gateAt)
       ? gaze.update(dt, pre, { idle: 0, near: true })
       : qa
-      ? gaze.update(dt, qo.target, { idle: 0, near: qo.mode === 'lock' && cursorNearIris() })
+      ? gaze.update(dt, qo.target, { idle: 0, near: qo.mode === 'trap' || qo.mode === 'lock' && cursorNearIris() })
       : quest || phase !== 'play'
         ? gaze.update(dt, pre, { idle: 0, near: phase === 'speech' })
         : gaze.update(dt, ptr.has ? cursorTarget() : null,
           { idle, out: ptr.out, edgeX: ptr.nx / 2, edgeY: ptr.ny / 2, near: ptr.has && !ptr.out && idle < 3 && cursorNearIris() });
     if (eye) eye.set(st);
-    if (!coarse) {
+    {
       cur.style.opacity = !ptr.has || ptr.out || capAt || gateAt ? '0' : (!qa && st.mode === 'search') ? '0.25' : '0.9';
       const hl = qa && qo.cursor === 'look' && hoverIt >= 0 && !panelOpen ? (items.list[hoverIt].label[lang] || items.list[hoverIt].label.en) : '';
       cursorState(qa ? qo.cursor : 'idle', qa ? (qo.cursor === 'gate' ? qo.gateP : qo.hold) : 0, qa && qo.inBeam, hl);
@@ -592,7 +622,8 @@ export async function mount(opts = {}) {
     /* голос: по событиям квеста */
     if (qa && !capAt && !gateAt) {
       if (qo.mode !== vs.mode) {
-        if (qo.mode === 'lock') voice.say('lock');
+        if (qo.mode === 'trap') voice.say('trap');
+        else if (qo.mode === 'lock') voice.say('lock');
         else if (qo.mode === 'suspect' && vs.mode !== 'lock') voice.say('suspect', 0.6);
         else if (vs.mode === 'lock' && qo.mode !== 'lock') voice.say('lost', 0.7);
         vs.mode = qo.mode;
@@ -606,7 +637,10 @@ export async function mount(opts = {}) {
       if (ptr.stillT > 40 && ptr.stillT - dt <= 40) voice.say('idle');
     }
     if (qa) qo.events.forEach((ev) => {
-      if (ev.type === 'open') { say(L.open + (items.list[ev.i].label[lang] || items.list[ev.i].label.en)); voice.say('decoded', 0.7); }
+      if (ev.type === 'open') {
+        say(L.open + (items.list[ev.i].label[lang] || items.list[ev.i].label.en)); voice.say('decoded', 0.7);
+        if (items.list.every((it) => mem.open.indexOf(it.id) >= 0)) setTimeout(() => say(L.all), 4200);
+      }
       else if (ev.type === 'capture' && !capAt) {
         capAt = now;
         restartable = mem.tries > 1;
@@ -630,7 +664,8 @@ export async function mount(opts = {}) {
     /* отладка: window.__viviPT держит время внутри фазы, __viviPhase задаёт фазу */
     if (window.__viviPhase && window.__viviPhase !== phase) goPhase(window.__viviPhase, now);
     if (window.__viviPT !== undefined) phAcc = window.__viviPT;
-    const pt = phAcc;
+    let pt = phAcc;
+    const ph0 = phase;
     if (phase === 'term') {
       if (labReady && warmDone && now - tTerm >= term.total + 500) {
         term.hide(); shade.style.opacity = '0'; goPhase('tube', now);
@@ -640,6 +675,9 @@ export async function mount(opts = {}) {
     else if (phase === 'reveal' && pt >= (reduce ? 0.4 : 5.0)) goPhase('pull', now);
     else if (phase === 'pull' && pt >= (reduce ? 0.2 : restarted ? 4.6 : 7.6)) goPhase('roll', now);
     else if (phase === 'roll' && pt >= (reduce ? 0.1 : restarted ? 2.6 : 3.4)) { if (restarted) startPlay(now); else goPhase('speech', now); }
+    /* фаза сменилась в этом кадре: время новой фазы с нуля, иначе один кадр рисуется со старым временем
+       (вспышка готового глаза из символов в трубе и настоящего глаза до раскрытия) */
+    if (phase !== ph0) pt = phAcc;
     /* обращение: «ТЫ не ОНА» красным, потом слово ПОИСК повторяется трижды, и на третьем глаз начинает искать */
     if (phase === 'speech') {
       const W = L.speech;
@@ -720,6 +758,13 @@ export async function mount(opts = {}) {
     lean += (leanT * (phase === 'play' ? 1 : 0) - lean) * Math.min(1, dt * 2.5);
     cam.position.copy(camP).addScaledVector(toEye, pull * (0.35 + 1.6 * de) + lean);
     cam.position.x += camX; cam.position.y += camY;
+    /* захват после сбора всех фрагментов: камеру трясёт всё сильнее, и ещё немного после начала перехода */
+    trapK = qa && qo.trap > 0 ? qo.trap : gateAt ? trapK * Math.exp(-dt * 1.5) : 0;
+    if (trapK > 0.001 && !reduce) {
+      const a = 0.015 + 0.13 * trapK * trapK, tt = now / 1000;
+      cam.position.x += (Math.sin(tt * 37.1) + Math.sin(tt * 23.3) * 0.6 + (Math.random() - 0.5) * 0.8) * a;
+      cam.position.y += (Math.cos(tt * 41.7) + Math.sin(tt * 19.9) * 0.6 + (Math.random() - 0.5) * 0.8) * a * 0.8;
+    }
     const hk = phase === 'play' ? 1 : 0;
     if (!reduce && ptr.has && !ptr.out) { hlY += (-dz(ptr.nx) * 0.62 * hk - hlY) * k * 1.6; hlP += (dz(ptr.ny) * 0.22 * hk - hlP) * k * 1.6; }
     lookDir.copy(camL).sub(cam.position).normalize().applyAxisAngle(UPV, hlY);

@@ -15,14 +15,17 @@
 
    Зрачок: чем ближе курсор к зрачку, тем резче глаз реагирует на любое движение рядом.
    Курсор в зрачке и неподвижен 1,6 с: переход (событие gate). Глаз успевает заметить, но поздно.
+   Все предметы расшифрованы: курсор у зрачка захватывает глаз сам. Глаз прилип к курсору и не может
+   отвернуться, рвётся в стороны, камеру трясёт, через TRAP_T с переход против воли Архитектора (trap 0..1).
 
    createQuest(THREE, ctx) -> { update(dt, inp), start(), state }
    ctx: { cam, items, mem, save() }
    inp: { nx, ny, has, out, speed, stillT, gaze: {yaw, pitch}, eyeD (расстояние до зрачка в радиусах радужки), paused } */
 
-import { CHAIR, FLOOR } from './lab.js?v=20261128d';
+import { CHAIR, FLOOR } from './lab.js?v=20261128e';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
+const TRAP_T = 3.2;
 
 export function createQuest(THREE, ctx) {
   const { cam, items, mem } = ctx;
@@ -45,7 +48,8 @@ export function createQuest(THREE, ctx) {
 
   const S = {
     active: false, A: 0, mode: 'patrol', modeT: 0, target: { yaw: 0, pitch: 0 },
-    noise: null, hold: { i: -1, p: 0 }, flash: 0, capture: false, gate: false, gateHold: 0, saveT: 0, flT: 0
+    noise: null, hold: { i: -1, p: 0 }, flash: 0, capture: false, gate: false, gateHold: 0, saveT: 0, flT: 0,
+    trap: 0, jerk: { yaw: 0, pitch: 0 }, jerkT: 0
   };
   const isOpen = (it) => mem.open.indexOf(it.id) >= 0;
   items.apply(mem.open);
@@ -78,7 +82,7 @@ export function createQuest(THREE, ctx) {
   };
 
   function update(dt, inp) {
-    const out = { target: null, tension: S.A, cursor: 'idle', hold: 0, inBeam: false, events: [], item: -1, modem: false, gateP: 0 };
+    const out = { target: null, tension: S.A, cursor: 'idle', hold: 0, inBeam: false, events: [], item: -1, modem: false, gateP: 0, trap: 0 };
     if (!S.active || S.capture || S.gate) { out.target = null; out.tension = S.capture ? 1 : S.A; return out; }
 
     const cw = inp.has && !inp.out ? cursorWorld(inp.nx, inp.ny).clone() : null;
@@ -89,6 +93,27 @@ export function createQuest(THREE, ctx) {
     out.inBeam = inBeam;
     const sp = inp.speed;
     const moving = sp > 0.04;
+
+    /* всё расшифровано: у зрачка глаз попадается сам и уже не отпускает */
+    if (S.trap > 0 || (cyp && !inp.paused && inp.eyeD < 0.9 && items.list.every(isOpen))) {
+      S.trap += dt;
+      const k = Math.min(1, S.trap / TRAP_T);
+      /* рывки: глаз пытается отвернуться, но каждый раз его тянет обратно, к концу чаще и сильнее */
+      S.jerkT -= dt;
+      if (S.jerkT <= 0) {
+        S.jerkT = rnd(0.25, 0.6) * (1 - 0.6 * k);
+        const a = Math.random() * Math.PI * 2, m = 0.08 + 0.14 * k;
+        S.jerk = { yaw: Math.cos(a) * m, pitch: Math.sin(a) * m * 0.6 };
+      }
+      const f = Math.exp(-dt * 9);
+      S.jerk = { yaw: S.jerk.yaw * f, pitch: S.jerk.pitch * f };
+      const want = cyp || S.target;
+      turnTo({ yaw: want.yaw + S.jerk.yaw, pitch: want.pitch + S.jerk.pitch }, 14, dt);
+      S.mode = 'trap'; S.A = Math.max(S.A, 0.4);
+      if (S.trap >= TRAP_T && !S.gate) { S.gate = true; out.events.push({ type: 'gate' }); }
+      Object.assign(out, { target: S.target, tension: 0.45 + 0.55 * k, cursor: 'gate', gateP: k, inBeam: false, mode: 'trap', trap: k, flash: 0 });
+      return out;
+    }
 
     /* расшифрованное под лучом снова видно символами */
     items.list.forEach((it, i) => {
@@ -182,7 +207,7 @@ export function createQuest(THREE, ctx) {
   /* после поимки, если остались наблюдения: всё с нуля, кроме расшифрованного */
   function reset() {
     Object.assign(S, { active: false, A: 0, mode: 'patrol', modeT: 0, noise: null, hold: { i: -1, p: 0 }, flash: 0,
-      capture: false, gate: false, gateHold: 0, target: { yaw: 0, pitch: 0 } });
+      capture: false, gate: false, gateHold: 0, target: { yaw: 0, pitch: 0 }, trap: 0, jerkT: 0, jerk: { yaw: 0, pitch: 0 } });
     items.list.forEach((it) => { it.inLook = false; });
     items.apply(mem.open);
   }

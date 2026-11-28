@@ -26,7 +26,7 @@ const TXT = {
 
 /* ключевые точки: первая открыта, остальные пока заглушки */
 const KEYS = [
-  { id: 'pendant', open: true, sector: 0, label: { ru: 'Кулон', en: 'Pendant' },
+  { id: 'pendant', open: true, sector: 0, img: 'img/node_pendant.webp', label: { ru: 'Кулон', en: 'Pendant' },
     text: { ru: 'Детство. Возле дома, в траве. Кулон и записка, написанная взрослым почерком.', en: 'Childhood. Near the house, in the grass. A pendant and a note in grown-up handwriting.' } },
   { id: 'cat', sector: 0, label: { ru: 'Кот', en: 'Cat' }, text: { ru: '', en: '' } },
   { id: 'stranger', sector: 0, label: { ru: 'Чужие вещи', en: "Someone else's things" }, text: { ru: '', en: '' } },
@@ -479,7 +479,19 @@ export async function mount(opts) {
     x.fillStyle = 'rgba(255,255,255,.9)'; x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 3;
     if (k.open) { x.beginPath(); x.moveTo(98, 92); x.quadraticCurveTo(128, 70, 158, 92); x.stroke(); x.beginPath(); x.moveTo(128, 110); x.lineTo(146, 132); x.lineTo(128, 160); x.lineTo(110, 132); x.closePath(); x.fill(); }
     else { x.strokeRect(108, 124, 40, 32); x.beginPath(); x.arc(128, 124, 14, Math.PI, 0); x.stroke(); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    /* картинка Кодекса внутри кольца, когда загрузится */
+    if (k.img) {
+      const im = new Image();
+      im.onload = () => {
+        x.save(); x.beginPath(); x.arc(128, 128, 68, 0, Math.PI * 2); x.clip();
+        x.clearRect(0, 0, 256, 256); x.drawImage(im, 128 - 76, 128 - 76, 152, 152); x.restore();
+        x.strokeStyle = 'rgba(' + col + ',.95)'; x.lineWidth = 4; x.beginPath(); x.arc(128, 128, 70, 0, Math.PI * 2); x.stroke();
+        t.needsUpdate = true;
+      };
+      im.src = new URL(k.img + '?v=20261128b', import.meta.url).href;
+    }
+    return t;
   };
   const keyObjs = KEYS.map((k, i) => {
     const s = sc[k.sector];
@@ -585,6 +597,7 @@ export async function mount(opts) {
     const k = document.createElement('div'); k.className = 'k'; k.textContent = L.mem;
     const h = document.createElement('div'); h.className = 'h'; h.textContent = o.k.label[lang];
     card.append(k, h);
+    if (o.k.img) { const im = new Image(); im.className = 'img'; im.src = new URL(o.k.img + '?v=20261128b', import.meta.url).href; card.appendChild(im); }
     if (o.k.open) {
       const t = document.createElement('div'); t.className = 't'; t.textContent = o.k.text[lang]; card.appendChild(t);
       const b = document.createElement('button'); b.textContent = L.enter;

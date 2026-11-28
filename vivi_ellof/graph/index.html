@@ -28,6 +28,7 @@ html,body{margin:0;height:100%;background:#020306;overflow:hidden;font-family:"J
 .lb{position:absolute;left:0;top:0;font-size:13px;letter-spacing:.2em;text-shadow:0 0 8px #000,0 0 2px #000;opacity:0;transition:opacity .25s ease;white-space:nowrap}
 .card{position:absolute;right:6vw;top:50%;width:min(360px,80vw);transform:translate(20px,-50%);opacity:0;transition:opacity .5s ease,transform .5s ease;
   padding:24px 26px;background:rgba(3,5,10,.78);border:1px solid rgba(160,190,240,.25);pointer-events:none}
+.card .img{display:block;width:120px;height:120px;margin:10px 0 4px;border-radius:50%}
 .card.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .card .k{font-size:11px;letter-spacing:4px;color:#e0a060;margin-bottom:10px}
 .card .h{font-size:20px;letter-spacing:.12em;margin-bottom:12px;color:#f2f4f8}
@@ -46,7 +47,7 @@ html,body{margin:0;height:100%;background:#020306;overflow:hidden;font-family:"J
 <script type="module">
 let lang = 'en';
 try { lang = sessionStorage.getItem('aceon:vivi-lang') || 'en'; } catch (e) {}
-import('./graph.js?v=20261128i').then((m) => m.mount({ lang })).catch((e) => {
+import('./graph.js?v=20261128k').then((m) => m.mount({ lang })).catch((e) => {
   console.warn('[graph]', e);
   const f = document.getElementById('fail');
   f.textContent = lang === 'ru' ? 'ГРАФ ПАМЯТИ НЕДОСТУПЕН' : 'MEMORY GRAPH UNAVAILABLE';

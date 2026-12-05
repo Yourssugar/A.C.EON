@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · TWENTY WORDS STUDIO</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{background:#04060c;color:#e8f2ff;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:'Rajdhani','Arial Narrow',sans-serif;overflow:hidden}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+  .code{font-size:clamp(72px,18vw,160px);font-weight:700;letter-spacing:.12em;line-height:1;
+    text-shadow:-2px 0 rgba(255,60,130,.6),2px 0 rgba(60,220,255,.6),0 0 30px rgba(110,190,255,.35)}
+  .msg{margin:18px 0 6px;font-size:clamp(16px,2.6vw,22px);letter-spacing:.18em;text-transform:uppercase}
+  .sub{color:#7f8db0;font:500 12px/1.6 monospace;letter-spacing:.2em}
+  a{display:inline-block;margin-top:30px;padding:12px 28px;border:1px solid rgba(60,220,255,.6);color:#bff4ff;
+    text-decoration:none;letter-spacing:.24em;font-weight:600;text-transform:uppercase}
+  a:hover{background:rgba(60,220,255,.12)}
+</style>
+</head>
+<body>
+<main>
+  <div class="code">404</div>
+  <div class="msg" id="msg">Сигнал потерян</div>
+  <div class="sub" id="sub">такой страницы нет</div>
+  <a href="/" id="home">На главную</a>
+</main>
+<script>
+(function(){
+  var T={
+    ru:['Сигнал потерян','такой страницы нет','На главную'],
+    en:['Signal lost','this page does not exist','Home'],
+    de:['Signal verloren','diese Seite gibt es nicht','Startseite'],
+    fr:['Signal perdu','cette page n\'existe pas','Accueil'],
+    es:['Señal perdida','esta página no existe','Inicio'],
+    it:['Segnale perso','questa pagina non esiste','Home'],
+    pl:['Sygnał utracony','takiej strony nie ma','Strona główna']
+  };
+  var lang='';
+  try{ lang=(JSON.parse(localStorage.getItem('aceon:site')||'{}')||{}).lang||''; }catch(e){}
+  if(!T[lang]) lang=(navigator.language||'en').slice(0,2);
+  if(!T[lang]) lang='en';
+  var t=T[lang]; document.documentElement.lang=lang;
+  document.getElementById('msg').textContent=t[0];
+  document.getElementById('sub').textContent=t[1];
+  document.getElementById('home').textContent=t[2];
+})();
+</script>
+</body>
+</html>

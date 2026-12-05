@@ -10,7 +10,8 @@ ort.env.wasm.numThreads=self.crossOriginIsolated?Math.min(4,navigator.hardwareCo
 
 /* base: 77 МБ, быстрее; small: 250 МБ, заметно точнее на русском, но в 3-4 раза медленнее. Файлы small больше 100 МБ, на GitHub Pages их не положить */
 var MODELS={ base:{ dir:"whisper-base", heads:8, mb:[23.2,53.7] }, small:{ dir:"whisper-small", heads:12, mb:[92.3,156.8] } }, MODEL="base";
-function sources(){ var d=MODELS[MODEL].dir; return ["ai/"+d+"/","https://huggingface.co/Xenova/"+d+"/resolve/main/"]; }
+/* порядок: свой сайт, R2 (декодер base 53 МБ больше лимита Cloudflare на файл), Hugging Face */
+function sources(){ var d=MODELS[MODEL].dir; return ["ai/"+d+"/","https://files.twentywordsstudio.com/forge/montazh/ai/"+d+"/","https://huggingface.co/Xenova/"+d+"/resolve/main/"]; }
 var FILES={ enc:"onnx/encoder_model_quantized.onnx", dec:"onnx/decoder_model_merged_quantized.onnx", vocab:"vocab.json" };
 var SR=16000, NFFT=400, HOP=160, NMEL=80, CHUNK=SR*30, FRAMES=3000;
 var EOT=50257, SOT=50258, TRANSCRIBE=50359, NOSPEECH=50362, NOTS=50363, TS0=50364, LANG0=50259, LANG1=50357;

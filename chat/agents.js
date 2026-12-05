@@ -9,7 +9,7 @@
 window.OFFICE_AGENTS=[
 {
   id:'anton', name:{ru:'АНТОН',en:'ANTON',de:'ANTON',fr:'ANTON',es:'ANTÓN',it:'ANTON',pl:'ANTON'},
-  cfg:'https://raw.githubusercontent.com/Yourssugar/A.C.EON/main/anton-chat/config.json',
+  cfg:'../anton-chat/config.json',
   chat:'../anton-chat/',
   pal:{O:'1a1c2c',H:'566c86',B:'333c57',D:'29366f',S:'0d0e17',A:'ef7d57',e:'73eff7',m:'ffcd75',w:'f4f4f4'},
   p:'anton', seat:0, color:'#ef7d57',
@@ -68,7 +68,7 @@ window.OFFICE_AGENTS=[
 },
 {
   id:'kai', name:{ru:'КАЙ',en:'KAI',de:'KAI',fr:'KAI',es:'KAI',it:'KAI',pl:'KAI'},
-  cfg:'https://raw.githubusercontent.com/Yourssugar/A.C.EON/main/kai-chat/config.json',
+  cfg:'../kai-chat/config.json',
   chat:'../kai-chat/',
   pal:{O:'1a1c2c',H:'f4f4f4',B:'94b0c2',D:'566c86',S:'0d0e17',A:'b13e53',e:'73eff7',m:'ef7d57',w:'f4f4f4'},
   p:'kai', seat:1, color:'#ff6b8b',
@@ -127,7 +127,7 @@ window.OFFICE_AGENTS=[
 },
 {
   id:'node', name:{ru:'NODE AI',en:'NODE AI',de:'NODE AI',fr:'NODE AI',es:'NODE AI',it:'NODE AI',pl:'NODE AI'},
-  cfg:'https://raw.githubusercontent.com/Yourssugar/A.C.EON/main/node-chat/config.json',
+  cfg:'../node-chat/config.json',
   chat:'../node-chat/',
   pal:{O:'1a1c2c',H:'3b5dc9',B:'29366f',D:'1a1c2c',S:'0d0e17',A:'41a6f6',e:'f4f4f4',m:'41a6f6',w:'73eff7'},
   p:'node', seat:2, color:'#41a6f6',

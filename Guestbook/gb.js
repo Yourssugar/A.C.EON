@@ -1,5 +1,5 @@
 /* Twenty Words · Гостевая книга: логика страницы.
-   Сервер прежний: адрес берётся из Guestbook/config.json на GitHub, GET /entries?count=N, POST /entry {name, phrase}.
+   Сервер прежний: адрес берётся из Guestbook/config.json на самом сайте, GET /entries?count=N, POST /entry {name, phrase}.
    Следы плывут справа налево за 20 минут, высота следа зависит от его id (как раньше).
    Память в localStorage 'aceon:gb': свои записи (id), последний увиденный id, имя для формы, сколько раз смотрел архив.
    Тот же файл работает на странице архива памяти (Guestbook/Guestbook/, там window.GB_ARCHIVE=true):
@@ -11,7 +11,7 @@ const ROOT=new URL('../',document.currentScript&&document.currentScript.src||loc
 const GB_DIR=ROOT+'Guestbook/';
 const ARCHIVE=!!window.GB_ARCHIVE;
 
-const CONFIG_URL='https://raw.githubusercontent.com/yourssugar/A.C.EON/main/Guestbook/config.json';
+const CONFIG_URL=GB_DIR+'config.json';
 const CROSS_MS=20*60*1000, REFRESH=60*1000, MAX_FETCH=300, PL=35, CONFIG_TTL=5*60*1000;
 const AU=window.AceonUniverse||{id:2};
 const isCoarse=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0;

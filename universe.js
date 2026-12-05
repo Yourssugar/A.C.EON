@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    TWENTY WORDS UNIVERSE BRIDGE
    Подключение на любой странице сайта (до основного скрипта):
-     <script src="/A.C.EON/universe.js"></script>
+     <script src="../universe.js"></script>  (путь относительно страницы)
    Читает вселенную, выбранную на главной (localStorage),
    вешает класс ufx0..ufx3 на <html> и даёт API:
 

@@ -539,7 +539,7 @@ const chat=document.getElementById('chat'),input=document.getElementById('input'
 
 let API_BASE='',busy=false,pollTimer=null;
 const SP=['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏'];
-const GH='https://api.github.com/repos/Yourssugar/A.C.EON/contents/anton-chat/config.json';
+const GH='config.json'; /* адрес туннеля лежит рядом со страницей, на своём сайте */
 
 function getSid(){let i=localStorage.getItem('anton_sid');
   if(!i){i=crypto.randomUUID?crypto.randomUUID():'s'+Math.random().toString(36).slice(2);
@@ -569,9 +569,9 @@ async function chkAvail(){try{const r=await fetch(API_BASE+'/api/state?session_i
   if(!d.busy){addMsg('system','— Антон свободен —');setUi('ready');input.focus();}}catch(_){}}
 
 async function loadConfig(){try{
-  const r=await fetch(GH+'?t='+Date.now(),{headers:{'Accept':'application/vnd.github.v3+json'}});
+  const r=await fetch(GH+'?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw 0;const d=await r.json();
-  const cfg=JSON.parse(atob(d.content.replace(/\n/g,'')));
+  const cfg=d;
   if(!cfg.api_url)throw 0;API_BASE=cfg.api_url;await connect();}
   catch(_){addMsg('system warn','— Антон офлайн —');setUi('disconnected');}}
 

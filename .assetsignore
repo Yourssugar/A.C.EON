@@ -1,0 +1,14 @@
+# Что не выкладывать на сайт (формат как у .gitignore)
+.git
+.github
+.gitignore
+.gitattributes
+.assetsignore
+wrangler.jsonc
+node_modules
+README.md
+Claude outputs/
+
+# больше 25 МБ, лимит Cloudflare на файл; лежат в R2 (files.twentywordsstudio.com)
+forge/grafika/ai/silueta.onnx
+forge/montazh/ai/whisper-base/onnx/decoder_model_merged_quantized.onnx

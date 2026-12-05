@@ -703,7 +703,7 @@ const chat=document.getElementById('chat'),input=document.getElementById('input'
 let API_BASE='',busy=false,pollTimer=null,imageAvailable=false,imageGenerating=false;
 const activeImageJobs = {};
 const SP=['⠋','⠙','⠹','⠸','⠼','⠴','⠦','⠧','⠇','⠏'];
-const GH='https://api.github.com/repos/Yourssugar/A.C.EON/contents/kai-chat/config.json';
+const GH='config.json'; /* адрес туннеля лежит рядом со страницей, на своём сайте */
 // Regex для извлечения [DRAW: ...] тега из ответа Qwen
 const DRAW_RE = /\[DRAW:\s*([^\]]+)\]/i;
 
@@ -851,7 +851,7 @@ function setUi(st){
 
 async function chkAvail(){try{const r=await fetch(API_BASE+'/api/state?session_id='+encodeURIComponent(SID));if(!r.ok)throw 0;const d=await r.json();if(!d.busy){addMsg('system','— Кай свободен 💕 —');setUi('ready');input.focus();}}catch(_){}}
 
-async function loadConfig(){try{const r=await fetch(GH+'?t='+Date.now(),{headers:{'Accept':'application/vnd.github.v3+json'}});if(!r.ok)throw 0;const d=await r.json();const cfg=JSON.parse(atob(d.content.replace(/\n/g,'')));if(!cfg.api_url)throw 0;API_BASE=cfg.api_url;await connect();}catch(_){addMsg('system warn','— Кай офлайн 😴 —');setUi('disconnected');}}
+async function loadConfig(){try{const r=await fetch(GH+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();const cfg=d;if(!cfg.api_url)throw 0;API_BASE=cfg.api_url;await connect();}catch(_){addMsg('system warn','— Кай офлайн 😴 —');setUi('disconnected');}}
 
 async function connect(){try{const r=await fetch(API_BASE+'/api/state?session_id='+encodeURIComponent(SID));if(!r.ok)throw 0;const d=await r.json();if(d.busy){addMsg('system warn','— Кай занят 💭 —');setUi('busy');}else{addMsg('system','— привет! Кай здесь 🌸 —');setUi('ready');input.focus();}}catch(_){addMsg('system warn','— сервер недоступен 😴 —');setUi('disconnected');}
   // Проверяем ComfyUI параллельно

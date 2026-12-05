@@ -1,6 +1,6 @@
 // coin-widget.js
 // Плашка фрагментов для любой страницы портала. Подключение одной строкой:
-//   <script src="/A.C.EON/aceon-coin/coin-widget.js" defer></script>
+//   <script src="../aceon-coin/coin-widget.js" defer></script>  (путь относительно страницы)
 // Путь к coin.json и хранилищу вычисляется из адреса этого скрипта,
 // поэтому строка одинакова для страниц любой вложенности.
 

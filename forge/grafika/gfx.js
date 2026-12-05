@@ -840,7 +840,9 @@ function loadAI(){
   AI=new Promise(function(res,rej){
     var s=document.createElement("script"); s.src="ai/ort.wasm.min.js"; s.onerror=function(){ rej(new Error("script")); };
     s.onload=function(){ try{ ort.env.wasm.wasmPaths=new URL("ai/",location.href).href; ort.env.wasm.numThreads=1;
-      ort.InferenceSession.create("ai/silueta.onnx",{executionProviders:["wasm"]}).then(res,rej); }catch(e){ rej(e); } };
+      /* модель 44 МБ больше лимита Cloudflare на файл (25 МБ), поэтому лежит в R2; локальная копия остаётся запасной */
+      var opt={executionProviders:["wasm"]};
+      ort.InferenceSession.create("ai/silueta.onnx",opt).catch(function(){ return ort.InferenceSession.create("https://files.twentywordsstudio.com/forge/grafika/ai/silueta.onnx",opt); }).then(res,rej); }catch(e){ rej(e); } };
     document.head.appendChild(s);
   });
   AI.catch(function(){ AI=null; });

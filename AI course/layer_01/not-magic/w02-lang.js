@@ -1,7 +1,7 @@
 /* Тексты страницы "Не волшебство и не калькулятор" (layer_01 / not-magic), 7 языков. */
 window.W02_LANG={
 ru:{
-  back:'< Слой 01', core:'A.C.EON Core', menu:'МЕНЮ', close:'Закрыть',
+  back:'< Слой 01', core:'Twenty Words Core', menu:'МЕНЮ', close:'Закрыть',
   eyebrow:'LAYER_01 / тема 02 / подробно', title:'Не волшебство и не калькулятор',
   lead:'Ставим ИИ на своё место. Он не всезнающий оракул и не пустая болталка. И не калькулятор: устроен он совсем иначе.',
   mapT:'На странице', go:'Начать',
@@ -45,7 +45,7 @@ ru:{
   q_pass:'Тема разобрана, наклейка твоя.', q_fail:'Почти. Посмотри объяснения и попробуй ещё раз.', q_again:'Ещё раз',
   f_next:'Следующая тема: Чем он поможет тебе уже сегодня', f_back:'Назад в слой 01',
   st:'Фокус раскрыт', st_got:'Наклейка: {n}',
-  dr_parts:'Разделы', dr_lang:'Язык', dr_prev:'Прошлая тема', dr_next:'Следующая тема', dr_layer:'Назад в слой 01', dr_course:'К выбору курса', dr_core:'A.C.EON Core',
+  dr_parts:'Разделы', dr_lang:'Язык', dr_prev:'Прошлая тема', dr_next:'Следующая тема', dr_layer:'Назад в слой 01', dr_course:'К выбору курса', dr_core:'Twenty Words Core',
   say0:'Сегодня развеиваем магию. Аккуратно, ничего не сломаем.', say1:'Две ямы. Я бы стоял посередине.', say2:'Сравним меня с калькулятором. Он точнее считает, я лучше пишу письма.',
   say3:'Разложи задачи. Кое-что лучше отдать не мне.', say4:'Сейчас покажу фокус. А потом объясню, как он сделан.', say5:'Я могу звучать очень уверенно. Это не всегда значит, что я прав.',
   say6:'Я могу жить в чате, в колонке, в машине. Внутри я тот же.', say7:'Финал. Три вопроса, и наклейка твоя.',
@@ -59,7 +59,7 @@ ru:{
   quiz:[["Модель ответила очень уверенно. Что это означает?", ["Ответ можно сразу считать фактом.", "У ответа уверенный тон; правильность проверяют отдельно.", "Модель обязательно использовала калькулятор.", "Такой ответ всегда является выдумкой."], 1, "Уверенная формулировка сама по себе не доказывает, что ответ верен."], ["Чем обучение модели на примерах отличается от обычного набора правил?", ["В модель заранее записывают ответ на любой вопрос.", "Модели вообще не нужны данные.", "Модель учится закономерностям по примерам, а в программе с правилами условия задают явно.", "Программа с правилами всегда выдаёт случайный результат."], 2, "Модель получает закономерности при обучении, хотя её работа тоже выполняется вычислениями."], ["Нужно точно сложить цены из готового списка. Какой инструмент выбрать?", ["Калькулятор или программу, которая выполняет точное сложение.", "Самый длинный ответ модели.", "Ответ, в котором больше уверенных слов.", "Три случайных числа из разных ответов."], 0, "Для известного набора чисел подходит точная вычислительная процедура."], ["Почему модель может предложить три разных названия кружка?", ["Она обязательно забыла предыдущий ответ.", "Названия хранятся внутри шляпы.", "Одно из названий обязано быть единственно правильным.", "Подходящих продолжений несколько, и выбор ответа может различаться."], 3, "У творческой задачи бывает много подходящих решений, а одинаковый ответ тоже может повториться."], ["Модель предположила, что автор письма сердится. Что она сделала?", ["Узнала мысли автора напрямую.", "Сделала вывод по словам и контексту, который ещё может оказаться ошибочным.", "Проверила настроение точным арифметическим действием.", "Доказала, что автор обязательно сердится."], 1, "Предположение по признакам текста не даёт прямого доступа к чувствам человека."], ["Что показывает схема с одним ядром и разными оболочками?", ["Любое приложение в мире использует одну и ту же модель.", "Смена рамки автоматически делает ответы точнее.", "К одной модели можно обращаться через разные интерфейсы.", "У камеры, чата и автомобиля всегда одинаковые возможности."], 2, "Интерфейсы могут различаться, а реальные приложения могут подключать и разные модели или инструменты."]]
 },
 en:{
-  back:'< Layer 01', core:'A.C.EON Core', menu:'MENU', close:'Close',
+  back:'< Layer 01', core:'Twenty Words Core', menu:'MENU', close:'Close',
   eyebrow:'LAYER_01 / topic 02 / in depth', title:'Not magic and not a calculator',
   lead:'Putting AI in its place. It is not an all-knowing oracle and not empty chatter. And not a calculator: it works in a completely different way.',
   mapT:'On this page', go:'Start',
@@ -103,7 +103,7 @@ en:{
   q_pass:'Topic done, the sticker is yours.', q_fail:'Almost. Read the explanations and try again.', q_again:'Again',
   f_next:'Next topic: How it can help you today', f_back:'Back to layer 01',
   st:'Trick revealed', st_got:'Sticker: {n}',
-  dr_parts:'Sections', dr_lang:'Language', dr_prev:'Previous topic', dr_next:'Next topic', dr_layer:'Back to layer 01', dr_course:'Back to courses', dr_core:'A.C.EON Core',
+  dr_parts:'Sections', dr_lang:'Language', dr_prev:'Previous topic', dr_next:'Next topic', dr_layer:'Back to layer 01', dr_course:'Back to courses', dr_core:'Twenty Words Core',
   say0:'Today we take the magic apart. Carefully, nothing will break.', say1:'Two pits. I would stand in the middle.', say2:'Let us compare me with a calculator. It counts better, I write letters better.',
   say3:'Sort the tasks. Some things are better not given to me.', say4:'I will show you a trick. Then I will explain how it is done.', say5:'I can sound very confident. That does not always mean I am right.',
   say6:'I can live in a chat, a speaker, a car. Inside I am the same.', say7:'Final part. Three questions and the sticker is yours.',
@@ -130,7 +130,7 @@ en:{
     ['What does the scheme with one core and different shells show?',['Every app in the world uses the same model.','Changing the frame makes answers more accurate.','One model can be reached through different interfaces.','A camera, a chat and a car always have the same abilities.'],2,'Interfaces differ, and real apps may also connect different models or tools.']]
 },
 de:{
-  back:'< Schicht 01', core:'A.C.EON Core', menu:'MENÜ', close:'Schließen',
+  back:'< Schicht 01', core:'Twenty Words Core', menu:'MENÜ', close:'Schließen',
   eyebrow:'LAYER_01 / Thema 02 / im Detail', title:'Keine Magie und kein Taschenrechner',
   lead:'Wir rücken KI an ihren Platz. Sie ist kein allwissendes Orakel und kein leeres Geplapper. Und kein Taschenrechner: Sie funktioniert ganz anders.',
   mapT:'Auf dieser Seite', go:'Los geht\'s',
@@ -174,7 +174,7 @@ de:{
   q_pass:'Thema geschafft, der Sticker gehört dir.', q_fail:'Fast. Lies die Erklärungen und versuch es nochmal.', q_again:'Nochmal',
   f_next:'Nächstes Thema: Wobei sie dir heute schon hilft', f_back:'Zurück zu Schicht 01',
   st:'Trick enthüllt', st_got:'Sticker: {n}',
-  dr_parts:'Abschnitte', dr_lang:'Sprache', dr_prev:'Voriges Thema', dr_next:'Nächstes Thema', dr_layer:'Zurück zu Schicht 01', dr_course:'Zur Kurswahl', dr_core:'A.C.EON Core',
+  dr_parts:'Abschnitte', dr_lang:'Sprache', dr_prev:'Voriges Thema', dr_next:'Nächstes Thema', dr_layer:'Zurück zu Schicht 01', dr_course:'Zur Kurswahl', dr_core:'Twenty Words Core',
   say0:'Heute nehmen wir die Magie auseinander. Vorsichtig, es geht nichts kaputt.', say1:'Zwei Gruben. Ich würde in der Mitte stehen.', say2:'Vergleichen wir mich mit einem Taschenrechner. Er rechnet besser, ich schreibe bessere Briefe.',
   say3:'Sortier die Aufgaben. Manches gibt man besser nicht mir.', say4:'Ich zeige dir einen Trick. Danach erkläre ich, wie er geht.', say5:'Ich kann sehr sicher klingen. Das heißt nicht immer, dass ich recht habe.',
   say6:'Ich kann in einem Chat, einem Lautsprecher, einem Auto wohnen. Innen bin ich derselbe.', say7:'Finale. Drei Fragen, und der Sticker gehört dir.',
@@ -201,7 +201,7 @@ de:{
     ['Was zeigt das Schema mit einem Kern und verschiedenen Hüllen?',['Jede App der Welt nutzt dasselbe Modell.','Ein anderer Rahmen macht Antworten genauer.','Ein Modell kann über verschiedene Oberflächen erreicht werden.','Kamera, Chat und Auto können immer dasselbe.'],2,'Oberflächen unterscheiden sich, und echte Apps können auch verschiedene Modelle oder Werkzeuge verbinden.']]
 },
 fr:{
-  back:'< Couche 01', core:'A.C.EON Core', menu:'MENU', close:'Fermer',
+  back:'< Couche 01', core:'Twenty Words Core', menu:'MENU', close:'Fermer',
   eyebrow:'LAYER_01 / thème 02 / en détail', title:'Ni magie ni calculatrice',
   lead:'On remet l\'IA à sa place. Ce n\'est ni un oracle qui sait tout, ni un bavard creux. Ni une calculatrice : elle fonctionne tout autrement.',
   mapT:'Sur cette page', go:'Commencer',
@@ -245,7 +245,7 @@ fr:{
   q_pass:'Thème terminé, l\'autocollant est à toi.', q_fail:'Presque. Lis les explications et réessaie.', q_again:'Encore',
   f_next:'Thème suivant : Comment elle peut t\'aider dès aujourd\'hui', f_back:'Retour à la couche 01',
   st:'Tour dévoilé', st_got:'Autocollant : {n}',
-  dr_parts:'Sections', dr_lang:'Langue', dr_prev:'Thème précédent', dr_next:'Thème suivant', dr_layer:'Retour à la couche 01', dr_course:'Retour aux cours', dr_core:'A.C.EON Core',
+  dr_parts:'Sections', dr_lang:'Langue', dr_prev:'Thème précédent', dr_next:'Thème suivant', dr_layer:'Retour à la couche 01', dr_course:'Retour aux cours', dr_core:'Twenty Words Core',
   say0:'Aujourd\'hui on démonte la magie. Doucement, rien ne va casser.', say1:'Deux trous. Moi, je resterais au milieu.', say2:'Comparons-moi à une calculatrice. Elle compte mieux, j\'écris de meilleures lettres.',
   say3:'Range les tâches. Certaines choses, mieux vaut ne pas me les confier.', say4:'Je vais te montrer un tour. Ensuite j\'explique comment il marche.', say5:'Je peux paraître très sûr de moi. Ça ne veut pas toujours dire que j\'ai raison.',
   say6:'Je peux vivre dans un chat, une enceinte, une voiture. Dedans, je suis le même.', say7:'Finale. Trois questions et l\'autocollant est à toi.',
@@ -272,7 +272,7 @@ fr:{
     ['Que montre le schéma avec un cœur et plusieurs enveloppes ?',['Toutes les applis du monde utilisent le même modèle.','Changer de cadre rend les réponses plus exactes.','On peut accéder à un même modèle par différentes interfaces.','Une caméra, un chat et une voiture ont toujours les mêmes capacités.'],2,'Les interfaces diffèrent, et les vraies applis peuvent aussi relier des modèles ou outils différents.']]
 },
 es:{
-  back:'< Capa 01', core:'A.C.EON Core', menu:'MENÚ', close:'Cerrar',
+  back:'< Capa 01', core:'Twenty Words Core', menu:'MENÚ', close:'Cerrar',
   eyebrow:'LAYER_01 / tema 02 / en detalle', title:'Ni magia ni calculadora',
   lead:'Ponemos la IA en su sitio. No es un oráculo que lo sabe todo ni una charla vacía. Y no es una calculadora: funciona de una forma muy distinta.',
   mapT:'En esta página', go:'Empezar',
@@ -316,7 +316,7 @@ es:{
   q_pass:'Tema hecho, la pegatina es tuya.', q_fail:'Casi. Lee las explicaciones y vuelve a intentarlo.', q_again:'Otra vez',
   f_next:'Siguiente tema: Cómo puede ayudarte hoy mismo', f_back:'Volver a la capa 01',
   st:'Truco revelado', st_got:'Pegatina: {n}',
-  dr_parts:'Secciones', dr_lang:'Idioma', dr_prev:'Tema anterior', dr_next:'Siguiente tema', dr_layer:'Volver a la capa 01', dr_course:'Volver a los cursos', dr_core:'A.C.EON Core',
+  dr_parts:'Secciones', dr_lang:'Idioma', dr_prev:'Tema anterior', dr_next:'Siguiente tema', dr_layer:'Volver a la capa 01', dr_course:'Volver a los cursos', dr_core:'Twenty Words Core',
   say0:'Hoy desmontamos la magia. Con cuidado, no se rompe nada.', say1:'Dos hoyos. Yo me quedaría en el medio.', say2:'Comparémonos con una calculadora. Ella cuenta mejor, yo escribo mejores cartas.',
   say3:'Clasifica las tareas. Hay cosas que mejor no darme a mí.', say4:'Te voy a enseñar un truco. Luego te explico cómo se hace.', say5:'Puedo sonar muy seguro. Eso no siempre significa que tenga razón.',
   say6:'Puedo vivir en un chat, un altavoz, un coche. Por dentro soy el mismo.', say7:'Final. Tres preguntas y la pegatina es tuya.',
@@ -343,7 +343,7 @@ es:{
     ['¿Qué muestra el esquema con un núcleo y varios envoltorios?',['Todas las apps del mundo usan el mismo modelo.','Cambiar el marco hace las respuestas más exactas.','A un mismo modelo se puede llegar por distintas interfaces.','Una cámara, un chat y un coche siempre pueden lo mismo.'],2,'Las interfaces cambian, y las apps reales también pueden conectar modelos o herramientas distintos.']]
 },
 it:{
-  back:'< Strato 01', core:'A.C.EON Core', menu:'MENU', close:'Chiudi',
+  back:'< Strato 01', core:'Twenty Words Core', menu:'MENU', close:'Chiudi',
   eyebrow:'LAYER_01 / tema 02 / in dettaglio', title:'Né magia né calcolatrice',
   lead:'Rimettiamo l\'IA al suo posto. Non è un oracolo che sa tutto e non è chiacchiera vuota. E non è una calcolatrice: funziona in modo del tutto diverso.',
   mapT:'In questa pagina', go:'Inizia',
@@ -387,7 +387,7 @@ it:{
   q_pass:'Tema fatto, l\'adesivo è tuo.', q_fail:'Quasi. Leggi le spiegazioni e riprova.', q_again:'Ancora',
   f_next:'Tema successivo: Come può aiutarti già oggi', f_back:'Torna allo strato 01',
   st:'Trucco svelato', st_got:'Adesivo: {n}',
-  dr_parts:'Sezioni', dr_lang:'Lingua', dr_prev:'Tema precedente', dr_next:'Tema successivo', dr_layer:'Torna allo strato 01', dr_course:'Torna ai corsi', dr_core:'A.C.EON Core',
+  dr_parts:'Sezioni', dr_lang:'Lingua', dr_prev:'Tema precedente', dr_next:'Tema successivo', dr_layer:'Torna allo strato 01', dr_course:'Torna ai corsi', dr_core:'Twenty Words Core',
   say0:'Oggi smontiamo la magia. Con calma, non si rompe niente.', say1:'Due buche. Io starei in mezzo.', say2:'Confrontiamomi con una calcolatrice. Lei conta meglio, io scrivo lettere migliori.',
   say3:'Smista i compiti. Certe cose è meglio non darle a me.', say4:'Ti mostro un trucco. Poi ti spiego come funziona.', say5:'Posso sembrare molto sicuro. Non sempre vuol dire che ho ragione.',
   say6:'Posso vivere in una chat, in un altoparlante, in un\'auto. Dentro sono lo stesso.', say7:'Finale. Tre domande e l\'adesivo è tuo.',
@@ -414,7 +414,7 @@ it:{
     ['Cosa mostra lo schema con un nucleo e diversi involucri?',['Tutte le app del mondo usano lo stesso modello.','Cambiare cornice rende le risposte più precise.','Allo stesso modello si può arrivare da interfacce diverse.','Fotocamera, chat e auto possono sempre le stesse cose.'],2,'Le interfacce cambiano, e le app vere possono anche collegare modelli o strumenti diversi.']]
 },
 pl:{
-  back:'< Warstwa 01', core:'A.C.EON Core', menu:'MENU', close:'Zamknij',
+  back:'< Warstwa 01', core:'Twenty Words Core', menu:'MENU', close:'Zamknij',
   eyebrow:'LAYER_01 / temat 02 / szczegółowo', title:'Ani magia, ani kalkulator',
   lead:'Stawiamy AI na swoim miejscu. To nie wszechwiedząca wyrocznia i nie puste gadanie. I nie kalkulator: działa zupełnie inaczej.',
   mapT:'Na tej stronie', go:'Zaczynamy',
@@ -458,7 +458,7 @@ pl:{
   q_pass:'Temat zaliczony, naklejka jest twoja.', q_fail:'Prawie. Przeczytaj wyjaśnienia i spróbuj jeszcze raz.', q_again:'Jeszcze raz',
   f_next:'Następny temat: W czym pomoże ci już dziś', f_back:'Wróć do warstwy 01',
   st:'Sztuczka odkryta', st_got:'Naklejka: {n}',
-  dr_parts:'Sekcje', dr_lang:'Język', dr_prev:'Poprzedni temat', dr_next:'Następny temat', dr_layer:'Wróć do warstwy 01', dr_course:'Do wyboru kursu', dr_core:'A.C.EON Core',
+  dr_parts:'Sekcje', dr_lang:'Język', dr_prev:'Poprzedni temat', dr_next:'Następny temat', dr_layer:'Wróć do warstwy 01', dr_course:'Do wyboru kursu', dr_core:'Twenty Words Core',
   say0:'Dziś rozbieramy magię. Ostrożnie, nic się nie zepsuje.', say1:'Dwa doły. Ja stałbym pośrodku.', say2:'Porównajmy mnie z kalkulatorem. On lepiej liczy, ja lepiej piszę listy.',
   say3:'Rozłóż zadania. Niektórych lepiej mi nie dawać.', say4:'Pokażę ci sztuczkę. Potem wyjaśnię, jak działa.', say5:'Potrafię brzmieć bardzo pewnie. Nie zawsze znaczy to, że mam rację.',
   say6:'Mogę mieszkać w czacie, w głośniku, w samochodzie. W środku jestem ten sam.', say7:'Finał. Trzy pytania i naklejka jest twoja.',

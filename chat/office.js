@@ -1,4 +1,4 @@
-/* A.C.EON · ОФИС ИИ: симулятор жизни агентов.
+/* Twenty Words · ОФИС ИИ: симулятор жизни агентов.
    Сцена рисуется Canvas 2D в родном размере 640x320 и увеличивается целым числом без сглаживания,
    так чтобы закрыть экран целиком; что не влезло, листается. Фон img/office.png нарисован Codex
    по схеме из клеток 16x16 (зал на 16 столов, лаунж, кухня, переговорка, серверная), роботы рисуются кодом.
@@ -986,7 +986,7 @@ function applyTexts(){
   bgmBtn.title=T('music.toggle');
   document.getElementById('back').textContent=T('back');
   document.getElementById('ttl-b').textContent=T('title');
-  document.title='A.C.EON · '+T('title');
+  document.title='Twenty Words · '+T('title');
   agentsBtn.querySelector('.lbl').textContent=T('agents');
   document.getElementById('dr-t').textContent=T('agents');
   document.getElementById('term-open').textContent=T('term.open');
@@ -1030,7 +1030,7 @@ window.OfficeAPI={W,H,agents,pets,byId,imgs,POI,SOFA,SEATS,TY,BY,CORR,onC,random
 
 /* ---------- загрузка ---------- */
 const bootEl=document.getElementById('boot'), bootL=document.getElementById('bootl');
-const BOOT=['<b>A.C.EON // AI OFFICE</b>','','> STAFF REGISTRY..... '+REAL.length+'/'+DEFS.length,'> DESKS.............. '+SEATS.length,'> OBSERVER........... '+obsId,'> OPENING DOOR'];
+const BOOT=['<b>TWENTY WORDS // AI OFFICE</b>','','> STAFF REGISTRY..... '+REAL.length+'/'+DEFS.length,'> DESKS.............. '+SEATS.length,'> OBSERVER........... '+obsId,'> OPENING DOOR'];
 BOOT.forEach((l,i)=>setTimeout(()=>{ bootL.innerHTML+=(i?'\n':'')+l; },reduceMotion?0:i*150));
 function hideBoot(){ bootEl.classList.add('gone'); setTimeout(()=>bootEl.remove(),450); }
 

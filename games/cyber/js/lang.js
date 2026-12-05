@@ -1,4 +1,4 @@
-/* A.C.EON BREACH: тексты. Пока русский и английский, остальные языки берут английский.
+/* Twenty Words BREACH: тексты. Пока русский и английский, остальные языки берут английский.
    Разметка внутри строк (её разбирает prologue.js):
      [a]...[/a] янтарь (прошлое, меч)   [c]...[/c] циан (защита)   [r] затёртая плашка */
 (function(){
@@ -18,7 +18,7 @@ var L={
 "pr.k.sword":"rule of the game",
 "pr.k.shield":"shield // start",
 
-"pr.boot.1":"A.C.EON SECURITY RANGE",
+"pr.boot.1":"TWENTY WORDS SECURITY RANGE",
 "pr.boot.2":"case files ..... ok",
 "pr.boot.3":"access rights ..... [c]confirmed[/c]",
 
@@ -70,7 +70,7 @@ var L={
 "pr.k.sword":"правило игры",
 "pr.k.shield":"щит // старт",
 
-"pr.boot.1":"A.C.EON SECURITY RANGE",
+"pr.boot.1":"TWENTY WORDS SECURITY RANGE",
 "pr.boot.2":"материалы дела ..... ок",
 "pr.boot.3":"права доступа ..... [c]подтверждены[/c]",
 

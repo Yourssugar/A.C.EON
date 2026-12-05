@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   A.C.EON UNIVERSE BRIDGE
+   TWENTY WORDS UNIVERSE BRIDGE
    Подключение на любой странице сайта (до основного скрипта):
      <script src="/A.C.EON/universe.js"></script>
    Читает вселенную, выбранную на главной (localStorage),

@@ -416,7 +416,7 @@ addEventListener('popstate',()=>closeMenu(true));
 /* ---------- тексты ---------- */
 function texts(){
   document.documentElement.lang=lang();
-  document.title=T('title')+' / LAYER_01 / NODE AI / A.C.EON';
+  document.title=T('title')+' / LAYER_01 / NODE AI / TWENTY WORDS';
   document.querySelectorAll('[data-k]').forEach(el=>{ el.textContent=T(el.dataset.k); });
   $('back').textContent=T('back'); $('core').querySelector('.lbl').textContent=T('core');
   menuBtn.querySelector('.lbl').textContent=T('menu'); menuBtn.setAttribute('aria-label',T('menu'));

@@ -237,7 +237,7 @@ var D={
 "Аа":"Aa",
 "Шрифт":["Font", "Schrift", "Police", "Fuente", "Font", "Czcionka"],
 "Язык":["Language", "Sprache", "Langue", "Idioma", "Lingua", "Język"],
-"Страница собрана в FORGE (A.C.EON).":["Page built in FORGE (A.C.EON).", "Seite erstellt mit FORGE (A.C.EON).", "Page créée avec FORGE (A.C.EON).", "Página creada con FORGE (A.C.EON).", "Pagina creata con FORGE (A.C.EON).", "Strona zbudowana w FORGE (A.C.EON)."],
+"Страница собрана в FORGE (Twenty Words).":["Page built in FORGE (Twenty Words).", "Seite erstellt mit FORGE (Twenty Words).", "Page créée avec FORGE (Twenty Words).", "Página creada con FORGE (Twenty Words).", "Pagina creata con FORGE (Twenty Words).", "Strona zbudowana w FORGE (Twenty Words)."],
 "index.html - разметка страницы":["index.html - page markup", "index.html - Seitenstruktur", "index.html - structure de la page", "index.html - estructura de la página", "index.html - struttura della pagina", "index.html - struktura strony"],
 "css/style.css - оформление":["css/style.css - styles", "css/style.css - Gestaltung", "css/style.css - styles", "css/style.css - estilos", "css/style.css - stili", "css/style.css - wygląd"],
 "js/script.js - JavaScript (таймеры, кнопки, форма)":["js/script.js - JavaScript (timers, buttons, form)", "js/script.js - JavaScript (Timer, Buttons, Formular)", "js/script.js - JavaScript (minuteurs, boutons, formulaire)", "js/script.js - JavaScript (temporizadores, botones, formulario)", "js/script.js - JavaScript (timer, pulsanti, modulo)", "js/script.js - JavaScript (liczniki, przyciski, formularz)"],

@@ -1,4 +1,4 @@
-/* A.C.EON BATTLESHIP: тексты интерфейса на 7 языках. */
+/* Twenty Words BATTLESHIP: тексты интерфейса на 7 языках. */
 (function(){
 'use strict';
 var L={

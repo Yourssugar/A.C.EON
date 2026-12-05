@@ -15,11 +15,11 @@ en:{
   'ar.title':'MEMORY ARCHIVE','ar.back':'< GUESTBOOK','ar.skip':'skip',
   'ar.t1':['Everything changes. People grow up and leave. Technology grows old. Even a world that seemed permanent one day becomes a different one.',
     'But a few words can hold a moment: a thought, a feeling, a mood. A piece of us, the way we were right now.',
-    'In the A.C.EON Studio guestbook every message becomes a star. The memory archive keeps these traces so that one day someone looks up and learns:',
+    'In the Twenty Words Studio guestbook every message becomes a star. The memory archive keeps these traces so that one day someone looks up and learns:',
     'you were here. And your words were real.'],
   'ar.t2':['We could not stop time.',
     'Something disappeared. Someone left.',
-    'But your words remained. As stars in the A.C.EON Studio sky.',
+    'But your words remained. As stars in the Twenty Words Studio sky.',
     'You were here. And it was real.']
 },
 ru:{
@@ -35,11 +35,11 @@ ru:{
   'ar.title':'АРХИВ ПАМЯТИ','ar.back':'< ГОСТЕВАЯ','ar.skip':'пропустить',
   'ar.t1':['Всё меняется. Люди взрослеют и уходят. Технологии устаревают. Даже мир, который казался постоянным, однажды становится другим.',
     'Но несколько слов способны удержать мгновение: мысль, чувство, настроение. Частицу нас такими, какими мы были сейчас.',
-    'В гостевой книге A.C.EON Studio каждое послание становится звездой. Архив памяти бережёт эти следы, чтобы однажды кто-то поднял глаза и узнал:',
+    'В гостевой книге Twenty Words Studio каждое послание становится звездой. Архив памяти бережёт эти следы, чтобы однажды кто-то поднял глаза и узнал:',
     'вы были здесь. И ваши слова были настоящими.'],
   'ar.t2':['Мы не смогли остановить время.',
     'Что-то исчезло. Кто-то ушёл.',
-    'Но ваши слова остались. Звёздами на небе A.C.EON Studio.',
+    'Но ваши слова остались. Звёздами на небе Twenty Words Studio.',
     'Вы были здесь. И это было настоящим.']
 },
 de:{
@@ -55,11 +55,11 @@ de:{
   'ar.title':'ARCHIV DER ERINNERUNG','ar.back':'< GÄSTEBUCH','ar.skip':'überspringen',
   'ar.t1':['Alles verändert sich. Menschen werden erwachsen und gehen. Technik veraltet. Selbst eine Welt, die beständig schien, wird eines Tages eine andere.',
     'Doch ein paar Worte können einen Augenblick festhalten: einen Gedanken, ein Gefühl, eine Stimmung. Ein Stück von uns, so wie wir gerade waren.',
-    'Im Gästebuch von A.C.EON Studio wird jede Nachricht zu einem Stern. Das Archiv der Erinnerung bewahrt diese Spuren, damit eines Tages jemand aufblickt und erfährt:',
+    'Im Gästebuch von Twenty Words Studio wird jede Nachricht zu einem Stern. Das Archiv der Erinnerung bewahrt diese Spuren, damit eines Tages jemand aufblickt und erfährt:',
     'ihr wart hier. Und eure Worte waren echt.'],
   'ar.t2':['Wir konnten die Zeit nicht anhalten.',
     'Etwas ist verschwunden. Jemand ist gegangen.',
-    'Doch eure Worte sind geblieben. Als Sterne am Himmel von A.C.EON Studio.',
+    'Doch eure Worte sind geblieben. Als Sterne am Himmel von Twenty Words Studio.',
     'Ihr wart hier. Und es war echt.']
 },
 fr:{
@@ -75,11 +75,11 @@ fr:{
   'ar.title':'ARCHIVE DE LA MÉMOIRE','ar.back':'< LIVRE D\'OR','ar.skip':'passer',
   'ar.t1':['Tout change. Les gens grandissent et s\'en vont. Les technologies vieillissent. Même un monde qui semblait immuable devient un jour un autre.',
     'Mais quelques mots peuvent retenir un instant : une pensée, un sentiment, une humeur. Une part de nous, tels que nous étions à ce moment-là.',
-    'Dans le livre d\'or d\'A.C.EON Studio, chaque message devient une étoile. L\'archive de la mémoire garde ces traces pour qu\'un jour quelqu\'un lève les yeux et apprenne :',
+    'Dans le livre d\'or de Twenty Words Studio, chaque message devient une étoile. L\'archive de la mémoire garde ces traces pour qu\'un jour quelqu\'un lève les yeux et apprenne :',
     'vous étiez là. Et vos mots étaient vrais.'],
   'ar.t2':['Nous n\'avons pas pu arrêter le temps.',
     'Quelque chose a disparu. Quelqu\'un est parti.',
-    'Mais vos mots sont restés. Comme des étoiles dans le ciel d\'A.C.EON Studio.',
+    'Mais vos mots sont restés. Comme des étoiles dans le ciel de Twenty Words Studio.',
     'Vous étiez là. Et c\'était vrai.']
 },
 es:{
@@ -95,11 +95,11 @@ es:{
   'ar.title':'ARCHIVO DE LA MEMORIA','ar.back':'< LIBRO DE VISITAS','ar.skip':'saltar',
   'ar.t1':['Todo cambia. Las personas crecen y se van. La tecnología envejece. Incluso un mundo que parecía eterno un día se vuelve otro.',
     'Pero unas pocas palabras pueden sostener un instante: un pensamiento, un sentimiento, un estado de ánimo. Una parte de nosotros, tal como éramos ahora.',
-    'En el libro de visitas de A.C.EON Studio cada mensaje se convierte en una estrella. El archivo de la memoria guarda estas huellas para que un día alguien levante la vista y sepa:',
+    'En el libro de visitas de Twenty Words Studio cada mensaje se convierte en una estrella. El archivo de la memoria guarda estas huellas para que un día alguien levante la vista y sepa:',
     'estuvieron aquí. Y sus palabras eran reales.'],
   'ar.t2':['No pudimos detener el tiempo.',
     'Algo desapareció. Alguien se fue.',
-    'Pero sus palabras quedaron. Como estrellas en el cielo de A.C.EON Studio.',
+    'Pero sus palabras quedaron. Como estrellas en el cielo de Twenty Words Studio.',
     'Estuvieron aquí. Y fue real.']
 },
 it:{
@@ -115,11 +115,11 @@ it:{
   'ar.title':'ARCHIVIO DELLA MEMORIA','ar.back':'< LIBRO DEGLI OSPITI','ar.skip':'salta',
   'ar.t1':['Tutto cambia. Le persone crescono e se ne vanno. Le tecnologie invecchiano. Perfino un mondo che sembrava immutabile un giorno diventa un altro.',
     'Ma poche parole possono trattenere un attimo: un pensiero, un sentimento, uno stato d\'animo. Una parte di noi, così come eravamo adesso.',
-    'Nel libro degli ospiti di A.C.EON Studio ogni messaggio diventa una stella. L\'archivio della memoria custodisce queste tracce perché un giorno qualcuno alzi lo sguardo e sappia:',
+    'Nel libro degli ospiti di Twenty Words Studio ogni messaggio diventa una stella. L\'archivio della memoria custodisce queste tracce perché un giorno qualcuno alzi lo sguardo e sappia:',
     'voi eravate qui. E le vostre parole erano vere.'],
   'ar.t2':['Non siamo riusciti a fermare il tempo.',
     'Qualcosa è scomparso. Qualcuno se n\'è andato.',
-    'Ma le vostre parole sono rimaste. Come stelle nel cielo di A.C.EON Studio.',
+    'Ma le vostre parole sono rimaste. Come stelle nel cielo di Twenty Words Studio.',
     'Eravate qui. Ed era vero.']
 },
 pl:{
@@ -135,11 +135,11 @@ pl:{
   'ar.title':'ARCHIWUM PAMIĘCI','ar.back':'< KSIĘGA GOŚCI','ar.skip':'pomiń',
   'ar.t1':['Wszystko się zmienia. Ludzie dorastają i odchodzą. Technologie się starzeją. Nawet świat, który wydawał się stały, pewnego dnia staje się inny.',
     'Ale kilka słów potrafi zatrzymać chwilę: myśl, uczucie, nastrój. Cząstkę nas takich, jakimi byliśmy właśnie teraz.',
-    'W księdze gości A.C.EON Studio każda wiadomość staje się gwiazdą. Archiwum pamięci strzeże tych śladów, aby pewnego dnia ktoś podniósł wzrok i dowiedział się:',
+    'W księdze gości Twenty Words Studio każda wiadomość staje się gwiazdą. Archiwum pamięci strzeże tych śladów, aby pewnego dnia ktoś podniósł wzrok i dowiedział się:',
     'byliście tutaj. I wasze słowa były prawdziwe.'],
   'ar.t2':['Nie zdołaliśmy zatrzymać czasu.',
     'Coś zniknęło. Ktoś odszedł.',
-    'Ale wasze słowa zostały. Jako gwiazdy na niebie A.C.EON Studio.',
+    'Ale wasze słowa zostały. Jako gwiazdy na niebie Twenty Words Studio.',
     'Byliście tutaj. I to było prawdziwe.']
 }
 };

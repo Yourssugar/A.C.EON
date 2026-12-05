@@ -1,4 +1,4 @@
-/* A.C.EON FLOOD: тексты интерфейса на 7 языках. */
+/* Twenty Words FLOOD: тексты интерфейса на 7 языках. */
 (function(){
 'use strict';
 var L={

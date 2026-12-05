@@ -1,7 +1,7 @@
 /* LAYER_01 "Здравствуй, машина": тексты и данные пособий на 7 языках. Недостающий ключ берётся из en. */
 window.L01_LANG={
 ru:{
-  back:'< Курс', core:'A.C.EON Core', menu:'МЕНЮ', close:'Закрыть',
+  back:'< Курс', core:'Twenty Words Core', menu:'МЕНЮ', close:'Закрыть',
   eyebrow:'NODE AI / LAYER_01 / новичок', title:'Здравствуй, машина',
   lead:'Этот слой не сделает из тебя инженера. Он нужен, чтобы перестать считать ИИ туманной магией и спокойно с ним заговорить.',
   go:'Поехали', mapT:'Что в слое',
@@ -50,7 +50,7 @@ ru:{
   fin_t:'Первый контакт есть', fin_can:'Теперь ты умеешь:', fin1:'понимать, что ИИ угадывает вероятное, а не знает правду', fin2:'собирать запрос из цели, контекста и формата', fin3:'не верить уверенному тону без проверки',
   fin_next:'Дальше: LAYER_02', fin_course:'К выбору курса', fin_lock:'Пройди проверку, чтобы отметить слой.',
   st_t:'Наклейки', st_got:'Наклейка: {n}', st1:'Угадыватель слов', st2:'Ловец выдумок', st3:'Мастер рычага', st4:'Сборщик запросов', st5:'Дипломат', st6:'Первый контакт',
-  dr_topics:'Темы', dr_more:'Подробные разборы', dr_lang:'Язык', dr_course:'К выбору курса', dr_core:'A.C.EON Core',
+  dr_topics:'Темы', dr_more:'Подробные разборы', dr_lang:'Язык', dr_course:'К выбору курса', dr_core:'Twenty Words Core',
   say0:'Привет. Я NODE. Пройдём первый слой вместе, без спешки.', say1:'Сыграем: угадай, какое слово я бы выбрал.', say2:'Скажу честно: иногда я сочиняю. Поймай меня.',
   say3:'Дёрни рычаг, посмотрим, чем я пригожусь.', say4:'Собери мне нормальный запрос. Я в долгу не останусь.', say5:'Двигай стрелку. Посмотрим, как я реагирую на тон.',
   say6:'Финал. Почини меня правильными ответами.', say7:'Первый контакт установлен. Неплохо для начала.',
@@ -131,7 +131,7 @@ ru:{
   ]
 },
 en:{
-  back:'< Course', core:'A.C.EON Core', menu:'MENU', close:'Close',
+  back:'< Course', core:'Twenty Words Core', menu:'MENU', close:'Close',
   eyebrow:'NODE AI / LAYER_01 / beginner', title:'Hello, machine',
   lead:'This layer will not turn you into an engineer. It is here so you stop seeing AI as foggy magic and can talk to it calmly.',
   go:'Let\'s go', mapT:'In this layer',
@@ -173,7 +173,7 @@ en:{
   fin_t:'First contact made', fin_can:'Now you can:', fin1:'see that AI guesses what is likely, it does not know the truth', fin2:'build a request from goal, context and format', fin3:'not trust a confident tone without checking',
   fin_next:'Next: LAYER_02', fin_course:'Back to courses', fin_lock:'Pass the check to mark the layer.',
   st_t:'Stickers', st_got:'Sticker: {n}', st1:'Word guesser', st2:'Lie catcher', st3:'Lever master', st4:'Request builder', st5:'Diplomat', st6:'First contact',
-  dr_topics:'Topics', dr_more:'Detailed lessons', dr_lang:'Language', dr_course:'Back to courses', dr_core:'A.C.EON Core',
+  dr_topics:'Topics', dr_more:'Detailed lessons', dr_lang:'Language', dr_course:'Back to courses', dr_core:'Twenty Words Core',
   say0:'Hi. I am NODE. Let\'s go through the first layer together, no rush.', say1:'Let\'s play: guess which word I would pick.', say2:'Honestly, sometimes I make things up. Catch me.',
   say3:'Pull the lever, let\'s see what I am good for.', say4:'Build me a decent request. I will return the favor.', say5:'Move the needle. Let\'s see how I react to tone.',
   say6:'Final round. Fix me with right answers.', say7:'First contact made. Not bad for a start.',
@@ -254,7 +254,7 @@ en:{
   ]
 },
 de:{
-  back:'< Kurs', core:'A.C.EON Core', menu:'MENÜ', close:'Schließen',
+  back:'< Kurs', core:'Twenty Words Core', menu:'MENÜ', close:'Schließen',
   eyebrow:'NODE AI / LAYER_01 / Einsteiger', title:'Hallo, Maschine',
   lead:'Diese Ebene macht dich nicht zum Ingenieur. Sie hilft dir, KI nicht mehr als nebulöse Magie zu sehen und ruhig mit ihr zu reden.',
   go:'Los geht\'s', mapT:'In dieser Ebene',
@@ -296,7 +296,7 @@ de:{
   fin_t:'Erster Kontakt hergestellt', fin_can:'Jetzt kannst du:', fin1:'verstehen, dass KI das Wahrscheinliche rät und nicht die Wahrheit kennt', fin2:'eine Anfrage aus Ziel, Kontext und Format bauen', fin3:'einem selbstsicheren Ton nicht ungeprüft glauben',
   fin_next:'Weiter: LAYER_02', fin_course:'Zur Kurswahl', fin_lock:'Mach den Test, um die Ebene zu markieren.',
   st_t:'Sticker', st_got:'Sticker: {n}', st1:'Worträtsler', st2:'Lügenfänger', st3:'Hebelmeister', st4:'Anfragenbauer', st5:'Diplomat', st6:'Erster Kontakt',
-  dr_topics:'Themen', dr_more:'Ausführliche Lektionen', dr_lang:'Sprache', dr_course:'Zur Kurswahl', dr_core:'A.C.EON Core',
+  dr_topics:'Themen', dr_more:'Ausführliche Lektionen', dr_lang:'Sprache', dr_course:'Zur Kurswahl', dr_core:'Twenty Words Core',
   say0:'Hallo. Ich bin NODE. Gehen wir die erste Ebene zusammen durch, ohne Eile.', say1:'Spielen wir: Rate, welches Wort ich nehmen würde.', say2:'Ehrlich gesagt, manchmal erfinde ich etwas. Erwisch mich.',
   say3:'Zieh am Hebel, mal sehen, wofür ich gut bin.', say4:'Bau mir eine ordentliche Anfrage. Ich revanchiere mich.', say5:'Beweg die Nadel. Mal sehen, wie ich auf den Ton reagiere.',
   say6:'Finale. Repariere mich mit richtigen Antworten.', say7:'Erster Kontakt hergestellt. Nicht schlecht für den Anfang.',
@@ -377,7 +377,7 @@ de:{
   ]
 },
 fr:{
-  back:'< Cours', core:'A.C.EON Core', menu:'MENU', close:'Fermer',
+  back:'< Cours', core:'Twenty Words Core', menu:'MENU', close:'Fermer',
   eyebrow:'NODE AI / LAYER_01 / débutant', title:'Bonjour, machine',
   lead:'Cette couche ne fera pas de toi un ingénieur. Elle sert à arrêter de voir l\'IA comme une magie floue et à lui parler calmement.',
   go:'C\'est parti', mapT:'Dans cette couche',
@@ -419,7 +419,7 @@ fr:{
   fin_t:'Premier contact établi', fin_can:'Maintenant tu sais :', fin1:'que l\'IA devine le probable, elle ne connaît pas la vérité', fin2:'construire une demande avec but, contexte et format', fin3:'ne pas croire un ton assuré sans vérifier',
   fin_next:'Suite : LAYER_02', fin_course:'Retour aux cours', fin_lock:'Passe le test pour marquer la couche.',
   st_t:'Autocollants', st_got:'Autocollant : {n}', st1:'Devin de mots', st2:'Chasseur de bobards', st3:'Roi du levier', st4:'Bâtisseur de demandes', st5:'Diplomate', st6:'Premier contact',
-  dr_topics:'Thèmes', dr_more:'Leçons détaillées', dr_lang:'Langue', dr_course:'Retour aux cours', dr_core:'A.C.EON Core',
+  dr_topics:'Thèmes', dr_more:'Leçons détaillées', dr_lang:'Langue', dr_course:'Retour aux cours', dr_core:'Twenty Words Core',
   say0:'Salut. Je suis NODE. On fait la première couche ensemble, sans se presser.', say1:'Jouons : devine quel mot je choisirais.', say2:'Pour être honnête, j\'invente parfois. Attrape-moi.',
   say3:'Tire le levier, voyons à quoi je sers.', say4:'Fais-moi une demande correcte. Je te le rendrai.', say5:'Bouge l\'aiguille. Voyons comment je réagis au ton.',
   say6:'Finale. Répare-moi avec de bonnes réponses.', say7:'Premier contact établi. Pas mal pour un début.',
@@ -500,7 +500,7 @@ fr:{
   ]
 },
 es:{
-  back:'< Curso', core:'A.C.EON Core', menu:'MENÚ', close:'Cerrar',
+  back:'< Curso', core:'Twenty Words Core', menu:'MENÚ', close:'Cerrar',
   eyebrow:'NODE AI / LAYER_01 / principiante', title:'Hola, máquina',
   lead:'Esta capa no te convertirá en ingeniero. Sirve para dejar de ver la IA como magia borrosa y hablar con ella con calma.',
   go:'Vamos', mapT:'En esta capa',
@@ -542,7 +542,7 @@ es:{
   fin_t:'Primer contacto hecho', fin_can:'Ahora sabes:', fin1:'que la IA adivina lo probable, no conoce la verdad', fin2:'armar una petición con objetivo, contexto y formato', fin3:'no creer un tono seguro sin comprobar',
   fin_next:'Siguiente: LAYER_02', fin_course:'Volver a los cursos', fin_lock:'Supera la prueba para marcar la capa.',
   st_t:'Pegatinas', st_got:'Pegatina: {n}', st1:'Adivino de palabras', st2:'Cazador de inventos', st3:'Maestro de la palanca', st4:'Constructor de peticiones', st5:'Diplomático', st6:'Primer contacto',
-  dr_topics:'Temas', dr_more:'Lecciones detalladas', dr_lang:'Idioma', dr_course:'Volver a los cursos', dr_core:'A.C.EON Core',
+  dr_topics:'Temas', dr_more:'Lecciones detalladas', dr_lang:'Idioma', dr_course:'Volver a los cursos', dr_core:'Twenty Words Core',
   say0:'Hola. Soy NODE. Hagamos la primera capa juntos, sin prisa.', say1:'Juguemos: adivina qué palabra elegiría yo.', say2:'Siendo sincero, a veces me invento cosas. Píllame.',
   say3:'Tira de la palanca, a ver para qué sirvo.', say4:'Ármame una petición decente. Te lo devolveré.', say5:'Mueve la aguja. A ver cómo reacciono al tono.',
   say6:'Final. Repárame con respuestas correctas.', say7:'Primer contacto hecho. Nada mal para empezar.',
@@ -623,7 +623,7 @@ es:{
   ]
 },
 it:{
-  back:'< Corso', core:'A.C.EON Core', menu:'MENU', close:'Chiudi',
+  back:'< Corso', core:'Twenty Words Core', menu:'MENU', close:'Chiudi',
   eyebrow:'NODE AI / LAYER_01 / principiante', title:'Ciao, macchina',
   lead:'Questo strato non ti renderà un ingegnere. Serve a smettere di vedere l\'IA come magia nebulosa e a parlarle con calma.',
   go:'Andiamo', mapT:'In questo strato',
@@ -665,7 +665,7 @@ it:{
   fin_t:'Primo contatto riuscito', fin_can:'Ora sai:', fin1:'che l\'IA indovina il probabile, non conosce la verità', fin2:'costruire una richiesta con scopo, contesto e formato', fin3:'non fidarti di un tono sicuro senza verificare',
   fin_next:'Avanti: LAYER_02', fin_course:'Torna ai corsi', fin_lock:'Supera la verifica per segnare lo strato.',
   st_t:'Adesivi', st_got:'Adesivo: {n}', st1:'Indovino di parole', st2:'Cacciatore di bufale', st3:'Mago della leva', st4:'Costruttore di richieste', st5:'Diplomatico', st6:'Primo contatto',
-  dr_topics:'Temi', dr_more:'Lezioni dettagliate', dr_lang:'Lingua', dr_course:'Torna ai corsi', dr_core:'A.C.EON Core',
+  dr_topics:'Temi', dr_more:'Lezioni dettagliate', dr_lang:'Lingua', dr_course:'Torna ai corsi', dr_core:'Twenty Words Core',
   say0:'Ciao. Sono NODE. Facciamo il primo strato insieme, senza fretta.', say1:'Giochiamo: indovina quale parola sceglierei.', say2:'Sinceramente, a volte invento. Beccami.',
   say3:'Tira la leva, vediamo a cosa servo.', say4:'Costruiscimi una richiesta decente. Ricambierò.', say5:'Muovi la lancetta. Vediamo come reagisco al tono.',
   say6:'Finale. Riparami con le risposte giuste.', say7:'Primo contatto riuscito. Niente male per iniziare.',
@@ -746,7 +746,7 @@ it:{
   ]
 },
 pl:{
-  back:'< Kurs', core:'A.C.EON Core', menu:'MENU', close:'Zamknij',
+  back:'< Kurs', core:'Twenty Words Core', menu:'MENU', close:'Zamknij',
   eyebrow:'NODE AI / LAYER_01 / początkujący', title:'Witaj, maszyno',
   lead:'Ta warstwa nie zrobi z ciebie inżyniera. Jest po to, żebyś przestał widzieć w AI mglistą magię i spokojnie z nią porozmawiał.',
   go:'Zaczynamy', mapT:'W tej warstwie',
@@ -788,7 +788,7 @@ pl:{
   fin_t:'Pierwszy kontakt nawiązany', fin_can:'Teraz potrafisz:', fin1:'rozumieć, że AI zgaduje prawdopodobne, a nie zna prawdy', fin2:'złożyć zapytanie z celu, kontekstu i formy', fin3:'nie wierzyć pewnemu tonowi bez sprawdzenia',
   fin_next:'Dalej: LAYER_02', fin_course:'Do wyboru kursu', fin_lock:'Zalicz test, żeby zaznaczyć warstwę.',
   st_t:'Naklejki', st_got:'Naklejka: {n}', st1:'Zgadywacz słów', st2:'Łowca zmyśleń', st3:'Mistrz dźwigni', st4:'Budowniczy zapytań', st5:'Dyplomata', st6:'Pierwszy kontakt',
-  dr_topics:'Tematy', dr_more:'Szczegółowe lekcje', dr_lang:'Język', dr_course:'Do wyboru kursu', dr_core:'A.C.EON Core',
+  dr_topics:'Tematy', dr_more:'Szczegółowe lekcje', dr_lang:'Język', dr_course:'Do wyboru kursu', dr_core:'Twenty Words Core',
   say0:'Cześć. Jestem NODE. Przejdźmy razem pierwszą warstwę, bez pośpiechu.', say1:'Zagrajmy: zgadnij, jakie słowo bym wybrał.', say2:'Szczerze mówiąc, czasem zmyślam. Złap mnie.',
   say3:'Pociągnij dźwignię, zobaczymy, do czego się przydam.', say4:'Złóż mi porządne zapytanie. Odwdzięczę się.', say5:'Ruszaj wskazówką. Zobaczymy, jak reaguję na ton.',
   say6:'Finał. Napraw mnie dobrymi odpowiedziami.', say7:'Pierwszy kontakt nawiązany. Nieźle jak na początek.',

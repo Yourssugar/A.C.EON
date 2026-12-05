@@ -1,4 +1,4 @@
-/* A.C.EON · Гостевая книга: логика страницы.
+/* Twenty Words · Гостевая книга: логика страницы.
    Сервер прежний: адрес берётся из Guestbook/config.json на GitHub, GET /entries?count=N, POST /entry {name, phrase}.
    Следы плывут справа налево за 20 минут, высота следа зависит от его id (как раньше).
    Память в localStorage 'aceon:gb': свои записи (id), последний увиденный id, имя для формы, сколько раз смотрел архив.
@@ -382,7 +382,7 @@ document.addEventListener('click',e=>{ langMenu.classList.remove('on'); });
 document.getElementById('back').addEventListener('click',()=>{ location.href=ROOT+'A.C.EON_Core/'; });
 document.getElementById('rb').addEventListener('click',()=>loadEntries(false));
 function applyTexts(){
-  document.title='A.C.EON · '+T('title');
+  document.title='Twenty Words · '+T('title');
   document.getElementById('ttl').textContent='✦ '+T('title');
   document.getElementById('back').textContent=T('back');
   langBtn.textContent=lang().toUpperCase(); langBtn.title=T('lang.title');

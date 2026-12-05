@@ -1,4 +1,4 @@
-/* A.C.EON BUBBLES: тексты интерфейса на 7 языках. */
+/* Twenty Words BUBBLES: тексты интерфейса на 7 языках. */
 (function(){
 'use strict';
 var L={

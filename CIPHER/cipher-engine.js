@@ -1,12 +1,12 @@
 // ============================================================
-// A.C.EON // CIPHER ENGINE
+// TWENTY WORDS // CIPHER ENGINE
 // Работает и в браузере (<script src>), и в Node (require) для тестов.
 // Каждая операция строго обратима (кроме сведений в desc).
 // ============================================================
 (function (root) {
 "use strict";
 
-const SITE_KEY = "A.C.EON//SINGULARITY//KEY";
+const SITE_KEY = "TWENTY WORDS//SINGULARITY//KEY";
 function err(code, extra) { const e = new Error(code); e.code = code; if (extra) Object.assign(e, extra); return e; }
 
 const ALPH = {

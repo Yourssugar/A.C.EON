@@ -1,4 +1,4 @@
-/* A.C.EON ARCADE: загрузка three.js (WebGL) для 3D-режимов игр.
+/* Twenty Words ARCADE: загрузка three.js (WebGL) для 3D-режимов игр.
    Файл библиотеки лежит в games/shared/three/ и качается только когда игрок включает 3D.
 
    Three3D.supported()          есть ли WebGL и динамический импорт

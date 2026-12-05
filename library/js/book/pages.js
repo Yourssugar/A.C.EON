@@ -221,7 +221,7 @@ function ornament(ctx, cx, cy, w, color) {
 
 function drawTitle(ctx, W, H, book) {
   const cx = W * 0.53;
-  centerText(ctx, 'A.C.EON STUDIO', cx, H * 0.16, `600 ${Math.round(W * 0.022)}px ${DISPLAY}`, 'rgba(60,40,26,0.6)', W * 0.008);
+  centerText(ctx, 'TWENTY WORDS STUDIO', cx, H * 0.16, `600 ${Math.round(W * 0.022)}px ${DISPLAY}`, 'rgba(60,40,26,0.6)', W * 0.008);
   centerText(ctx, book.title.toUpperCase(), cx, H * 0.38, `600 ${Math.round(W * 0.085)}px ${DISPLAY}`, '#20150e', W * 0.004);
   ornament(ctx, cx, H * 0.45, W * 0.42, '#7a2b24');
   centerText(ctx, book.form, cx, H * 0.51, `italic 500 ${Math.round(W * 0.045)}px ${DISPLAY}`, '#3a281b');
@@ -318,7 +318,7 @@ function drawEnd(ctx, W, H, side, final) {
   if (final) {
     centerText(ctx, 'Конец', cx, H * 0.45, `italic 500 ${Math.round(W * 0.06)}px ${DISPLAY}`, '#2a1b12');
     ornament(ctx, cx, H * 0.51, W * 0.3, 'rgba(110,40,30,0.7)');
-    centerText(ctx, 'A.C.EON STUDIO', cx, H * 0.82, `600 ${Math.round(W * 0.02)}px ${DISPLAY}`, 'rgba(60,40,26,0.5)', W * 0.008);
+    centerText(ctx, 'TWENTY WORDS STUDIO', cx, H * 0.82, `600 ${Math.round(W * 0.02)}px ${DISPLAY}`, 'rgba(60,40,26,0.5)', W * 0.008);
   } else {
     ornament(ctx, cx, H * 0.48, W * 0.22, 'rgba(110,60,40,0.45)');
   }

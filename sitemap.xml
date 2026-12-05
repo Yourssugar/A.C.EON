@@ -1,35 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/</loc>
-    <priority>1.0</priority>
-  </url>
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/idolls/</loc>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/library/</loc>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/games/cyber/courses/sqli/</loc>
-  </url>
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/games/cyber/courses/xss/</loc>
-  </url>
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/music/</loc>
-  </url>
-
-  <url>
-    <loc>https://yourssugar.github.io/A.C.EON/bonus/nft/</loc>
-  </url>
-
+  <url><loc>https://twentywordsstudio.com/</loc></url>
+  <url><loc>https://twentywordsstudio.com/info/</loc></url>
+  <url><loc>https://twentywordsstudio.com/A.C.EON_Core/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/2048/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/aceonium/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/battleship/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/breakout/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/bubbles/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/checkers/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/chess/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/cyber/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/flood/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/mastermind/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/minesweeper/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/pong/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/puzzle15/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/quiz/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/runner/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/simon/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/snake/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/solitaire/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/stacker/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/tetris/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/tictactoe/</loc></url>
+  <url><loc>https://twentywordsstudio.com/games/wordle/</loc></url>
+  <url><loc>https://twentywordsstudio.com/Music%20archive/</loc></url>
+  <url><loc>https://twentywordsstudio.com/fragment02/</loc></url>
+  <url><loc>https://twentywordsstudio.com/idolls/</loc></url>
+  <url><loc>https://twentywordsstudio.com/library/</loc></url>
+  <url><loc>https://twentywordsstudio.com/astro/</loc></url>
+  <url><loc>https://twentywordsstudio.com/CIPHER/</loc></url>
+  <url><loc>https://twentywordsstudio.com/chat/</loc></url>
+  <url><loc>https://twentywordsstudio.com/Guestbook/</loc></url>
+  <url><loc>https://twentywordsstudio.com/LODA/OEIS/</loc></url>
+  <url><loc>https://twentywordsstudio.com/aceon-coin/coin-info.html</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/HTML-CSS-JS/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/grafika/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/zvuk/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/montazh/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/fony/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/bit/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/igry/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/koleso/</loc></url>
+  <url><loc>https://twentywordsstudio.com/forge/otkrytka/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_01/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_02/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_04/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_05/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_01/what-is-ai/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_01/not-magic/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_01/human-use/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_01/first-request/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_01/human-mode/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_02/anatomy/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_02/errors/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_02/interfaces/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_02/iteration/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_02/model-types/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/api/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/embeddings/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/pipeline/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/rag/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/seatbelt/</loc></url>
+  <url><loc>https://twentywordsstudio.com/AI%20course/layer_03/tokens-context/</loc></url>
 </urlset>

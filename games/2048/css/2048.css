@@ -1,4 +1,4 @@
-/* A.C.EON 2048: меню, поле, плитки, три темы.
+/* Twenty Words 2048: меню, поле, плитки, три темы.
    Размер клетки --cell и зазор --gap ставит 2048.js (layout). Темы: body.th-neon / th-classic / th-term. */
 
 body{display:flex;flex-direction:column;}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A.C.EON // Поиск формул</title>
+<title>Twenty Words // Поиск формул</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e14'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' fill='%2335d0c0' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -142,7 +142,7 @@ footer{padding:44px 0 68px;color:var(--dim);font-size:14px;font-family:var(--mon
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">A.C.EON // вычисления в браузере</span>
+    <span class="eyebrow">Twenty Words // вычисления в браузере</span>
     <h1>У этих чисел<br>нет формулы</h1>
     <p class="lede">Есть числовые ряды, которые идут по какому-то правилу, но само правило пока никто не записал. Твой браузер может его искать. Прямо здесь, пока открыта вкладка.</p>
     <div class="ticker" id="ticker" aria-hidden="true"></div>
@@ -242,7 +242,7 @@ footer{padding:44px 0 68px;color:var(--dim);font-size:14px;font-family:var(--mon
   <div class="wrap">
     <span class="eyebrow">консоль</span>
     <h2>Попробовать</h2>
-    <p>Ниже последовательность из OEIS. Браузер подбирает короткую программу, которая выдаёт её числа. Каждый запуск берёт другую последовательность. Когда узел A.C.EON включён, задания приходят с него и находки уходят на проверку; когда выключен, страница работает на локальном наборе.</p>
+    <p>Ниже последовательность из OEIS. Браузер подбирает короткую программу, которая выдаёт её числа. Каждый запуск берёт другую последовательность. Когда узел Twenty Words включён, задания приходят с него и находки уходят на проверку; когда выключен, страница работает на локальном наборе.</p>
     <div class="seqline"><a class="lbl" id="target-id" href="https://oeis.org/" target="_blank" rel="noopener">A000000</a><span id="target-strip"></span></div>
 
     <div class="console" id="console">
@@ -288,7 +288,7 @@ footer{padding:44px 0 68px;color:var(--dim);font-size:14px;font-family:var(--mon
 </section>
 
 <footer>
-  <div class="wrap">A.C.EON. Каркас превью. Перебор настоящий, задача тренировочная.</div>
+  <div class="wrap">Twenty Words. Каркас превью. Перебор настоящий, задача тренировочная.</div>
 </footer>
 
 <script src="../engine/loda.js"></script>
@@ -642,7 +642,7 @@ function finishRun(state, note){
 }
 
 function setSource(){
-  sourceLabel.textContent = SERVER ? 'источник: узел A.C.EON' : 'источник: локально';
+  sourceLabel.textContent = SERVER ? 'источник: узел Twenty Words' : 'источник: локально';
 }
 async function detectServer(){
   if(!hasProtocol) return null;

@@ -1,4 +1,4 @@
-/* A.C.EON CHESS: меню, партия, интерфейс, персонаж A.C.EON, итоги.
+/* Twenty Words CHESS: меню, партия, интерфейс, персонаж Twenty Words, итоги.
    Правила rules.js, движок engine.js, режимы и уровни modes.js, часы clock.js,
    подсказки coach.js, доска board2d.js, фигуры pieces.js, тексты lang.js. */
 (function(){

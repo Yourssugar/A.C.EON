@@ -1,7 +1,7 @@
-/* A.C.EON // ASTRO: тексты интерфейса и прогноза, 7 языков. */
+/* Twenty Words // ASTRO: тексты интерфейса и прогноза, 7 языков. */
 (function(){var L={};
 L.ru={
-"back":"< A.C.EON","lang":"Язык","set":"Настройки","sub":"Небо, гороскоп и натальная карта",
+"back":"< Twenty Words","lang":"Язык","set":"Настройки","sub":"Небо, гороскоп и натальная карта",
 "tabFc":"Прогноз","tabMap":"Моя карта","tabSyn":"Пара",
 "skyMoon":"Луна: {ph}, {ill}%","skyMoonIn":"Луна в знаке {s}","skyMerc":"Меркурий {st}","skySun":"Солнце в знаке {s}",
 "retro":"ретроградный","direct":"директный",
@@ -92,7 +92,7 @@ L.ru={
 "cat.syn":["Две карты рядом. Как два кота на одной крыше.","Линии между вами я считал сам. Почти не отвлекался."]
 };
 L.en={
-"back":"< A.C.EON","lang":"Language","set":"Settings","sub":"Sky, horoscope and birth chart",
+"back":"< Twenty Words","lang":"Language","set":"Settings","sub":"Sky, horoscope and birth chart",
 "tabFc":"Forecast","tabMap":"My chart","tabSyn":"Couple",
 "skyMoon":"Moon: {ph}, {ill}%","skyMoonIn":"Moon in {s}","skyMerc":"Mercury {st}","skySun":"Sun in {s}",
 "retro":"retrograde","direct":"direct",
@@ -183,7 +183,7 @@ L.en={
 "cat.syn":["Two charts side by side. Like two cats on one roof.","I counted the lines between you myself. Barely got distracted."]
 };
 L.de={
-"back":"< A.C.EON","lang":"Sprache","set":"Einstellungen","sub":"Himmel, Horoskop und Geburtshoroskop",
+"back":"< Twenty Words","lang":"Sprache","set":"Einstellungen","sub":"Himmel, Horoskop und Geburtshoroskop",
 "tabFc":"Prognose","tabMap":"Mein Horoskop","tabSyn":"Paar",
 "skyMoon":"Mond: {ph}, {ill}%","skyMoonIn":"Mond in {s}","skyMerc":"Merkur {st}","skySun":"Sonne in {s}",
 "retro":"rückläufig","direct":"direktläufig",
@@ -274,7 +274,7 @@ L.de={
 "cat.syn":["Zwei Horoskope nebeneinander. Wie zwei Katzen auf einem Dach.","Die Linien zwischen euch habe ich selbst gezählt. Kaum abgelenkt."]
 };
 L.fr={
-"back":"< A.C.EON","lang":"Langue","set":"Réglages","sub":"Ciel, horoscope et thème natal",
+"back":"< Twenty Words","lang":"Langue","set":"Réglages","sub":"Ciel, horoscope et thème natal",
 "tabFc":"Prévisions","tabMap":"Mon thème","tabSyn":"Couple",
 "skyMoon":"Lune : {ph}, {ill}%","skyMoonIn":"Lune en {s}","skyMerc":"Mercure {st}","skySun":"Soleil en {s}",
 "retro":"rétrograde","direct":"direct",
@@ -365,7 +365,7 @@ L.fr={
 "cat.syn":["Deux thèmes côte à côte. Comme deux chats sur un même toit.","J'ai compté les lignes entre vous moi-même. Presque sans distraction."]
 };
 L.es={
-"back":"< A.C.EON","lang":"Idioma","set":"Ajustes","sub":"Cielo, horóscopo y carta natal",
+"back":"< Twenty Words","lang":"Idioma","set":"Ajustes","sub":"Cielo, horóscopo y carta natal",
 "tabFc":"Pronóstico","tabMap":"Mi carta","tabSyn":"Pareja",
 "skyMoon":"Luna: {ph}, {ill}%","skyMoonIn":"Luna en {s}","skyMerc":"Mercurio {st}","skySun":"Sol en {s}",
 "retro":"retrógrado","direct":"directo",
@@ -456,7 +456,7 @@ L.es={
 "cat.syn":["Dos cartas juntas. Como dos gatos en un mismo tejado.","Las líneas entre vosotros las conté yo. Casi sin distraerme."]
 };
 L.it={
-"back":"< A.C.EON","lang":"Lingua","set":"Impostazioni","sub":"Cielo, oroscopo e tema natale",
+"back":"< Twenty Words","lang":"Lingua","set":"Impostazioni","sub":"Cielo, oroscopo e tema natale",
 "tabFc":"Previsioni","tabMap":"Il mio tema","tabSyn":"Coppia",
 "skyMoon":"Luna: {ph}, {ill}%","skyMoonIn":"Luna in {s}","skyMerc":"Mercurio {st}","skySun":"Sole in {s}",
 "retro":"retrogrado","direct":"diretto",
@@ -547,7 +547,7 @@ L.it={
 "cat.syn":["Due temi uno accanto all'altro. Come due gatti sullo stesso tetto.","Le linee tra voi le ho contate io. Quasi senza distrarmi."]
 };
 L.pl={
-"back":"< A.C.EON","lang":"Język","set":"Ustawienia","sub":"Niebo, horoskop i kosmogram",
+"back":"< Twenty Words","lang":"Język","set":"Ustawienia","sub":"Niebo, horoskop i kosmogram",
 "tabFc":"Prognoza","tabMap":"Mój kosmogram","tabSyn":"Para",
 "skyMoon":"Księżyc: {ph}, {ill}%","skyMoonIn":"Księżyc w znaku {s}","skyMerc":"Merkury {st}","skySun":"Słońce w znaku {s}",
 "retro":"retrogradny","direct":"prosty",

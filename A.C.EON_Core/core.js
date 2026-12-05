@@ -1,4 +1,4 @@
-/* A.C.EON · NETWORK: ядро сайта, карта всех разделов.
+/* Twenty Words · NETWORK: ядро сайта, карта всех разделов.
    Данные: nodes.js (сектора и страницы), lang.js (тексты). Рисует WebGL, подписи обычным HTML.
    Если WebGL нет, остаётся карта списком. */
 (function(){
@@ -396,7 +396,7 @@ function glInit(){
     nebTex=gl.createTexture();
     skyInit();
   }catch(e){
-    if(window.console)console.warn('A.C.EON core: WebGL off,',e&&e.message);
+    if(window.console)console.warn('Twenty Words core: WebGL off,',e&&e.message);
     gl=null; return false;
   }
   return true;
@@ -1487,7 +1487,7 @@ function whisper(){
 /* --- загрузка --- */
 const GID=Math.random().toString(36).substr(2,8).toUpperCase();
 const LINES=[
-  {t:'A.C.EON  NETWORK   v3.0',                 c:'ca', d:0},
+  {t:'TWENTY WORDS  NETWORK   v3.0',                 c:'ca', d:0},
   {t:'RE-ENTRY DETECTED: COLD PATH',            c:'cy', d:240},
   {t:'> SIGNAL RE-SYNC.......................', c:'',   d:560,  sx:'OK',    sc:'cg'},
   {t:'> WORMHOLE RESIDUE.....................', c:'',   d:1050, sx:'TRACE', sc:'cy'},

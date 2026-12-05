@@ -959,7 +959,7 @@ function buildFolder(st){
     (p.js?"<script src=\"js/script.js\"></script>\n":"")+"</body>\n</html>\n";
   var files=[{name:"index.html",data:enc.encode(html)},{name:"css/style.css",data:enc.encode(css+"\n")}];
   if(p.js) files.push({name:"js/script.js",data:enc.encode(p.js+"\n")});
-  files.push({name:"README.txt",data:enc.encode(L("Страница собрана в FORGE (A.C.EON).")+"\r\n\r\n"+L("index.html - разметка страницы")+"\r\n"+L("css/style.css - оформление")+"\r\n"+(p.js?L("js/script.js - JavaScript (таймеры, кнопки, форма)")+"\r\n":"")+(imgs.length?L("img/ - ваши фото")+"\r\n":"")+"\r\n"+L("Откройте index.html в браузере. Чтобы выложить в интернет, загрузите всю папку на любой хостинг (GitHub Pages, Netlify, Neocities).")+"\r\n")});
+  files.push({name:"README.txt",data:enc.encode(L("Страница собрана в FORGE (Twenty Words).")+"\r\n\r\n"+L("index.html - разметка страницы")+"\r\n"+L("css/style.css - оформление")+"\r\n"+(p.js?L("js/script.js - JavaScript (таймеры, кнопки, форма)")+"\r\n":"")+(imgs.length?L("img/ - ваши фото")+"\r\n":"")+"\r\n"+L("Откройте index.html в браузере. Чтобы выложить в интернет, загрузите всю папку на любой хостинг (GitHub Pages, Netlify, Neocities).")+"\r\n")});
   return makeZip(files.concat(imgs));
 }
 

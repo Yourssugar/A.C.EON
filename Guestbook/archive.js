@@ -1,4 +1,4 @@
-/* A.C.EON · Архив памяти.
+/* Twenty Words · Архив памяти.
    Сценарий поверх неба гостевой (gb.js + sky.js):
    1 небо как есть (из гостевой: несколько секунд, интерфейс гаснет; при прямом заходе 12-16 с)
    2 распад 12-14 с: звёзды падают и бьются в агонии, свет уходит из туманностей, следы гостей
@@ -84,7 +84,7 @@ function run(from){
       renderBox(box);
     });
     skip.textContent=T('ar.skip'); back.textContent=T('ar.back');
-    document.title='A.C.EON · '+T('ar.title');
+    document.title='Twenty Words · '+T('ar.title');
   }
   fillTexts(); GB.onLang=fillTexts;
   function size(){ gcv.width=innerWidth; gcv.height=innerHeight; }

@@ -1,4 +1,4 @@
-/* A.C.EON BATTLESHIP: меню, расстановка, бой, игра вдвоём, залпы, победа.
+/* Twenty Words BATTLESHIP: меню, расстановка, бой, игра вдвоём, залпы, победа.
    Правила и ИИ в rules.js, тексты в lang.js. */
 (function(){
 'use strict';

@@ -1,4 +1,4 @@
-/* A.C.EON MASTERMIND: тексты интерфейса на 7 языках. */
+/* Twenty Words MASTERMIND: тексты интерфейса на 7 языках. */
 (function(){
 'use strict';
 var L={

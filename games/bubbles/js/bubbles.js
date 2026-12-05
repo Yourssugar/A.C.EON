@@ -1,4 +1,4 @@
-/* A.C.EON BUBBLES: меню, режимы, ввод, статистика, сохранения.
+/* Twenty Words BUBBLES: меню, режимы, ввод, статистика, сохранения.
    Правила в rules.js, уровни в levels.js, рисование в view.js, тексты в lang.js. */
 (function(){
 'use strict';

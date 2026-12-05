@@ -1,4 +1,4 @@
-/* Карта сети A.C.EON: сектора и страницы ядра.
+/* Карта сети Twenty Words: сектора и страницы ядра.
 
    Новая страница = одна запись в CORE_NODES:
      {id:'racer', sector:'games', name:'WASTELAND', url:'../games/racer/', status:'beta', added:'2026-11-02',
@@ -42,7 +42,7 @@ window.CORE_NODES = [
   /* музыка */
   {id:'music_archive', sector:'music', name:'MUSIC ARCHIVE', url:'../Music%20archive/', status:'live', w:2.8,
    tag:{ru:'плеер', en:'player', de:'Player', fr:'lecteur', es:'reproductor', it:'player', pl:'odtwarzacz'},
-   desc:{ru:'Все треки A.C.EON в одном плеере.', en:'Every A.C.EON track in one player.', de:'Alle A.C.EON-Tracks in einem Player.', fr:'Tous les morceaux A.C.EON dans un seul lecteur.', es:'Todas las pistas de A.C.EON en un reproductor.', it:'Tutte le tracce A.C.EON in un unico player.', pl:'Wszystkie utwory A.C.EON w jednym odtwarzaczu.'}},
+   desc:{ru:'Все треки Twenty Words в одном плеере.', en:'Every Twenty Words track in one player.', de:'Alle Twenty-Words-Tracks in einem Player.', fr:'Tous les morceaux Twenty Words dans un seul lecteur.', es:'Todas las pistas de Twenty Words en un reproductor.', it:'Tutte le tracce Twenty Words in un unico player.', pl:'Wszystkie utwory Twenty Words w jednym odtwarzaczu.'}},
   {id:'liguria', sector:'music', name:{ru:'ЛИГУРИЯ', en:'LIGURIA', de:'LIGURIEN', fr:'LIGURIE', es:'LIGURIA', it:'LIGURIA', pl:'LIGURIA'}, url:'../fragment02/', status:'live', w:2.2,
    tag:{ru:'история песни', en:'song story', de:'Song-Geschichte', fr:'histoire d\'un titre', es:'historia de canción', it:'storia di un brano', pl:'historia piosenki'},
    desc:{ru:'Как родилась песня: интерактивная скороговорка.', en:'How the song was born: an interactive tongue twister.', de:'Wie der Song entstand: ein interaktiver Zungenbrecher.', fr:'Comment le titre est né : un virelangue interactif.', es:'Cómo nació la canción: un trabalenguas interactivo.', it:'Come è nato il brano: uno scioglilingua interattivo.', pl:'Jak powstała piosenka: interaktywny łamaniec językowy.'}},
@@ -58,13 +58,13 @@ window.CORE_NODES = [
   /* студия */
   {id:'info', sector:'studio', name:'INFO', url:'../info/', status:'live', w:2.4,
    tag:{ru:'о проекте', en:'about', de:'über uns', fr:'à propos', es:'sobre el proyecto', it:'il progetto', pl:'o projekcie'},
-   desc:{ru:'Что такое A.C.EON и как он появился.', en:'What A.C.EON is and how it began.', de:'Was A.C.EON ist und wie es begann.', fr:'Ce qu\'est A.C.EON et comment tout a commencé.', es:'Qué es A.C.EON y cómo empezó.', it:'Cos\'è A.C.EON e come è nato.', pl:'Czym jest A.C.EON i jak powstał.'}},
-  {id:'youtube', sector:'studio', name:'A.C.EON YT', url:'https://www.youtube.com/@A.C.EONStudio', external:true, status:'live', w:2.3,
+   desc:{ru:'Что такое Twenty Words и как он появился.', en:'What Twenty Words is and how it began.', de:'Was Twenty Words ist und wie es begann.', fr:'Ce qu\'est Twenty Words et comment tout a commencé.', es:'Qué es Twenty Words y cómo empezó.', it:'Cos\'è Twenty Words e come è nato.', pl:'Czym jest Twenty Words i jak powstał.'}},
+  {id:'youtube', sector:'studio', name:'Twenty Words YT', url:'https://www.youtube.com/@A.C.EONStudio', external:true, status:'live', w:2.3,
    tag:{ru:'видео', en:'video', de:'Video', fr:'vidéo', es:'vídeo', it:'video', pl:'wideo'},
    desc:{ru:'Официальный канал студии на YouTube.', en:'The studio\'s official YouTube channel.', de:'Der offizielle YouTube-Kanal des Studios.', fr:'La chaîne YouTube officielle du studio.', es:'El canal oficial del estudio en YouTube.', it:'Il canale YouTube ufficiale dello studio.', pl:'Oficjalny kanał studia na YouTube.'}},
   {id:'coin', sector:'studio', name:'A.C.EON COIN', url:'../aceon-coin/coin-info.html', status:'dev', w:2.2,
    tag:{ru:'монета', en:'coin', de:'Münze', fr:'pièce', es:'moneda', it:'moneta', pl:'moneta'},
-   desc:{ru:'Монета A.C.EON: что это и зачем.', en:'The A.C.EON coin: what it is and why.', de:'Die A.C.EON-Münze: was sie ist und wozu.', fr:'La pièce A.C.EON : ce que c\'est et à quoi elle sert.', es:'La moneda A.C.EON: qué es y para qué.', it:'La moneta A.C.EON: cos\'è e a cosa serve.', pl:'Moneta A.C.EON: czym jest i po co.'}},
+   desc:{ru:'Монета Twenty Words: что это и зачем.', en:'The A.C.EON coin: what it is and why.', de:'Die Twenty-Words-Münze: was sie ist und wozu.', fr:'La pièce Twenty Words : ce que c\'est et à quoi elle sert.', es:'La moneda Twenty Words: qué es y para qué.', it:'La moneta Twenty Words: cos\'è e a cosa serve.', pl:'Moneta Twenty Words: czym jest i po co.'}},
   {id:'loda', sector:'studio', name:'LODA/OEIS', url:'../LODA/OEIS/index.html', status:'beta', w:2.1,
    tag:{ru:'наука', en:'science', de:'Wissenschaft', fr:'science', es:'ciencia', it:'scienza', pl:'nauka'},
    desc:{ru:'Совместный поиск математических последовательностей прямо в браузере.', en:'Collaborative search for integer sequences, right in the browser.', de:'Gemeinsame Suche nach Zahlenfolgen, direkt im Browser.', fr:'Recherche collaborative de suites d\'entiers, dans le navigateur.', es:'Búsqueda colaborativa de sucesiones de enteros, en el navegador.', it:'Ricerca collaborativa di successioni di interi, nel browser.', pl:'Wspólne poszukiwanie ciągów liczbowych, prosto w przeglądarce.'}},

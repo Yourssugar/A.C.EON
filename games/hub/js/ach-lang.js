@@ -1,11 +1,11 @@
-/* A.C.EON ARCADE: условия достижений для альбома (7 языков). Названия карточек в shared/achievements.js. */
+/* Twenty Words ARCADE: условия достижений для альбома (7 языков). Названия карточек в shared/achievements.js. */
 (function(){
 'use strict';
 var L={
 "en": {
 "ad.chess_1": "Win a game against the computer.",
-"ad.chess_2": "Beat the A.C.EON Professional level.",
-"ad.chess_3": "Beat the A.C.EON Expert or Grandmaster level.",
+"ad.chess_2": "Beat the Twenty Words Professional level.",
+"ad.chess_3": "Beat the Twenty Words Expert or Grandmaster level.",
 "ad.solitaire_1": "Win any solitaire game.",
 "ad.solitaire_2": "Win 10 solitaire games.",
 "ad.solitaire_3": "Win Spider with four suits.",
@@ -73,8 +73,8 @@ var L={
 },
 "ru": {
 "ad.chess_1": "Выиграйте партию у компьютера.",
-"ad.chess_2": "Победите уровень «A.C.EON Профессионал».",
-"ad.chess_3": "Победите уровень «A.C.EON Эксперт» или «Гроссмейстер».",
+"ad.chess_2": "Победите уровень «Twenty Words Профессионал».",
+"ad.chess_3": "Победите уровень «Twenty Words Эксперт» или «Гроссмейстер».",
 "ad.solitaire_1": "Разложите любой пасьянс.",
 "ad.solitaire_2": "Разложите 10 пасьянсов.",
 "ad.solitaire_3": "Разложите «Паука» на четыре масти.",
@@ -142,7 +142,7 @@ var L={
 },
 "de": {
 "ad.chess_1": "Gewinne eine Partie gegen den Computer.",
-"ad.chess_2": "Besiege die Stufe A.C.EON Profi.",
+"ad.chess_2": "Besiege die Stufe Twenty Words Profi.",
 "ad.chess_3": "Besiege die Stufe Experte oder Großmeister.",
 "ad.solitaire_1": "Gewinne ein beliebiges Solitär.",
 "ad.solitaire_2": "Gewinne 10 Solitärspiele.",
@@ -211,7 +211,7 @@ var L={
 },
 "fr": {
 "ad.chess_1": "Gagnez une partie contre l'ordinateur.",
-"ad.chess_2": "Battez le niveau A.C.EON Professionnel.",
+"ad.chess_2": "Battez le niveau Twenty Words Professionnel.",
 "ad.chess_3": "Battez le niveau Expert ou Grand maître.",
 "ad.solitaire_1": "Gagnez une partie de solitaire.",
 "ad.solitaire_2": "Gagnez 10 parties de solitaire.",
@@ -280,7 +280,7 @@ var L={
 },
 "es": {
 "ad.chess_1": "Gana una partida al ordenador.",
-"ad.chess_2": "Vence al nivel A.C.EON Profesional.",
+"ad.chess_2": "Vence al nivel Twenty Words Profesional.",
 "ad.chess_3": "Vence al nivel Experto o Gran maestro.",
 "ad.solitaire_1": "Gana cualquier solitario.",
 "ad.solitaire_2": "Gana 10 solitarios.",
@@ -349,7 +349,7 @@ var L={
 },
 "it": {
 "ad.chess_1": "Vinci una partita contro il computer.",
-"ad.chess_2": "Batti il livello A.C.EON Professionista.",
+"ad.chess_2": "Batti il livello Twenty Words Professionista.",
 "ad.chess_3": "Batti il livello Esperto o Grande maestro.",
 "ad.solitaire_1": "Vinci un solitario qualsiasi.",
 "ad.solitaire_2": "Vinci 10 solitari.",
@@ -418,7 +418,7 @@ var L={
 },
 "pl": {
 "ad.chess_1": "Wygraj partię z komputerem.",
-"ad.chess_2": "Pokonaj poziom A.C.EON Profesjonalista.",
+"ad.chess_2": "Pokonaj poziom Twenty Words Profesjonalista.",
 "ad.chess_3": "Pokonaj poziom Ekspert lub Arcymistrz.",
 "ad.solitaire_1": "Ułóż dowolny pasjans.",
 "ad.solitaire_2": "Ułóż 10 pasjansów.",

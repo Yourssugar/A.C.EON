@@ -1,4 +1,4 @@
-/* A.C.EON BREAKOUT: тексты интерфейса на 7 языках. */
+/* Twenty Words BREAKOUT: тексты интерфейса на 7 языках. */
 (function(){
 'use strict';
 var L={

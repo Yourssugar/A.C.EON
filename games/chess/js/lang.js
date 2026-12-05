@@ -1,4 +1,4 @@
-/* A.C.EON CHESS: тексты интерфейса.
+/* Twenty Words CHESS: тексты интерфейса.
    Новый язык: скопировать блок en, перевести, добавить код в games/shared/i18n.js. */
 (function(){
 'use strict';
@@ -6,7 +6,7 @@ var L={};
 
 L.en={
   'lvl.training':'TRAINING','lvl.adaptive':'ADAPTIVE','lvl.blitz':'ADAPTIVE BLITZ','desc.training':'Practice with hints. The engine shows the best move, rates each of your moves and shows who is ahead. The opponent level is taken from Adaptive and does not change here.','desc.adaptive':'The opponent adjusts to you. Win and it gets stronger, lose and it gets weaker, until you win about half of your games.','desc.blitz':'Adaptive opponent against the clock. The level starts two steps below Adaptive and changes with your blitz results. Run out of time and you lose.','pop.level':'LEVEL','pop.games':'GAMES','pop.winrate':'WINS','pop.undo':'UNDO','pop.undoN':'{n} PER GAME','pop.unlimited':'UNLIMITED','pop.no':'NO','pop.hints':'HINTS','pop.yes':'YES','pop.clock':'CLOCK','pop.min':'{n} MIN','menu.time':'TIME','time.5':'5 MIN','time.10':'10 MIN','game.undo':'UNDO ({n})','game.undoInf':'UNDO','game.hint':'HINT','msg.hint':'HINT: {move}','msg.analysing':'ANALYSING...','msg.undone':'MOVE TAKEN BACK','q.good':'GOOD MOVE','q.inacc':'INACCURACY','q.mistake':'MISTAKE','q.blunder':'BLUNDER','reason.time':'TIME OUT','reason.timeDraw':'TIME OUT, NO MATING MATERIAL','reason.abandoned':'GAME ABANDONED','rep.level':'LEVEL','lvl.n':'LVL {n}','clock.you':'YOU','clock.ai':'AI',
-  'lic.link':'LICENSES','lic.title':'LICENSES','lic.stockfish':'Chess engine by T. Romstad, M. Costalba, J. Kiiski, G. Linscott and contributors. Browser build by Niklas Fiekas. Source code:','lic.own':'Game code, pieces and design: A.C.EON Studio.',
+  'lic.link':'LICENSES','lic.title':'LICENSES','lic.stockfish':'Chess engine by T. Romstad, M. Costalba, J. Kiiski, G. Linscott and contributors. Browser build by Niklas Fiekas. Source code:','lic.own':'Game code, pieces and design: Twenty Words Studio.',
   'ch.title':'CHESS',
   'menu.sub':'STOCKFISH ENGINE / 8 MODES',
   'menu.opponent':'OPPONENT','menu.setup':'SETUP','menu.view':'VIEW','menu.board':'BOARD','menu.side':'SIDE',
@@ -14,7 +14,7 @@ L.en={
   'theme.wood':'WOOD','theme.neon':'NEON','menu.pieces':'PIECES','pieces.svg':'DRAWN','pieces.art':'PICTURES',
   'side.w':'WHITE','side.b':'BLACK','side.r':'RANDOM',
   'lvl.beginner':'BEGINNER',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'EXPERT','lvl.aceon_grandmaster':'GRANDMASTER',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'EXPERT','lvl.aceon_grandmaster':'GRANDMASTER',
   'desc.beginner':'Plays fast and makes mistakes. Good for learning the rules and first games.',
   'desc.aceon_professional':'Stockfish at full strength. Most players will lose.',
   'desc.aceon_expert':'Sees deep tactics several moves ahead. For experienced players.',
@@ -26,7 +26,7 @@ L.en={
   'cap.title':'CAPTURED','cap.you':'BY YOU','cap.ai':'BY AI',
   'msg.turn':'YOUR TURN','msg.turnSide':'YOUR TURN ({side})','msg.aiFirst':'AI MOVES FIRST',
   'msg.check':'CHECK! YOUR TURN','msg.loading':'LOADING ENGINE...',
-  'msg.think':'AI THINKING','msg.thinkAceon':'A.C.EON THINKING','msg.thinkExpert':'EXPERT CALCULATING','msg.thinkGm':'GRANDMASTER CALCULATING',
+  'msg.think':'AI THINKING','msg.thinkAceon':'TWENTY WORDS THINKING','msg.thinkExpert':'EXPERT CALCULATING','msg.thinkGm':'GRANDMASTER CALCULATING',
   'msg.depth':'DEPTH {d}','msg.offline':'ENGINE OFFLINE. LOCAL AI...','msg.local':'LOCAL AI. YOUR TURN',
   'res.win':'YOU WIN!','res.lose':'AI WINS.','res.draw':'DRAW.',
   'reason.mate':'CHECKMATE','reason.stalemate':'STALEMATE','reason.insufficient':'INSUFFICIENT MATERIAL',
@@ -48,7 +48,7 @@ L.en={
 
 L.ru={
   'lvl.training':'ОБУЧЕНИЕ','lvl.adaptive':'АДАПТИВНЫЙ','lvl.blitz':'АДАПТИВНЫЙ БЛИЦ','desc.training':'Тренировка с подсказками. Движок показывает лучший ход, оценивает каждый твой ход и показывает, у кого перевес. Уровень соперника берётся из адаптивного режима и здесь не меняется.','desc.adaptive':'Соперник подстраивается под тебя. Выиграл: он становится сильнее, проиграл: слабее, пока ты не будешь выигрывать примерно половину партий.','desc.blitz':'Адаптивный соперник на время. Уровень начинается на две ступени ниже адаптивного и меняется по результатам блиц-партий. Кончилось время: поражение.','pop.level':'УРОВЕНЬ','pop.games':'ПАРТИЙ','pop.winrate':'ПОБЕД','pop.undo':'ОТМЕНА ХОДА','pop.undoN':'{n} ЗА ПАРТИЮ','pop.unlimited':'БЕЗ ОГРАНИЧЕНИЙ','pop.no':'НЕТ','pop.hints':'ПОДСКАЗКИ','pop.yes':'ДА','pop.clock':'ЧАСЫ','pop.min':'{n} МИН','menu.time':'ВРЕМЯ','time.5':'5 МИН','time.10':'10 МИН','game.undo':'ОТМЕНА ({n})','game.undoInf':'ОТМЕНА','game.hint':'ПОДСКАЗКА','msg.hint':'ПОДСКАЗКА: {move}','msg.analysing':'АНАЛИЗ...','msg.undone':'ХОД ОТМЕНЁН','q.good':'ХОРОШИЙ ХОД','q.inacc':'НЕТОЧНОСТЬ','q.mistake':'ОШИБКА','q.blunder':'ЗЕВОК','reason.time':'ВРЕМЯ ВЫШЛО','reason.timeDraw':'ВРЕМЯ ВЫШЛО, НО МАТ НЕВОЗМОЖЕН','reason.abandoned':'ПАРТИЯ БРОШЕНА','rep.level':'УРОВЕНЬ','lvl.n':'УР. {n}','clock.you':'ВЫ','clock.ai':'ИИ',
-  'lic.link':'ЛИЦЕНЗИИ','lic.title':'ЛИЦЕНЗИИ','lic.stockfish':'Шахматный движок: T. Romstad, M. Costalba, J. Kiiski, G. Linscott и другие авторы. Сборка для браузера: Niklas Fiekas. Исходный код:','lic.own':'Код игры, фигуры и оформление: A.C.EON Studio.',
+  'lic.link':'ЛИЦЕНЗИИ','lic.title':'ЛИЦЕНЗИИ','lic.stockfish':'Шахматный движок: T. Romstad, M. Costalba, J. Kiiski, G. Linscott и другие авторы. Сборка для браузера: Niklas Fiekas. Исходный код:','lic.own':'Код игры, фигуры и оформление: Twenty Words Studio.',
   'ch.title':'ШАХМАТЫ',
   'menu.sub':'ДВИЖОК STOCKFISH / 8 РЕЖИМОВ',
   'menu.opponent':'СОПЕРНИК','menu.setup':'НАСТРОЙКИ','menu.view':'ВИД','menu.board':'ДОСКА','menu.side':'ЦВЕТ',
@@ -56,7 +56,7 @@ L.ru={
   'theme.wood':'ДЕРЕВО','theme.neon':'НЕОН','menu.pieces':'ФИГУРЫ','pieces.svg':'РИСОВАННЫЕ','pieces.art':'КАРТИНКИ',
   'side.w':'БЕЛЫЕ','side.b':'ЧЁРНЫЕ','side.r':'СЛУЧАЙНО',
   'lvl.beginner':'НОВИЧОК',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'ЭКСПЕРТ','lvl.aceon_grandmaster':'ГРОССМЕЙСТЕР',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'ЭКСПЕРТ','lvl.aceon_grandmaster':'ГРОССМЕЙСТЕР',
   'desc.beginner':'Ходит быстро и ошибается. Подходит, чтобы выучить правила и сыграть первые партии.',
   'desc.aceon_professional':'Stockfish в полную силу. Большинство игроков проиграют.',
   'desc.aceon_expert':'Видит глубокую тактику на несколько ходов вперёд. Для опытных игроков.',
@@ -68,7 +68,7 @@ L.ru={
   'cap.title':'ВЗЯТЫЕ','cap.you':'ВАМИ','cap.ai':'ИИ',
   'msg.turn':'ВАШ ХОД','msg.turnSide':'ВАШ ХОД ({side})','msg.aiFirst':'ПЕРВЫМ ХОДИТ ИИ',
   'msg.check':'ШАХ! ВАШ ХОД','msg.loading':'ЗАГРУЗКА ДВИЖКА...',
-  'msg.think':'ИИ ДУМАЕТ','msg.thinkAceon':'A.C.EON ДУМАЕТ','msg.thinkExpert':'ЭКСПЕРТ СЧИТАЕТ','msg.thinkGm':'ГРОССМЕЙСТЕР СЧИТАЕТ',
+  'msg.think':'ИИ ДУМАЕТ','msg.thinkAceon':'TWENTY WORDS ДУМАЕТ','msg.thinkExpert':'ЭКСПЕРТ СЧИТАЕТ','msg.thinkGm':'ГРОССМЕЙСТЕР СЧИТАЕТ',
   'msg.depth':'ГЛУБИНА {d}','msg.offline':'ДВИЖОК НЕДОСТУПЕН. ЛОКАЛЬНЫЙ ИИ...','msg.local':'ЛОКАЛЬНЫЙ ИИ. ВАШ ХОД',
   'res.win':'ВЫ ПОБЕДИЛИ!','res.lose':'ПОБЕДИЛ ИИ.','res.draw':'НИЧЬЯ.',
   'reason.mate':'МАТ','reason.stalemate':'ПАТ','reason.insufficient':'НЕДОСТАТОЧНО МАТЕРИАЛА',
@@ -90,7 +90,7 @@ L.ru={
 
 L.de={
   'lvl.training':'TRAINING','lvl.adaptive':'ADAPTIV','lvl.blitz':'ADAPTIV BLITZ','desc.training':'Üben mit Hilfen. Die Engine zeigt den besten Zug, bewertet jeden deiner Züge und zeigt, wer vorne liegt. Die Gegnerstufe kommt aus dem Adaptiv-Modus und ändert sich hier nicht.','desc.adaptive':'Der Gegner passt sich an. Gewinnst du, wird er stärker, verlierst du, wird er schwächer, bis du etwa die Hälfte der Partien gewinnst.','desc.blitz':'Adaptiver Gegner auf Zeit. Die Stufe beginnt zwei Schritte unter Adaptiv und ändert sich mit deinen Blitz-Ergebnissen. Zeit abgelaufen: Niederlage.','pop.level':'STUFE','pop.games':'PARTIEN','pop.winrate':'SIEGE','pop.undo':'ZURÜCK','pop.undoN':'{n} PRO PARTIE','pop.unlimited':'UNBEGRENZT','pop.no':'NEIN','pop.hints':'HILFEN','pop.yes':'JA','pop.clock':'UHR','pop.min':'{n} MIN','menu.time':'ZEIT','time.5':'5 MIN','time.10':'10 MIN','game.undo':'ZURÜCK ({n})','game.undoInf':'ZURÜCK','game.hint':'TIPP','msg.hint':'TIPP: {move}','msg.analysing':'ANALYSE...','msg.undone':'ZUG ZURÜCKGENOMMEN','q.good':'GUTER ZUG','q.inacc':'UNGENAUIGKEIT','q.mistake':'FEHLER','q.blunder':'PATZER','reason.time':'ZEIT ABGELAUFEN','reason.timeDraw':'ZEIT ABGELAUFEN, MATT UNMÖGLICH','reason.abandoned':'PARTIE ABGEBROCHEN','rep.level':'STUFE','lvl.n':'ST. {n}','clock.you':'DU','clock.ai':'KI',
-  'lic.link':'LIZENZEN','lic.title':'LIZENZEN','lic.stockfish':'Schach-Engine von T. Romstad, M. Costalba, J. Kiiski, G. Linscott und weiteren Autoren. Browser-Version von Niklas Fiekas. Quellcode:','lic.own':'Spielcode, Figuren und Design: A.C.EON Studio.',
+  'lic.link':'LIZENZEN','lic.title':'LIZENZEN','lic.stockfish':'Schach-Engine von T. Romstad, M. Costalba, J. Kiiski, G. Linscott und weiteren Autoren. Browser-Version von Niklas Fiekas. Quellcode:','lic.own':'Spielcode, Figuren und Design: Twenty Words Studio.',
   'ch.title':'SCHACH',
   'menu.sub':'STOCKFISH-ENGINE / 8 MODI',
   'menu.opponent':'GEGNER','menu.setup':'EINSTELLUNGEN','menu.view':'ANSICHT','menu.board':'BRETT','menu.side':'FARBE',
@@ -98,7 +98,7 @@ L.de={
   'theme.wood':'HOLZ','theme.neon':'NEON','menu.pieces':'FIGUREN','pieces.svg':'GEZEICHNET','pieces.art':'BILDER',
   'side.w':'WEISS','side.b':'SCHWARZ','side.r':'ZUFALL',
   'lvl.beginner':'ANFÄNGER',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'EXPERTE','lvl.aceon_grandmaster':'GROSSMEISTER',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'EXPERTE','lvl.aceon_grandmaster':'GROSSMEISTER',
   'desc.beginner':'Zieht schnell und macht Fehler. Gut, um die Regeln zu lernen.',
   'desc.aceon_professional':'Stockfish mit voller Kraft. Die meisten Spieler verlieren.',
   'desc.aceon_expert':'Sieht tiefe Taktik mehrere Züge voraus. Für erfahrene Spieler.',
@@ -110,7 +110,7 @@ L.de={
   'cap.title':'GESCHLAGEN','cap.you':'VON DIR','cap.ai':'VON KI',
   'msg.turn':'DU BIST AM ZUG','msg.turnSide':'DU BIST AM ZUG ({side})','msg.aiFirst':'KI ZIEHT ZUERST',
   'msg.check':'SCHACH! DU BIST AM ZUG','msg.loading':'ENGINE LÄDT...',
-  'msg.think':'KI DENKT','msg.thinkAceon':'A.C.EON DENKT','msg.thinkExpert':'EXPERTE RECHNET','msg.thinkGm':'GROSSMEISTER RECHNET',
+  'msg.think':'KI DENKT','msg.thinkAceon':'TWENTY WORDS DENKT','msg.thinkExpert':'EXPERTE RECHNET','msg.thinkGm':'GROSSMEISTER RECHNET',
   'msg.depth':'TIEFE {d}','msg.offline':'ENGINE NICHT ERREICHBAR. LOKALE KI...','msg.local':'LOKALE KI. DU BIST AM ZUG',
   'res.win':'DU GEWINNST!','res.lose':'KI GEWINNT.','res.draw':'REMIS.',
   'reason.mate':'SCHACHMATT','reason.stalemate':'PATT','reason.insufficient':'ZU WENIG MATERIAL',
@@ -132,7 +132,7 @@ L.de={
 
 L.fr={
   'lvl.training':'ENTRAÎNEMENT','lvl.adaptive':'ADAPTATIF','lvl.blitz':'BLITZ ADAPTATIF','desc.training':'Pratique avec aide. Le moteur montre le meilleur coup, note chacun de vos coups et indique qui a l\'avantage. Le niveau de l\'adversaire vient du mode Adaptatif et ne change pas ici.','desc.adaptive':'L\'adversaire s\'adapte à vous. Vous gagnez, il se renforce, vous perdez, il s\'affaiblit, jusqu\'à ce que vous gagniez environ une partie sur deux.','desc.blitz':'Adversaire adaptatif à la pendule. Le niveau commence deux crans sous Adaptatif et évolue avec vos résultats en blitz. Temps écoulé : défaite.','pop.level':'NIVEAU','pop.games':'PARTIES','pop.winrate':'VICTOIRES','pop.undo':'ANNULER','pop.undoN':'{n} PAR PARTIE','pop.unlimited':'ILLIMITÉ','pop.no':'NON','pop.hints':'AIDE','pop.yes':'OUI','pop.clock':'PENDULE','pop.min':'{n} MIN','menu.time':'TEMPS','time.5':'5 MIN','time.10':'10 MIN','game.undo':'ANNULER ({n})','game.undoInf':'ANNULER','game.hint':'INDICE','msg.hint':'INDICE : {move}','msg.analysing':'ANALYSE...','msg.undone':'COUP ANNULÉ','q.good':'BON COUP','q.inacc':'IMPRÉCISION','q.mistake':'ERREUR','q.blunder':'GAFFE','reason.time':'TEMPS ÉCOULÉ','reason.timeDraw':'TEMPS ÉCOULÉ, MAT IMPOSSIBLE','reason.abandoned':'PARTIE ABANDONNÉE','rep.level':'NIVEAU','lvl.n':'NIV. {n}','clock.you':'VOUS','clock.ai':'IA',
-  'lic.link':'LICENCES','lic.title':'LICENCES','lic.stockfish':'Moteur d\'échecs de T. Romstad, M. Costalba, J. Kiiski, G. Linscott et contributeurs. Version navigateur par Niklas Fiekas. Code source :','lic.own':'Code du jeu, pièces et design : A.C.EON Studio.',
+  'lic.link':'LICENCES','lic.title':'LICENCES','lic.stockfish':'Moteur d\'échecs de T. Romstad, M. Costalba, J. Kiiski, G. Linscott et contributeurs. Version navigateur par Niklas Fiekas. Code source :','lic.own':'Code du jeu, pièces et design : Twenty Words Studio.',
   'ch.title':'ÉCHECS',
   'menu.sub':'MOTEUR STOCKFISH / 8 MODES',
   'menu.opponent':'ADVERSAIRE','menu.setup':'RÉGLAGES','menu.view':'VUE','menu.board':'PLATEAU','menu.side':'COULEUR',
@@ -140,7 +140,7 @@ L.fr={
   'theme.wood':'BOIS','theme.neon':'NÉON','menu.pieces':'PIÈCES','pieces.svg':'DESSINÉES','pieces.art':'IMAGES',
   'side.w':'BLANCS','side.b':'NOIRS','side.r':'AU HASARD',
   'lvl.beginner':'DÉBUTANT',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'EXPERT','lvl.aceon_grandmaster':'GRAND MAÎTRE',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'EXPERT','lvl.aceon_grandmaster':'GRAND MAÎTRE',
   'desc.beginner':'Joue vite et fait des erreurs. Idéal pour apprendre les règles.',
   'desc.aceon_professional':'Stockfish à pleine puissance. La plupart des joueurs perdront.',
   'desc.aceon_expert':'Voit la tactique plusieurs coups à l\'avance. Pour joueurs expérimentés.',
@@ -152,7 +152,7 @@ L.fr={
   'cap.title':'PRISES','cap.you':'PAR VOUS','cap.ai':'PAR L\'IA',
   'msg.turn':'À VOUS','msg.turnSide':'À VOUS ({side})','msg.aiFirst':'L\'IA COMMENCE',
   'msg.check':'ÉCHEC ! À VOUS','msg.loading':'CHARGEMENT DU MOTEUR...',
-  'msg.think':'L\'IA RÉFLÉCHIT','msg.thinkAceon':'A.C.EON RÉFLÉCHIT','msg.thinkExpert':'L\'EXPERT CALCULE','msg.thinkGm':'LE GRAND MAÎTRE CALCULE',
+  'msg.think':'L\'IA RÉFLÉCHIT','msg.thinkAceon':'TWENTY WORDS RÉFLÉCHIT','msg.thinkExpert':'L\'EXPERT CALCULE','msg.thinkGm':'LE GRAND MAÎTRE CALCULE',
   'msg.depth':'PROFONDEUR {d}','msg.offline':'MOTEUR INDISPONIBLE. IA LOCALE...','msg.local':'IA LOCALE. À VOUS',
   'res.win':'VOUS GAGNEZ !','res.lose':'L\'IA GAGNE.','res.draw':'NULLE.',
   'reason.mate':'ÉCHEC ET MAT','reason.stalemate':'PAT','reason.insufficient':'MATÉRIEL INSUFFISANT',
@@ -174,7 +174,7 @@ L.fr={
 
 L.es={
   'lvl.training':'ENTRENAMIENTO','lvl.adaptive':'ADAPTATIVO','lvl.blitz':'BLITZ ADAPTATIVO','desc.training':'Práctica con ayudas. El motor muestra la mejor jugada, valora cada una de tus jugadas y muestra quién va ganando. El nivel del rival se toma del modo Adaptativo y aquí no cambia.','desc.adaptive':'El rival se adapta a ti. Si ganas se vuelve más fuerte, si pierdes más débil, hasta que ganes más o menos la mitad de las partidas.','desc.blitz':'Rival adaptativo con reloj. El nivel empieza dos pasos por debajo del Adaptativo y cambia con tus resultados de blitz. Si se acaba el tiempo, pierdes.','pop.level':'NIVEL','pop.games':'PARTIDAS','pop.winrate':'VICTORIAS','pop.undo':'DESHACER','pop.undoN':'{n} POR PARTIDA','pop.unlimited':'SIN LÍMITE','pop.no':'NO','pop.hints':'AYUDAS','pop.yes':'SÍ','pop.clock':'RELOJ','pop.min':'{n} MIN','menu.time':'TIEMPO','time.5':'5 MIN','time.10':'10 MIN','game.undo':'DESHACER ({n})','game.undoInf':'DESHACER','game.hint':'PISTA','msg.hint':'PISTA: {move}','msg.analysing':'ANALIZANDO...','msg.undone':'JUGADA DESHECHA','q.good':'BUENA JUGADA','q.inacc':'IMPRECISIÓN','q.mistake':'ERROR','q.blunder':'PIFIA','reason.time':'SIN TIEMPO','reason.timeDraw':'SIN TIEMPO, MATE IMPOSIBLE','reason.abandoned':'PARTIDA ABANDONADA','rep.level':'NIVEL','lvl.n':'NIV. {n}','clock.you':'TÚ','clock.ai':'IA',
-  'lic.link':'LICENCIAS','lic.title':'LICENCIAS','lic.stockfish':'Motor de ajedrez de T. Romstad, M. Costalba, J. Kiiski, G. Linscott y colaboradores. Versión para navegador de Niklas Fiekas. Código fuente:','lic.own':'Código del juego, piezas y diseño: A.C.EON Studio.',
+  'lic.link':'LICENCIAS','lic.title':'LICENCIAS','lic.stockfish':'Motor de ajedrez de T. Romstad, M. Costalba, J. Kiiski, G. Linscott y colaboradores. Versión para navegador de Niklas Fiekas. Código fuente:','lic.own':'Código del juego, piezas y diseño: Twenty Words Studio.',
   'ch.title':'AJEDREZ',
   'menu.sub':'MOTOR STOCKFISH / 8 MODOS',
   'menu.opponent':'RIVAL','menu.setup':'AJUSTES','menu.view':'VISTA','menu.board':'TABLERO','menu.side':'COLOR',
@@ -182,7 +182,7 @@ L.es={
   'theme.wood':'MADERA','theme.neon':'NEÓN','menu.pieces':'PIEZAS','pieces.svg':'DIBUJADAS','pieces.art':'IMÁGENES',
   'side.w':'BLANCAS','side.b':'NEGRAS','side.r':'AL AZAR',
   'lvl.beginner':'PRINCIPIANTE',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'EXPERTO','lvl.aceon_grandmaster':'GRAN MAESTRO',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'EXPERTO','lvl.aceon_grandmaster':'GRAN MAESTRO',
   'desc.beginner':'Juega rápido y comete errores. Ideal para aprender las reglas.',
   'desc.aceon_professional':'Stockfish a plena potencia. La mayoría de jugadores perderá.',
   'desc.aceon_expert':'Ve táctica profunda varias jugadas adelante. Para jugadores con experiencia.',
@@ -194,7 +194,7 @@ L.es={
   'cap.title':'CAPTURAS','cap.you':'TUYAS','cap.ai':'DE LA IA',
   'msg.turn':'TU TURNO','msg.turnSide':'TU TURNO ({side})','msg.aiFirst':'LA IA EMPIEZA',
   'msg.check':'¡JAQUE! TU TURNO','msg.loading':'CARGANDO MOTOR...',
-  'msg.think':'LA IA PIENSA','msg.thinkAceon':'A.C.EON PIENSA','msg.thinkExpert':'EL EXPERTO CALCULA','msg.thinkGm':'EL GRAN MAESTRO CALCULA',
+  'msg.think':'LA IA PIENSA','msg.thinkAceon':'TWENTY WORDS PIENSA','msg.thinkExpert':'EL EXPERTO CALCULA','msg.thinkGm':'EL GRAN MAESTRO CALCULA',
   'msg.depth':'PROFUNDIDAD {d}','msg.offline':'MOTOR NO DISPONIBLE. IA LOCAL...','msg.local':'IA LOCAL. TU TURNO',
   'res.win':'¡GANASTE!','res.lose':'GANA LA IA.','res.draw':'TABLAS.',
   'reason.mate':'JAQUE MATE','reason.stalemate':'AHOGADO','reason.insufficient':'MATERIAL INSUFICIENTE',
@@ -216,7 +216,7 @@ L.es={
 
 L.it={
   'lvl.training':'ALLENAMENTO','lvl.adaptive':'ADATTIVO','lvl.blitz':'BLITZ ADATTIVO','desc.training':'Pratica con aiuti. Il motore mostra la mossa migliore, valuta ogni tua mossa e indica chi è in vantaggio. Il livello dell\'avversario viene dalla modalità Adattivo e qui non cambia.','desc.adaptive':'L\'avversario si adatta a te. Vinci e diventa più forte, perdi e diventa più debole, finché vinci circa metà delle partite.','desc.blitz':'Avversario adattivo a tempo. Il livello parte due gradini sotto Adattivo e cambia con i tuoi risultati nel blitz. Tempo scaduto: sconfitta.','pop.level':'LIVELLO','pop.games':'PARTITE','pop.winrate':'VITTORIE','pop.undo':'ANNULLA','pop.undoN':'{n} A PARTITA','pop.unlimited':'ILLIMITATO','pop.no':'NO','pop.hints':'AIUTI','pop.yes':'SÌ','pop.clock':'OROLOGIO','pop.min':'{n} MIN','menu.time':'TEMPO','time.5':'5 MIN','time.10':'10 MIN','game.undo':'ANNULLA ({n})','game.undoInf':'ANNULLA','game.hint':'AIUTO','msg.hint':'AIUTO: {move}','msg.analysing':'ANALISI...','msg.undone':'MOSSA ANNULLATA','q.good':'BUONA MOSSA','q.inacc':'IMPRECISIONE','q.mistake':'ERRORE','q.blunder':'SVISTA','reason.time':'TEMPO SCADUTO','reason.timeDraw':'TEMPO SCADUTO, MATTO IMPOSSIBILE','reason.abandoned':'PARTITA ABBANDONATA','rep.level':'LIVELLO','lvl.n':'LIV. {n}','clock.you':'TU','clock.ai':'IA',
-  'lic.link':'LICENZE','lic.title':'LICENZE','lic.stockfish':'Motore scacchistico di T. Romstad, M. Costalba, J. Kiiski, G. Linscott e collaboratori. Versione per browser di Niklas Fiekas. Codice sorgente:','lic.own':'Codice del gioco, pezzi e grafica: A.C.EON Studio.',
+  'lic.link':'LICENZE','lic.title':'LICENZE','lic.stockfish':'Motore scacchistico di T. Romstad, M. Costalba, J. Kiiski, G. Linscott e collaboratori. Versione per browser di Niklas Fiekas. Codice sorgente:','lic.own':'Codice del gioco, pezzi e grafica: Twenty Words Studio.',
   'ch.title':'SCACCHI',
   'menu.sub':'MOTORE STOCKFISH / 8 MODALITÀ',
   'menu.opponent':'AVVERSARIO','menu.setup':'IMPOSTAZIONI','menu.view':'VISTA','menu.board':'SCACCHIERA','menu.side':'COLORE',
@@ -224,7 +224,7 @@ L.it={
   'theme.wood':'LEGNO','theme.neon':'NEON','menu.pieces':'PEZZI','pieces.svg':'DISEGNATI','pieces.art':'IMMAGINI',
   'side.w':'BIANCO','side.b':'NERO','side.r':'CASUALE',
   'lvl.beginner':'PRINCIPIANTE',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'ESPERTO','lvl.aceon_grandmaster':'GRANMAESTRO',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'ESPERTO','lvl.aceon_grandmaster':'GRANMAESTRO',
   'desc.beginner':'Gioca veloce e sbaglia. Ideale per imparare le regole.',
   'desc.aceon_professional':'Stockfish alla massima potenza. La maggior parte dei giocatori perderà.',
   'desc.aceon_expert':'Vede tattiche profonde con molte mosse di anticipo. Per giocatori esperti.',
@@ -236,7 +236,7 @@ L.it={
   'cap.title':'CATTURE','cap.you':'TUE','cap.ai':'DELL\'IA',
   'msg.turn':'TOCCA A TE','msg.turnSide':'TOCCA A TE ({side})','msg.aiFirst':'L\'IA MUOVE PER PRIMA',
   'msg.check':'SCACCO! TOCCA A TE','msg.loading':'CARICAMENTO MOTORE...',
-  'msg.think':'L\'IA PENSA','msg.thinkAceon':'A.C.EON PENSA','msg.thinkExpert':'L\'ESPERTO CALCOLA','msg.thinkGm':'IL GRANMAESTRO CALCOLA',
+  'msg.think':'L\'IA PENSA','msg.thinkAceon':'TWENTY WORDS PENSA','msg.thinkExpert':'L\'ESPERTO CALCOLA','msg.thinkGm':'IL GRANMAESTRO CALCOLA',
   'msg.depth':'PROFONDITÀ {d}','msg.offline':'MOTORE NON DISPONIBILE. IA LOCALE...','msg.local':'IA LOCALE. TOCCA A TE',
   'res.win':'HAI VINTO!','res.lose':'VINCE L\'IA.','res.draw':'PATTA.',
   'reason.mate':'SCACCO MATTO','reason.stalemate':'STALLO','reason.insufficient':'MATERIALE INSUFFICIENTE',
@@ -258,7 +258,7 @@ L.it={
 
 L.pl={
   'lvl.training':'TRENING','lvl.adaptive':'ADAPTACYJNY','lvl.blitz':'BLITZ ADAPTACYJNY','desc.training':'Ćwiczenie z podpowiedziami. Silnik pokazuje najlepszy ruch, ocenia każdy twój ruch i pokazuje, kto prowadzi. Poziom przeciwnika jest brany z trybu Adaptacyjnego i tu się nie zmienia.','desc.adaptive':'Przeciwnik dopasowuje się do ciebie. Wygrywasz, staje się silniejszy, przegrywasz, słabszy, aż wygrywasz mniej więcej połowę partii.','desc.blitz':'Adaptacyjny przeciwnik na czas. Poziom zaczyna się dwa stopnie niżej niż w Adaptacyjnym i zmienia się z wynikami blitza. Koniec czasu: porażka.','pop.level':'POZIOM','pop.games':'PARTIE','pop.winrate':'WYGRANE','pop.undo':'COFNIJ','pop.undoN':'{n} NA PARTIĘ','pop.unlimited':'BEZ LIMITU','pop.no':'NIE','pop.hints':'PODPOWIEDZI','pop.yes':'TAK','pop.clock':'ZEGAR','pop.min':'{n} MIN','menu.time':'CZAS','time.5':'5 MIN','time.10':'10 MIN','game.undo':'COFNIJ ({n})','game.undoInf':'COFNIJ','game.hint':'PODPOWIEDŹ','msg.hint':'PODPOWIEDŹ: {move}','msg.analysing':'ANALIZA...','msg.undone':'RUCH COFNIĘTY','q.good':'DOBRY RUCH','q.inacc':'NIEDOKŁADNOŚĆ','q.mistake':'BŁĄD','q.blunder':'PODSTAWKA','reason.time':'KONIEC CZASU','reason.timeDraw':'KONIEC CZASU, MAT NIEMOŻLIWY','reason.abandoned':'PARTIA PORZUCONA','rep.level':'POZIOM','lvl.n':'POZ. {n}','clock.you':'TY','clock.ai':'SI',
-  'lic.link':'LICENCJE','lic.title':'LICENCJE','lic.stockfish':'Silnik szachowy: T. Romstad, M. Costalba, J. Kiiski, G. Linscott i inni autorzy. Wersja przeglądarkowa: Niklas Fiekas. Kod źródłowy:','lic.own':'Kod gry, figury i oprawa: A.C.EON Studio.',
+  'lic.link':'LICENCJE','lic.title':'LICENCJE','lic.stockfish':'Silnik szachowy: T. Romstad, M. Costalba, J. Kiiski, G. Linscott i inni autorzy. Wersja przeglądarkowa: Niklas Fiekas. Kod źródłowy:','lic.own':'Kod gry, figury i oprawa: Twenty Words Studio.',
   'ch.title':'SZACHY',
   'menu.sub':'SILNIK STOCKFISH / 8 TRYBÓW',
   'menu.opponent':'PRZECIWNIK','menu.setup':'USTAWIENIA','menu.view':'WIDOK','menu.board':'PLANSZA','menu.side':'KOLOR',
@@ -266,7 +266,7 @@ L.pl={
   'theme.wood':'DREWNO','theme.neon':'NEON','menu.pieces':'FIGURY','pieces.svg':'RYSOWANE','pieces.art':'OBRAZKI',
   'side.w':'BIAŁE','side.b':'CZARNE','side.r':'LOSOWO',
   'lvl.beginner':'POCZĄTKUJĄCY',
-  'lvl.aceon_professional':'A.C.EON PRO','lvl.aceon_expert':'EKSPERT','lvl.aceon_grandmaster':'ARCYMISTRZ',
+  'lvl.aceon_professional':'TWENTY WORDS PRO','lvl.aceon_expert':'EKSPERT','lvl.aceon_grandmaster':'ARCYMISTRZ',
   'desc.beginner':'Gra szybko i popełnia błędy. Dobry do nauki zasad.',
   'desc.aceon_professional':'Stockfish na pełnej mocy. Większość graczy przegra.',
   'desc.aceon_expert':'Widzi głęboką taktykę kilka ruchów naprzód. Dla doświadczonych graczy.',
@@ -278,7 +278,7 @@ L.pl={
   'cap.title':'ZBITE','cap.you':'PRZEZ CIEBIE','cap.ai':'PRZEZ SI',
   'msg.turn':'TWÓJ RUCH','msg.turnSide':'TWÓJ RUCH ({side})','msg.aiFirst':'SI ZACZYNA',
   'msg.check':'SZACH! TWÓJ RUCH','msg.loading':'ŁADOWANIE SILNIKA...',
-  'msg.think':'SI MYŚLI','msg.thinkAceon':'A.C.EON MYŚLI','msg.thinkExpert':'EKSPERT LICZY','msg.thinkGm':'ARCYMISTRZ LICZY',
+  'msg.think':'SI MYŚLI','msg.thinkAceon':'TWENTY WORDS MYŚLI','msg.thinkExpert':'EKSPERT LICZY','msg.thinkGm':'ARCYMISTRZ LICZY',
   'msg.depth':'GŁĘBIA {d}','msg.offline':'SILNIK NIEDOSTĘPNY. LOKALNA SI...','msg.local':'LOKALNA SI. TWÓJ RUCH',
   'res.win':'WYGRAŁEŚ!','res.lose':'WYGRYWA SI.','res.draw':'REMIS.',
   'reason.mate':'MAT','reason.stalemate':'PAT','reason.insufficient':'ZA MAŁO MATERIAŁU',

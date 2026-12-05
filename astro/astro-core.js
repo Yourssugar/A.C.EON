@@ -1,4 +1,4 @@
-/* A.C.EON // ASTRO: расчёты без текста.
+/* Twenty Words // ASTRO: расчёты без текста.
    astronomy-engine (window.Astronomy) считает небо на дату, circular-natal (window.CNH, natal.bundle.js) дома и асцендент.
    Тексты и язык живут в astro-ui.js и lang.js, здесь только числа и ключи. */
 (function(){

@@ -65,7 +65,7 @@
     var box = document.createElement('a');
     box.id = 'aceon-coin-widget';
     box.href = STORAGE_PAGE;
-    box.title = 'Хранилище фрагментов A.C.EON';
+    box.title = 'Хранилище фрагментов Twenty Words';
 
     var glyph = document.createElement('span');
     glyph.className = 'acw-glyph';

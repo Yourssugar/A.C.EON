@@ -448,7 +448,7 @@ export function paintCover(book, W, H, image = null) {
       ctx.closePath();
     });
   }
-  s.goldText('A.C.EON', cx, H - m - W * 0.11, `600 ${W * 0.036}px ${SERIF}`, { spacing: W * 0.02 });
+  s.goldText('Twenty Words', cx, H - m - W * 0.11, `600 ${W * 0.036}px ${SERIF}`, { spacing: W * 0.02 });
   s.wear(seeded(book.id.length * 97), 1.5);
   return s.bake();
 }

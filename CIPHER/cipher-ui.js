@@ -1,4 +1,4 @@
-/* A.C.EON // CIPHER: интерфейс станции.
+/* Twenty Words // CIPHER: интерфейс станции.
    Движок: window.ACEON (cipher-engine.js). Шифромашина: window.CipherGL (cipher-gl.js, может отсутствовать).
    Конвейер: палитра операций, готовые рецепты, свои рецепты (Store 'cipher'), перетаскивание шагов за номер.
    Этапы: после шифровки и расшифровки можно посмотреть текст после каждой операции. */
@@ -390,7 +390,7 @@ function linkFor(tr){ return location.origin+location.pathname+'#t='+b64url(tr);
 function fromLink(t){ const m=String(t).match(/#t=([A-Za-z0-9_-]+)/); if(!m)return t; try{ return unb64url(m[1]); }catch(e){ return t; } }
 function linkRow(on){ $('encLink').hidden=!on; $('encShare').hidden=!on||!navigator.share; $('encMorse').hidden=!on||!AU; $('encVoice').hidden=!on||!AU||!AU.hasVoice; if(!on){ airStop(); airReset(); } }
 $('encLink').addEventListener('click',e=>{ if(!encLast)return; copyText(linkFor(encLast.tr),e.currentTarget,T('linkCopied')); if(TR)TR.event('cipher.link'); });
-$('encShare').addEventListener('click',()=>{ if(!encLast||!navigator.share)return; navigator.share({title:'A.C.EON // CIPHER',text:T('shareText'),url:linkFor(encLast.tr)}).catch(()=>{}); if(TR)TR.event('cipher.share'); });
+$('encShare').addEventListener('click',()=>{ if(!encLast||!navigator.share)return; navigator.share({title:'TWENTY WORDS // CIPHER',text:T('shareText'),url:linkFor(encLast.tr)}).catch(()=>{}); if(TR)TR.event('cipher.share'); });
 
 /* ---------- расшифровка ---------- */
 function decodeAnimate(res,recipe,btnId,input,coll){

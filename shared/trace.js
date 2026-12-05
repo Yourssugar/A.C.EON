@@ -1,4 +1,4 @@
-/* A.C.EON: память сайта о посетителе.
+/* Twenty Words: память сайта о посетителе.
    Всё хранится только в этом браузере (localStorage 'aceon:trace'), на сервер ничего не уходит.
    Подключение на любой странице: <script src="<путь до корня>/shared/trace.js"></script>
    Страница записывается сама. Если страница открыта в портале главной (iframe), учёт ведёт главная.
@@ -30,7 +30,7 @@ var NAMES=[
   ['Music archive','MUSIC ARCHIVE'],['A.C.EON_Core','CORE'],['info','INFO'],['chat','AI OFFICE'],
   ['fragment02','LIGURIA'],['idolls','IDOLLS'],['library','БИБЛИОТЕКА'],['CIPHER','CIPHER'],['astro','A.S.T.R.O'],
   ['AI course','AI COURSE'],['layer_00','AI COURSE'],['forge','FORGE'],['Guestbook','GUESTBOOK'],['aceon-coin','A.C.EON COIN'],
-  ['LODA','LODA/OEIS'],['home','A.C.EON']
+  ['LODA','LODA/OEIS'],['home','Twenty Words']
 ];
 function name(id){
   if(!id)return '';

@@ -1,4 +1,4 @@
-/* A.C.EON ARCADE: загрузчик страницы игры.
+/* Twenty Words ARCADE: загрузчик страницы игры.
 
    Подключение в index.html игры (единственный обычный <script> на странице):
      <script src="../shared/boot.js" data-v="3"></script>

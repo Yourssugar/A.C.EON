@@ -1,4 +1,4 @@
-/* A.C.EON CHECKERS: меню, доска, ввод, бот, статистика, сохранение.
+/* Twenty Words CHECKERS: меню, доска, ввод, бот, статистика, сохранение.
    Правила в rules.js, бот в ai.js (считает в worker.js, если браузер умеет), тексты в lang.js. */
 (function(){
 'use strict';

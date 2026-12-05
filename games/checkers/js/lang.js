@@ -1,4 +1,4 @@
-/* A.C.EON CHECKERS: тексты интерфейса на 7 языках. */
+/* Twenty Words CHECKERS: тексты интерфейса на 7 языках. */
 (function(){
 'use strict';
 var L={

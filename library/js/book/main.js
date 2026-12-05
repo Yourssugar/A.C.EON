@@ -84,7 +84,7 @@ async function start() {
   } catch (e) {
     return fail(`«${entry.title}» ещё не лежит на столе. Пока её можно только снять с полки и посмотреть.`);
   }
-  document.title = `${mod.META.title} / Библиотека A.C.EON`;
+  document.title = `${mod.META.title} / Библиотека Twenty Words`;
   $('book-title').textContent = mod.META.title;
   const chapters = parseChapters(mod.CHAPTERS);
   const reader = createReader($('reader'), chapters);

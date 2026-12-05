@@ -1,4 +1,4 @@
-/* A.C.EON ARCADE: тексты новой страницы игр на 7 языках. */
+/* Twenty Words ARCADE: тексты новой страницы игр на 7 языках. */
 (function(){
 'use strict';
 var L={
@@ -77,7 +77,7 @@ var L={
 "al.got": "Received {d}",
 "al.locked": "Not received yet",
 "al.how": "HOW TO GET",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} OF {m}",
 "s.rally": "BEST RALLY",
 "s.distM": "BEST RUN (M)"
@@ -157,7 +157,7 @@ var L={
 "al.got": "Получена {d}",
 "al.locked": "Ещё не получена",
 "al.how": "КАК ПОЛУЧИТЬ",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} ИЗ {m}",
 "s.rally": "ЛУЧШИЙ РОЗЫГРЫШ",
 "s.distM": "РЕКОРД (М)"
@@ -237,7 +237,7 @@ var L={
 "al.got": "Erhalten am {d}",
 "al.locked": "Noch nicht erhalten",
 "al.how": "SO BEKOMMST DU SIE",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} VON {m}",
 "s.rally": "LÄNGSTER BALLWECHSEL",
 "s.distM": "REKORD (M)"
@@ -317,7 +317,7 @@ var L={
 "al.got": "Obtenue le {d}",
 "al.locked": "Pas encore obtenue",
 "al.how": "COMMENT L'OBTENIR",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} SUR {m}",
 "s.rally": "PLUS LONG ÉCHANGE",
 "s.distM": "RECORD (M)"
@@ -397,7 +397,7 @@ var L={
 "al.got": "Obtenida el {d}",
 "al.locked": "Aún no obtenida",
 "al.how": "CÓMO CONSEGUIRLA",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} DE {m}",
 "s.rally": "MEJOR PELOTEO",
 "s.distM": "RÉCORD (M)"
@@ -477,7 +477,7 @@ var L={
 "al.got": "Ottenuta il {d}",
 "al.locked": "Non ancora ottenuta",
 "al.how": "COME OTTENERLA",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} SU {m}",
 "s.rally": "SCAMBIO PIÙ LUNGO",
 "s.distM": "RECORD (M)"
@@ -557,7 +557,7 @@ var L={
 "al.got": "Zdobyta {d}",
 "al.locked": "Jeszcze nie zdobyta",
 "al.how": "JAK ZDOBYĆ",
-"al.meta": "A.C.EON",
+"al.meta": "Twenty Words",
 "al.progress": "{n} Z {m}",
 "s.rally": "NAJDŁUŻSZA WYMIANA",
 "s.distM": "REKORD (M)"

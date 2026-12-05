@@ -1,4 +1,4 @@
-/* A.C.EON // ASTRO. Темы задают цвета и шрифты через переменные на html[data-theme]. */
+/* Twenty Words // ASTRO. Темы задают цвета и шрифты через переменные на html[data-theme]. */
 :root,[data-theme=obs]{
   --bg:#07070c;--ink:#ececf4;--mut:#8f8fa3;--ac:#c9a24b;--acs:#f2d98a;--ac2:#7d8ee6;--ok:#4bbfa8;--bad:#e06a6a;--warn:#e0964b;--sx:#6aa8e0;
   --panel:rgba(16,16,26,.82);--glass:rgba(14,14,22,.86);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.07);--dot:rgba(28,24,40,.95);--onac:#0a0a0f;

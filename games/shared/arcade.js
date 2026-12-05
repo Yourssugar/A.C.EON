@@ -1,4 +1,4 @@
-/* A.C.EON ARCADE: общие детали страниц игр.
+/* Twenty Words ARCADE: общие детали страниц игр.
    Нужны раньше: store.js, i18n.js, sound.js.
 
    Arcade.topbar('ch.title')  верхняя панель: назад, название, настройки

@@ -1,4 +1,4 @@
-/* A.C.EON office: additional dialogue pools. UTF-8. */
+/* Twenty Words office: additional dialogue pools. UTF-8. */
 window.OFFICE_PHRASES={
   "ru": {
     "say.think": [

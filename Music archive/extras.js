@@ -1,4 +1,4 @@
-/* A.C.EON · Архив звука: то, ради чего возвращаются.
+/* Twenty Words · Архив звука: то, ради чего возвращаются.
    - Робот учится: за минуты прослушивания открываются кассеты с движениями (BASIC сразу, дальше по времени).
    - Робот помнит любимый трек (больше всего секунд, от 3 прослушиваний) и говорит об этом.
    - Твоя кассета: карточка прослушиваний (топ треков, минуты, дни подряд, услышано, движения), сохраняется картинкой.
@@ -131,7 +131,7 @@ function layers(){
   g.drawImage(CB.body,BX,BY,BW,BH);
   const lx=BX+87*BK, ly=BY+80*BK, lw=(1328-87)*BK, lh=(297-80)*BK;
   g.fillStyle='#17112a'; g.font='600 34px Inter, system-ui, sans-serif';
-  g.fillText(clip(g,'A.C.EON  ·  '+T('cassetteTitle'),lw-240),lx+30,ly+44);
+  g.fillText(clip(g,'Twenty Words  ·  '+T('cassetteTitle'),lw-240),lx+30,ly+44);
   g.font='500 19px JetBrains Mono, monospace'; g.fillStyle='#6d5aa8'; g.textAlign='right'; g.fillText(MP.dayKey(new Date()),lx+lw-30,ly+42); g.textAlign='left';
   g.fillStyle='rgba(124,58,237,.55)'; g.fillRect(lx+30,ly+58,lw-60,3);
   const top=topTracks(3);
@@ -180,7 +180,7 @@ function drawOld(){
   rr(g,60,52,W-120,330,22); g.fillStyle='#ede8ff'; g.fill();
   g.fillStyle='#7c3aed'; g.fillRect(60,96,W-120,6);
   g.fillStyle='#17112a'; g.font='600 34px Inter, system-ui, sans-serif'; g.textBaseline='alphabetic';
-  g.fillText('A.C.EON  ·  '+T('cassetteTitle'),92,86);
+  g.fillText('Twenty Words  ·  '+T('cassetteTitle'),92,86);
   g.font='500 20px JetBrains Mono, monospace'; g.fillStyle='#6d5aa8';
   const d=new Date(); g.textAlign='right'; g.fillText(MP.dayKey(d),W-92,86); g.textAlign='left';
   /* топ треков */

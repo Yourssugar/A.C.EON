@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A.C.EON STUDIO | [OFFICIAL]</title>
+  <title>TWENTY WORDS STUDIO | [OFFICIAL]</title>
   <script>
   /* изнанка открыта в этой вкладке и это не перезагрузка: главная живёт там. Перезагрузка закрывает изнанку */
   (function(){
@@ -148,7 +148,7 @@
     .st-in { opacity:0; transform:translateY(14px); transition:opacity .9s ease, transform .9s ease; }
     .st-in.on { opacity:1; transform:translateY(0); }
 
-    /* раскладка: A.C.EON STUDIO вверху, дыра в центре свободна, канал и кнопки внизу, под ними Twenty Words Studio */
+    /* раскладка: TWENTY WORDS STUDIO вверху, дыра в центре свободна, канал и кнопки внизу */
     #logo-wrap { position:relative; text-align:center; pointer-events:none; margin-top:clamp(70px,13vh,128px); }
     #tws {
       margin:clamp(26px,5vh,46px) 0 clamp(46px,7.5vh,72px); text-align:center; pointer-events:none;
@@ -156,9 +156,8 @@
       font-size:clamp(15px,2vw,22px); letter-spacing:.32em; line-height:1; color:#f0f4ff;
       text-shadow:-1px 0 rgba(255,60,130,.4), 1px 0 rgba(60,220,255,.45), 0 0 18px rgba(60,220,255,.35);
     }
-    #tws::before, #tws::after { content:''; display:inline-block; width:clamp(18px,4vw,46px); height:1px; vertical-align:middle;
-      background:linear-gradient(90deg,transparent,rgba(60,220,255,.9)); margin:0 .9em .2em 0; }
-    #tws::after { background:linear-gradient(90deg,rgba(60,220,255,.9),transparent); margin:0 0 .2em .6em; }
+    /* нижняя строка названия убрана, блок оставлен пустым, чтобы не сдвинулась раскладка */
+    #tws { height:clamp(15px,2vw,22px); }
     .ttl-box { position:relative; display:inline-block; }
     .ttl, .ttl-glow {
       font-family:'Rajdhani','Arial Narrow',sans-serif;
@@ -480,6 +479,7 @@
       #resume { margin-top:12px; }
       #core-hover { display:none; }
       #tws { margin:16px 0 86px; }
+      .ttl, .ttl-glow { font-size:clamp(22px,7.2vw,36px); letter-spacing:.1em; }
     }
   </style>
 </head>
@@ -518,8 +518,8 @@
 <div id="stage">
   <div id="logo-wrap" class="st-in">
     <div class="ttl-box">
-      <span class="ttl-glow" aria-hidden="true">A.C.EON STUDIO</span>
-      <div class="ttl" data-text="A.C.EON STUDIO" id="ttl">A.C.EON STUDIO</div>
+      <span class="ttl-glow" aria-hidden="true">TWENTY WORDS STUDIO</span>
+      <div class="ttl" data-text="TWENTY WORDS STUDIO" id="ttl">TWENTY WORDS STUDIO</div>
     </div>
     <div id="logo-scan"></div>
     <div id="sub">// HUMAN &middot; MACHINE &middot; SIGNAL //</div>
@@ -540,12 +540,12 @@
     <a href="A.C.EON_Core/index.html" class="rbtn" id="btn-core">&#9670; CORE
       <span id="core-hover">
         <span class="sigbars"><i></i><i></i><i></i><i></i></span>
-        <span data-i18n="core.hover">CONNECTING A.C.EON NETWORK</span>
+        <span data-i18n="core.hover">CONNECTING TWENTY WORDS NETWORK</span>
       </span>
     </a>
   </div>
   <div id="resume" class="st-in"></div>
-  <div id="tws" class="st-in">TWENTY WORDS STUDIO</div>
+  <div id="tws" class="st-in" aria-hidden="true"></div>
 </div>
 
 <div id="breach-bg"></div>
@@ -1119,7 +1119,7 @@
     gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);
   }
 
-  var orbitWords=['A.C.EON','SIGNAL','OBSERVER','440HZ','FRAGMENT','LAYER_01','THE VOID','WATCHING','01001000','NOT ALONE'];
+  var orbitWords=['Twenty Words','SIGNAL','OBSERVER','440HZ','FRAGMENT','LAYER_01','THE VOID','WATCHING','01001000','NOT ALONE'];
   /* среди слов на орбите появляется раздел, где человек провёл больше всего времени */
   if(TR){
     var favId=TR.top(['home','A.C.EON_Core','info']);
@@ -1280,7 +1280,7 @@
       gl.uniform1i(U(fp,'uDisk'),6); gl.uniform1i(U(fp,'uJet'),7);
       TG.trail=null; TG.bloom=null;
     }catch(e){
-      if(window.console)console.warn('A.C.EON: WebGL off,',e&&e.message);
+      if(window.console)console.warn('Twenty Words: WebGL off,',e&&e.message);
       gl=null; return false;
     }
     return true;
@@ -1841,7 +1841,7 @@
     W=0; resize();
     var um=document.getElementById('uni-mark');
     if(um)um.textContent='UNIVERSE: '+PRO.tag+' ▸ SHIFT';
-    document.title='A.C.EON STUDIO | [OFFICIAL] | '+PRO.tag;
+    document.title='TWENTY WORDS STUDIO | [OFFICIAL] | '+PRO.tag;
   }
   applyUniverse(PRO.id);
 
@@ -2237,7 +2237,7 @@
     letterClones=[];
     var t=document.getElementById('ttl');
     t.classList.remove('plain');
-    t.textContent='A.C.EON STUDIO';
+    t.textContent='TWENTY WORDS STUDIO';
     document.getElementById('logo-wrap').style.visibility='';
   }
 
@@ -2371,7 +2371,7 @@
   /* живой логотип */
   var ttl=document.getElementById('ttl');
   var subel=document.getElementById('sub');
-  var TORIG='A.C.EON STUDIO', SORIG='// HUMAN · MACHINE · SIGNAL //';
+  var TORIG='TWENTY WORDS STUDIO', SORIG='// HUMAN · MACHINE · SIGNAL //';
   function glitch(el,orig,n){
     var f=0,iv=setInterval(function(){
       if(warping){clearInterval(iv);return;}

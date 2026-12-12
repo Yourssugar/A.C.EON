@@ -450,7 +450,7 @@ function buildMenu(){
   $('drTopics').innerHTML=[1,2,3,4,5,6].map(i=>'<button class="dbtn" type="button" data-t="'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('t'+i))+'</span><span class="ok"></span></button>').join('');
   $('drTopics').querySelectorAll('.dbtn').forEach(b=>b.addEventListener('click',()=>{ closeMenu(); setTimeout(()=>$('t'+b.dataset.t).scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:220); }));
   const MORE=['what-is-ai','not-magic','human-use','first-request','human-mode'];
-  $('drMore').innerHTML=MORE.map((m,i)=>'<a class="dbtn" href="'+m+'/"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+(T('moreRu')?' '+esc(T('moreRu')):'')+'</span></a>').join('');
+  $('drMore').innerHTML=MORE.map((m,i)=>'<a class="dbtn" href="'+m+'/"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+(m==='human-mode'&&T('moreRu')?' '+esc(T('moreRu')):'')+'</span></a>').join('');
   const lg=$('langs'); lg.innerHTML='';
   CODES.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c.toUpperCase(); b.classList.toggle('sel',c===lang()); b.addEventListener('click',()=>setLang(c)); lg.appendChild(b); });
 }
@@ -481,7 +481,8 @@ function texts(){
   $('drTitle').textContent=T('menu'); $('drClose').setAttribute('aria-label',T('close'));
   $('eyebrow').textContent=T('eyebrow'); $('title').textContent=T('title'); $('lead').textContent=T('lead'); $('mapT').textContent=T('mapT'); $('go').textContent=T('go')+' >';
   $('map').innerHTML=[1,2,3,4,5,6].map(i=>'<a href="#t'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('s'+i))+'</span></a>').join('');
-  document.querySelectorAll('[data-more]').forEach(a=>a.textContent=T('more')+(T('moreRu')?' '+T('moreRu'):'')+' >');
+  /* переведены все подробные темы, кроме human-mode: пометка про русский язык только у неё */
+  document.querySelectorAll('[data-more]').forEach(a=>a.textContent=T('more')+(/human-mode/.test(a.getAttribute('href'))&&T('moreRu')?' '+T('moreRu'):'')+' >');
   $('useCards').innerHTML=['understand','build','rewrite','check','invent','start'].map(c=>'<div class="card"><b>'+esc(T('c_'+c))+'</b><span>'+esc(T('d_'+c))+'</span></div>').join('');
   $('stk').querySelector('.ico').setAttribute('style',icoS(9,16));
   $('footR').textContent=T('title');

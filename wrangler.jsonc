@@ -6,5 +6,7 @@
   "assets": {
     "directory": "./",
     "not_found_handling": "404-page"
-  }
+  },
+  // превью для веток и PR (npx wrangler preview), блок может быть пустым
+  "previews": {}
 }

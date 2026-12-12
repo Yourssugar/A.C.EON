@@ -42,6 +42,11 @@
   #top{position:fixed;left:0;right:0;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:max(12px,env(safe-area-inset-top)) clamp(12px,3vw,28px) 10px;pointer-events:none}
   #top > *{pointer-events:auto}
+  /* шапка поверх текста: подложка, чтобы строки не просвечивали между кнопками */
+  #top{background:linear-gradient(rgba(2,6,9,.96),rgba(2,6,9,.88) 72%,rgba(2,6,9,0))}
+  /* телефон: когда снизу пособие, робот бледнеет, облачко прячется (класс ставит botDock в js) */
+  #bot{transition:opacity .3s}
+  html.botdim #bot{opacity:.22} html.botdim #say{opacity:0} html.botdim #botHit{pointer-events:none}
   .tl,.tr{display:flex;gap:8px;align-items:center}
   .tbtn{background:rgba(2,8,12,.7);border:1px solid var(--line);color:var(--muted);border-radius:2px;
     padding:7px 11px;font:500 11px/1.2 var(--mono);letter-spacing:.12em;display:flex;align-items:center;gap:8px;
@@ -419,6 +424,6 @@
 <script src="../../../shared/trace.js?v=1"></script>
 <script src="w03-lang.js?v=1"></script>
 <script src="../../bot.js?v=7"></script>
-<script src="w03.js?v=1"></script>
+<script src="w03.js?v=2"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
    Робот NODE (../bot.js) стоит справа, говорит реплику темы и реагирует на ответы в пособиях.
    Пособия: nw угадай слово, so кому отдать задачу, li детектор выдумки, sl машина дел, pz собери запрос, to тон-метр, qz проверка.
    За пособия даются наклейки (6), хранятся в Store('aicourse').l01.st. Проверка от 3 из 5: слой пройден (aceon.nodeai.progress).
-   Настоящий NODE: ../tutor.js (POST /api/tutor), без сервера работают заготовки. */
+   Настоящий NODE: window.NodeTutor (будущий ../tutor.js, POST /api/tutor). Пока его нет, кнопка "Спросить настоящего NODE" скрыта, а пазл отвечает заготовкой. */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
@@ -35,6 +35,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 /* значок из ../img/icons.webp (сетка 4x3) */
 function icoS(i,sz){ const c=i%4, r=Math.floor(i/4); return 'width:'+sz+'px;height:'+sz+'px;background-size:'+(sz*4)+'px '+(sz*3)+'px;background-position:'+(-c*sz)+'px '+(-r*sz)+'px'; }
 const ico=(i,sz)=>'<i class="ico" style="'+icoS(i,sz)+'"></i>';
+/* без tutor.js отдаём заготовку в том же виде, что и NodeTutor.ask */
+const askNode=(o,fb)=>window.NodeTutor?NodeTutor.ask(o,fb):Promise.resolve({real:false,why:'off',text:fb()});
 
 /* ---------- память и наклейки ---------- */
 let mem={level:null,l01:{st:[]}};
@@ -77,10 +79,20 @@ function botPlace(){
   if(narrow||free<200){ const h=Math.min(104,H*.13); return {x:W-h*.36-4,y:H-4,h,small:true}; }
   const h=Math.min(H*.44,free*1.25,380); return {x:W-free/2-8,y:H-14,h,small:false};
 }
+/* на телефоне робот стоит в углу поверх колонки: если там пособие, гасим его, чтобы не закрывал кнопки и вопросы */
+let dockQ=false;
+function botDock(){
+  dockQ=false;
+  let cover=false;
+  if(W<=760){ const y0=H-Math.min(104,H*.13)-(say.classList.contains('on')?Math.max(say.offsetHeight,64)+8:0); document.querySelectorAll('.tool').forEach(t=>{ const r=t.getBoundingClientRect(); if(r.top<H&&r.bottom>y0)cover=true; }); }
+  document.documentElement.classList.toggle('botdim',cover);
+}
+const botDockSoon=()=>{ if(!dockQ){ dockQ=true; requestAnimationFrame(botDock); } };
+addEventListener('scroll',botDockSoon,{passive:true}); addEventListener('resize',botDockSoon); setTimeout(botDock,300);
 let sayT=null, typing=null;
 function talk(txt,ms){
   if(!txt)return;
-  clearTimeout(sayT); clearTimeout(typing); say.classList.add('on'); say.textContent='';
+  clearTimeout(sayT); clearTimeout(typing); say.classList.add('on'); say.textContent=''; botDockSoon();
   let i=0; const step=()=>{ say.textContent=txt.slice(0,i); if(i++<txt.length)typing=setTimeout(step,RM?0:20); };
   if(RM)say.textContent=txt; else step();
   if(bot)bot.talk(Math.min(2400,txt.length*45));
@@ -171,7 +183,7 @@ TOOLS.push((function(){
       +'<div class="row" id="nwOpts">'+shuffle(q.w).map(w=>'<button class="chip" type="button" data-w="'+esc(w[0])+'">'+esc(w[0])+'</button>').join('')
       +'<span id="nwFun" class="row" style="display:none">'+q.f.map(w=>'<button class="chip funny" type="button" data-w="'+esc(w[0])+'">'+esc(w[0])+'</button>').join('')+'</span></div>'
       +'<div class="nw-heat"><img class="knob" id="nwKnob" src="img/knob.webp" alt=""><b>'+esc(T('nw_heat'))+'</b><span>'+esc(T('nw_lo'))+'</span><input type="range" min="0" max="100" value="'+Math.round(heat*100)+'" id="nwHeat"><span>'+esc(T('nw_hi'))+'</span></div>'
-      +'<div class="row"><button class="btn" type="button" id="nwBot"><img class="dice" id="nwDice" src="img/dice.webp" alt="">'+esc(T('nw_bot'))+'</button><button class="btn ghost" type="button" id="nwNext">'+esc(T('nw_next'))+'</button><button class="btn ghost" type="button" id="nwReal" style="--lc:var(--blue)">'+esc(T('nw_real'))+'</button></div>'
+      +'<div class="row"><button class="btn" type="button" id="nwBot"><img class="dice" id="nwDice" src="img/dice.webp" alt="">'+esc(T('nw_bot'))+'</button><button class="btn ghost" type="button" id="nwNext">'+esc(T('nw_next'))+'</button>'+(window.NodeTutor?'<button class="btn ghost" type="button" id="nwReal" style="--lc:var(--blue)">'+esc(T('nw_real'))+'</button>':'')+'</div>'
       +'<div class="bars" id="nwBars"></div><p class="msg" id="nwMsg"></p><p class="note">'+esc(T('nw_note'))+'</p>';
     you=null; bars(false); knob();
     box.querySelectorAll('#nwOpts .chip').forEach(b=>b.addEventListener('click',()=>{ if(busy)return; you=b.dataset.w; box.querySelectorAll('.chip').forEach(c=>c.classList.toggle('you',c===b)); $('nwBlank').textContent=you; nodePick(); }));
@@ -179,7 +191,7 @@ TOOLS.push((function(){
     $('nwFun').style.display=heat>.55?'inline-flex':'none';
     $('nwBot').addEventListener('click',()=>{ if(!busy)nodePick(); });
     $('nwNext').addEventListener('click',()=>{ if(busy)return; qi++; render(); });
-    $('nwReal').addEventListener('click',askReal);
+    if($('nwReal'))$('nwReal').addEventListener('click',askReal);
   }
   function knob(){ const k=$('nwKnob'); if(k)k.style.transform='rotate('+(-135+heat*270).toFixed(0)+'deg)'; }
   function bars(show){
@@ -206,7 +218,7 @@ TOOLS.push((function(){
   function askReal(){
     const q=Q(), top=q.w[0][0], m=$('nwMsg');
     m.textContent=T('pz_wait')+'...'; react('think',false);
-    NodeTutor.ask({layer:1,task:'continue',input:q.s,lang:lang()},()=>top).then(r=>{
+    askNode({layer:1,task:'continue',input:q.s,lang:lang()},()=>top).then(r=>{
       m.className='msg'; m.textContent=(r.real?T('pz_real'):(r.why==='limit'?T('pz_lim'):T('pz_off')))+' '+q.s+' '+r.text;
     });
   }
@@ -368,7 +380,7 @@ TOOLS.push((function(){
   function send(){
     const a=$('pzAns'), btn=$('pzSend'); btn.disabled=true; a.insertAdjacentHTML('beforeend','<div class="answer" id="pzWait"><b>'+esc(T('pz_wait'))+'</b>...</div>'); react('think',false);
     const g=placed.goal, c=placed.ctx, f=placed.fmt, P=D().pz;
-    NodeTutor.ask({layer:1,task:'prompt',input:prompt(),lang:lang()},()=>P.ansC?P.ansC[g][c][f]:P.ans[g]).then(r=>{
+    askNode({layer:1,task:'prompt',input:prompt(),lang:lang()},()=>P.ansC?P.ansC[g][c][f]:P.ans[g]).then(r=>{
       const w=$('pzWait'); if(w)w.remove();
       a.insertAdjacentHTML('beforeend','<div class="answer"><b>'+esc(r.real?T('pz_real'):(r.why==='limit'?T('pz_lim'):T('pz_off')))+'</b>'+esc(r.text)+'</div>');
       btn.disabled=false; sent=true; sticker(4); react('ok',false);

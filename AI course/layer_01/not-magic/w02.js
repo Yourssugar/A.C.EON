@@ -66,10 +66,20 @@ function botPlace(){
   if(W<=760||free<200){ const h=Math.min(104,H*.13); return {x:W-h*.36-4,y:H-4,h,small:true}; }
   const h=Math.min(H*.44,free*1.25,380); return {x:W-free/2-8,y:H-14,h,small:false};
 }
+/* на телефоне робот стоит в углу поверх колонки: если там пособие, гасим его, чтобы не закрывал кнопки и вопросы */
+let dockQ=false;
+function botDock(){
+  dockQ=false;
+  let cover=false;
+  if(W<=760){ const y0=H-Math.min(104,H*.13)-(say.classList.contains('on')?Math.max(say.offsetHeight,64)+8:0); document.querySelectorAll('.tool').forEach(t=>{ const r=t.getBoundingClientRect(); if(r.top<H&&r.bottom>y0)cover=true; }); }
+  document.documentElement.classList.toggle('botdim',cover);
+}
+const botDockSoon=()=>{ if(!dockQ){ dockQ=true; requestAnimationFrame(botDock); } };
+addEventListener('scroll',botDockSoon,{passive:true}); addEventListener('resize',botDockSoon); setTimeout(botDock,300);
 let sayT=null, typing=null;
 function talk(txt,ms){
   if(!txt)return;
-  clearTimeout(sayT); clearTimeout(typing); say.classList.add('on'); say.textContent='';
+  clearTimeout(sayT); clearTimeout(typing); say.classList.add('on'); say.textContent=''; botDockSoon();
   let i=0; const step=()=>{ say.textContent=txt.slice(0,i); if(i++<txt.length)typing=setTimeout(step,RM?0:20); };
   if(RM)say.textContent=txt; else step();
   if(bot)bot.talk(Math.min(2400,txt.length*45));

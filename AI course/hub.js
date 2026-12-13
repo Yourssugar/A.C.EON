@@ -496,7 +496,7 @@ addEventListener('pageshow',e=>{ if(e.persisted)renderDynamic(); });
    Фоны сцен и робот NODE
    ========================================================= */
 /* у пользователя и исследователя пока нет своих фонов: берём близкие по смыслу */
-const BGN=['entry','entry','novice','how','adv','pro','entry','choose'];
+const BGN=['entry','entry','novice','user','adv','pro','research','choose'];
 const bgs=$('bgs'), bgEl=[];
 let bgVar='', bgReady=false;
 BGN.forEach(n=>{ const d=document.createElement('div'); d.className='bgi'; bgs.appendChild(d); bgEl.push(d); });

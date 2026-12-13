@@ -46,10 +46,11 @@ const LEVELS=[
   {id:'engineer',n:4,name:'lv_engineer',who:'engineer_who',topics:[7,8],col:'#f3cf62',rgb:[.95,.78,.36]},
   {id:'research',n:5,name:'lv_research',who:'research_who',topics:[9,10],col:'#a98bff',rgb:[.66,.55,1]}
 ];
-/* темы: href null = готовится; old = старая страница, пока тему не переписали; layers = номера слоёв для отметки "пройдена" */
+/* темы: href null = готовится; old = старая страница, пока тему не переписали; layers = номера слоёв для отметки "пройдена";
+   lessons = уроки новой темы из Store('aicourse').t02.deep, тема пройдена, когда пройдены все */
 const TOPICS={
   1:{href:'layer_01/',layers:[1],ic:3},
-  2:{href:null,ic:2},
+  2:{href:'people/history/',lessons:['history'],ic:2},
   3:{href:'layer_02/',layers:[2],ic:4,old:1},
   4:{href:'layer_04/',layers:[4],ic:0,old:1},
   5:{href:'layer_03/',layers:[3],ic:5,old:1},
@@ -63,7 +64,7 @@ const num=n=>(n<10?'0':'')+n;
 const code=n=>T('tcode',{n:num(n)});
 const PKEY='aceon.nodeai.progress';
 function done(){ try{ const a=JSON.parse(localStorage.getItem(PKEY)||'[]'); return Array.isArray(a)?a.filter(n=>n>=1&&n<=5):[]; }catch(e){ return []; } }
-function tDone(n,d){ const t=TOPICS[n]; d=d||done(); return !!(t.layers&&t.layers.every(x=>d.indexOf(x)>=0)); }
+function tDone(n,d){ const t=TOPICS[n]; d=d||done(); if(t.lessons){ const l=(mem&&mem.t02&&mem.t02.deep)||[]; return t.lessons.every(x=>l.indexOf(x)>=0); } return !!(t.layers&&t.layers.every(x=>d.indexOf(x)>=0)); }
 const avail=lv=>lv.topics.filter(n=>TOPICS[n].href);
 /* следующая непройденная тема, которую уже можно открыть: внутри уровня или по всему курсу */
 function nextTopic(lv){

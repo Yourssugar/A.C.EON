@@ -105,6 +105,12 @@
   .card:hover{transform:translateY(-3px);border-color:var(--line-hi)}
   .card b{display:block;font-weight:600;color:#eefcf5;margin-bottom:4px}
   .card span{font-size:13px;color:var(--muted)}
+  .txt p.q4{font-weight:600;color:#eefcf5;margin-top:8px}
+  .more.soon{color:var(--faint);border-bottom-color:rgba(70,90,99,.6);cursor:default}
+  .dbtn.soon{opacity:.55}
+  .ch-q{border:1px solid var(--line);background:rgba(2,10,16,.75);padding:12px 14px;font-size:15px;border-radius:14px 14px 14px 2px;margin-bottom:6px}
+  .ch-m button{display:flex;flex-direction:column;align-items:center;gap:6px}
+  .ch-m img{width:44px;height:44px;object-fit:contain}
   .card.k1{border-top:2px solid var(--green)} .card.k2{border-top:2px solid var(--blue)} .card.k3{border-top:2px solid var(--amber)}
   @media (max-width:640px){ .cards,.cards.six{grid-template-columns:1fr 1fr} }
 
@@ -380,22 +386,40 @@
     </div>
     <a class="more rv" href="first-request/" data-more></a>
     <div class="tool rv" id="pz"></div>
+    <div class="txt rv"><p class="q4" data-k="t4b"></p><p data-k="p5a"></p><p class="sub" data-k="p5b"></p></div>
+    <div class="tool rv" id="to"></div>
   </div></section>
 
   <section data-sec="5" id="t5"><div class="col">
     <div class="th rv"><span class="num">05</span><h2 data-k="t5"></h2></div>
-    <div class="txt rv"><p data-k="p5a"></p><p class="sub" data-k="p5b"></p></div>
-    <a class="more rv" href="human-mode/" data-more></a>
-    <div class="tool rv" id="to"></div>
+    <div class="txt rv"><p data-k="pc1"></p><p class="sub" data-k="pc2"></p></div>
+    <div class="cards rv">
+      <div class="card k2"><b data-k="kc_src"></b><span data-k="dc_src"></span></div>
+      <div class="card k3"><b data-k="kc_num"></b><span data-k="dc_num"></span></div>
+      <div class="card k1"><b data-k="kc_again"></b><span data-k="dc_again"></span></div>
+    </div>
+    <a class="more rv" href="check-answer/" data-more></a>
+    <div class="tool rv" id="ch"></div>
   </div></section>
 
   <section data-sec="6" id="t6"><div class="col">
     <div class="th rv"><span class="num">06</span><h2 data-k="t6"></h2></div>
+    <div class="txt rv"><p data-k="pk1"></p><p class="sub" data-k="pk2"></p></div>
+    <div class="cards rv">
+      <div class="card k3"><b data-k="ks_pass"></b><span data-k="ds_pass"></span></div>
+      <div class="card k2"><b data-k="ks_doc"></b><span data-k="ds_doc"></span></div>
+      <div class="card k1"><b data-k="ks_rush"></b><span data-k="ds_rush"></span></div>
+    </div>
+    <span class="more soon rv" data-soon></span>
+  </div></section>
+
+  <section data-sec="7" id="t7"><div class="col">
+    <div class="th rv"><span class="num">07</span><h2 data-k="t7"></h2></div>
     <div class="txt rv"><p data-k="p6a"></p></div>
     <div class="tool rv" id="qz"></div>
   </div></section>
 
-  <section class="fin" data-sec="7" id="fin"><div class="col">
+  <section class="fin" data-sec="8" id="fin"><div class="col">
     <div class="th rv"><span class="num">++</span><h2 data-k="fin_t"></h2></div>
     <div class="bigst rv" id="finBig"><img src="img/st-big.webp" alt=""><span></span></div>
     <div class="stickers rv" id="finSt"></div>
@@ -431,8 +455,8 @@
 <script src="../../games/shared/store.js?v=1"></script>
 <script src="../../games/shared/i18n.js?v=1"></script>
 <script src="../../shared/trace.js?v=1"></script>
-<script src="l01-lang.js?v=3"></script>
+<script src="l01-lang.js?v=4"></script>
 <script src="../bot.js?v=7"></script>
-<script src="l01.js?v=4"></script>
+<script src="l01.js?v=5"></script>
 </body>
 </html>

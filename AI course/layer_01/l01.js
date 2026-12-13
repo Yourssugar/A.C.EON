@@ -43,7 +43,9 @@ let mem={level:null,l01:{st:[]}};
 if(window.Store){ try{ Store.define('aicourse',{version:1,defaults:{level:null,l01:{st:[]}}}); mem=Store.get('aicourse'); if(!mem.l01)mem.l01={st:[]}; if(!Array.isArray(mem.l01.st))mem.l01.st=[]; }catch(e){} }
 else { try{ const o=JSON.parse(localStorage.getItem('aceon:aicourse')||'null'); if(o){ mem=o; if(!mem.l01)mem.l01={st:[]}; } }catch(e){} }
 function save(){ if(window.Store){ try{ Store.save('aicourse'); return; }catch(e){} } try{ localStorage.setItem('aceon:aicourse',JSON.stringify(mem)); }catch(e){} }
-const ST_ICO=[3,5,6,4,1,9];
+/* номера наклеек хранятся в памяти, поэтому старые не перенумеровываем: 5 тон-метр (теперь в теме 04), 6 проверка, 7 тема 05 */
+const ST_ORDER=[1,2,3,4,5,7,6];
+const TOPIC_ST=[[1],[2],[3],[4,5],[7],[8],[6]];
 const has=n=>mem.l01.st.indexOf(n)>=0;
 let toastT=null;
 function sticker(n){
@@ -55,12 +57,13 @@ function sticker(n){
   stickersUI();
 }
 function stickersUI(){
-  $('stk').querySelector('span').textContent=mem.l01.st.length+'/6';
-  const html=[1,2,3,4,5,6].map(n=>'<div class="stk'+(has(n)?' got':'')+'"><div class="disc"><img src="img/st-'+n+'.webp" alt=""></div>'+esc(T('st'+n))+'</div>').join('');
+  $('stk').querySelector('span').textContent=ST_ORDER.filter(has).length+'/'+ST_ORDER.length;
+  const html=ST_ORDER.map(n=>'<div class="stk'+(has(n)?' got':'')+'"><div class="disc"><img src="img/st-'+n+'.webp" alt=""></div>'+esc(T('st'+n))+'</div>').join('');
   $('finSt').innerHTML=html; $('drSt').innerHTML=html;
   const big=$('finBig'); if(big){ big.classList.toggle('got',layerDone()); big.querySelector('span').textContent=T('stbig'); }
-  document.querySelectorAll('#map a').forEach((a,i)=>a.classList.toggle('got',has(i+1)));
-  document.querySelectorAll('#drTopics .dbtn').forEach((a,i)=>{ const o=a.querySelector('.ok'); if(o)o.textContent=has(i+1)?'+':''; });
+  const tgot=i=>TOPIC_ST[i].every(has);
+  document.querySelectorAll('#map a').forEach((a,i)=>a.classList.toggle('got',tgot(i)));
+  document.querySelectorAll('#drTopics .dbtn').forEach((a,i)=>{ const o=a.querySelector('.ok'); if(o)o.textContent=tgot(i)?'+':''; });
   const passed=layerDone(); $('finLock').style.display=passed?'none':'';
 }
 const PKEY='aceon.nodeai.progress';
@@ -140,7 +143,9 @@ else { bc.style.display='none'; hit.style.display='none'; }
 
 /* ---------- фон и текущая тема ---------- */
 /* фоны тем: вход и итог с главной курса (../img/bg-*), темы свои (img/l01-*) */
-const BG=['../img/bg-novice','img/l01-what','img/l01-magic','img/l01-use','img/l01-prompt','img/l01-polite','img/l01-test','../img/bg-choose'];
+/* тема 05 берёт фон урока check-answer; тема 06 пока на фоне l01-polite, до своего урока */
+const BG=['../img/bg-novice','img/l01-what','img/l01-magic','img/l01-use','img/l01-prompt','check-answer/img/w05-scale','img/l01-polite','img/l01-test','../img/bg-choose'];
+const SAY=['say0','say1','say2','say3','say4','say5','say_care','say6','say7'];
 const bgs=$('bgs'), bgEl=[]; let bgCur=-1;
 const mob=()=>W/H<.8||W<=760;
 BG.forEach(()=>{ const d=document.createElement('div'); d.className='bgi'; bgs.appendChild(d); bgEl.push(d); });
@@ -154,7 +159,7 @@ const vis=new Map();
 const io=new IntersectionObserver(es=>{
   es.forEach(e=>vis.set(e.target,e.intersectionRatio));
   let best=null, br=0; vis.forEach((r,el)=>{ if(r>br){ br=r; best=el; } });
-  if(best){ const i=+best.dataset.sec; if(i!==curSec){ curSec=i; setBg(i); botFace=i===6?'neutral':'happy'; if(i<7||layerDone())talk(T('say'+i)); else talk(T('fin_lock')); } }
+  if(best){ const i=+best.dataset.sec; if(i!==curSec){ curSec=i; setBg(i); botFace=i===7?'neutral':'happy'; if(i<8||layerDone())talk(T(SAY[i])); else talk(T('fin_lock')); } }
 },{threshold:[0,.2,.4,.6]});
 secs.forEach(s=>io.observe(s));
 const rio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); } }),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
@@ -394,7 +399,7 @@ TOOLS.push((function(){
   const box=$('to'); let pos=1; const seen=new Set();
   const FACE=['wow','neutral','happy','happy','wink'], MODE=['no','idle','cheer','idle','wave'];
   function render(){
-    box.innerHTML=head('05','to_t','to_d')+'<div class="tone"><div class="dial"><div class="dialimg"><img src="img/tone-dial.webp" alt=""><img class="ndl" id="toNdl" src="img/tone-needle.webp" alt=""></div>'
+    box.innerHTML=head('04','to_t','to_d')+'<div class="tone"><div class="dial"><div class="dialimg"><img src="img/tone-dial.webp" alt=""><img class="ndl" id="toNdl" src="img/tone-needle.webp" alt=""></div>'
       +'<input type="range" min="0" max="4" step="1" value="'+pos+'" id="toR" aria-label="tone"><div class="lbls"><span>'+esc(T('to_lo'))+'</span><span>'+esc(T('to_mid'))+'</span><span>'+esc(T('to_hi'))+'</span></div></div>'
       +'<div><div class="tone-req" id="toReq"></div><p class="tone-re" id="toRe"></p><p class="tone-v" id="toV"></p></div></div>';
     $('toR').addEventListener('input',e=>{ pos=+e.target.value; show(true); });
@@ -406,6 +411,30 @@ TOOLS.push((function(){
     if(user){ seen.add(pos);
       if(pos===4)react('blush',t[1]); else if(pos===0)react('bad',t[1]); else { botFace=FACE[pos]; bot&&bot.emote(FACE[pos],2500); botMode=MODE[pos]; modeUntil=botT+1.6; talk(t[1],2600); }
       if(seen.size>=3&&seen.has(2))sticker(5); }
+  }
+  return {render};
+})());
+
+/* 5. Чем поймать: какой приём проверки подойдёт к уверенному ответу */
+TOOLS.push((function(){
+  const box=$('ch'), M=['src','num','again'], IMG={src:'check-answer/img/src-ok.webp',num:'check-answer/img/nm-calc.webp',again:'check-answer/img/ag-drift.webp'};
+  let order=null, k=0, right=0, done=false;
+  function render(){
+    const C=D().ch; if(!order||order.length!==C.length){ order=shuffle([...C.keys()]); k=0; }
+    const it=C[order[k%order.length]];
+    box.innerHTML=head('05','ch_t','ch_d')+'<div class="li"><div><p class="li-says">'+esc(T('li_says'))+'</p><div class="ch-q">'+esc(it[0])+'</div>'
+      +'<div class="sl-cards ch-m">'+M.map(m=>'<button type="button" data-m="'+m+'"><img src="'+IMG[m]+'" alt="">'+esc(T('ch_'+m))+'</button>').join('')+'</div>'
+      +'<p class="msg" id="chMsg"></p><div class="row"><button class="btn ghost" type="button" id="chNext">'+esc(T('ch_next'))+'</button></div></div>'
+      +'<div class="device"><img src="check-answer/img/er-lens.webp" alt=""></div></div>';
+    done=false;
+    box.querySelectorAll('.ch-m button').forEach(b=>b.addEventListener('click',()=>{
+      if(done)return; done=true; const ok=b.dataset.m===it[1];
+      box.querySelectorAll('.ch-m button').forEach(x=>{ x.disabled=true; if(x.dataset.m===it[1])x.classList.add('ok'); });
+      if(!ok)b.classList.add('no');
+      const m=$('chMsg'); m.className='msg '+(ok?'ok':'bad'); m.textContent=(ok?T('ch_ok'):T('ch_bad',{m:T('ch_'+it[1])}))+' '+it[2];
+      react(ok?'ok':'bad'); if(ok){ right++; if(right>=3)sticker(7); }
+    }));
+    $('chNext').addEventListener('click',()=>{ k++; render(); });
   }
   return {render};
 })());
@@ -447,10 +476,12 @@ TOOLS.push((function(){
 /* ---------- меню ---------- */
 const drawer=$('drawer'), menuBtn=$('menuBtn'); let menuPushed=false;
 function buildMenu(){
-  $('drTopics').innerHTML=[1,2,3,4,5,6].map(i=>'<button class="dbtn" type="button" data-t="'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('t'+i))+'</span><span class="ok"></span></button>').join('');
+  $('drTopics').innerHTML=[1,2,3,4,5,6,7].map(i=>'<button class="dbtn" type="button" data-t="'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('t'+i))+'</span><span class="ok"></span></button>').join('');
   $('drTopics').querySelectorAll('.dbtn').forEach(b=>b.addEventListener('click',()=>{ closeMenu(); setTimeout(()=>$('t'+b.dataset.t).scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:220); }));
-  const MORE=['what-is-ai','not-magic','human-use','first-request','human-mode'];
-  $('drMore').innerHTML=MORE.map((m,i)=>'<a class="dbtn" href="'+m+'/"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+(m==='human-mode'&&T('moreRu')?' '+esc(T('moreRu')):'')+'</span></a>').join('');
+  /* урока 06 пока нет: пункт без ссылки */
+  const MORE=['what-is-ai','not-magic','human-use','first-request','check-answer',''];
+  $('drMore').innerHTML=MORE.map((m,i)=>m?'<a class="dbtn" href="'+m+'/"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+'</span></a>'
+    :'<span class="dbtn soon"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+' ('+esc(T('soon'))+')</span></span>').join('');
   const lg=$('langs'); lg.innerHTML='';
   CODES.forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c.toUpperCase(); b.classList.toggle('sel',c===lang()); b.addEventListener('click',()=>setLang(c)); lg.appendChild(b); });
 }
@@ -480,9 +511,9 @@ function texts(){
   menuBtn.querySelector('.lbl').textContent=T('menu'); menuBtn.setAttribute('aria-label',T('menu'));
   $('drTitle').textContent=T('menu'); $('drClose').setAttribute('aria-label',T('close'));
   $('eyebrow').textContent=T('eyebrow'); $('title').textContent=T('title'); $('lead').textContent=T('lead'); $('mapT').textContent=T('mapT'); $('go').textContent=T('go')+' >';
-  $('map').innerHTML=[1,2,3,4,5,6].map(i=>'<a href="#t'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('s'+i))+'</span></a>').join('');
-  /* переведены все подробные темы, кроме human-mode: пометка про русский язык только у неё */
-  document.querySelectorAll('[data-more]').forEach(a=>a.textContent=T('more')+(/human-mode/.test(a.getAttribute('href'))&&T('moreRu')?' '+T('moreRu'):'')+' >');
+  $('map').innerHTML=[1,2,3,4,5,6,7].map(i=>'<a href="#t'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('s'+i))+'</span></a>').join('');
+  document.querySelectorAll('[data-more]').forEach(a=>a.textContent=T('more')+' >');
+  document.querySelectorAll('[data-soon]').forEach(a=>a.textContent=T('soon'));
   $('useCards').innerHTML=['understand','build','rewrite','check','invent','start'].map(c=>'<div class="card"><b>'+esc(T('c_'+c))+'</b><span>'+esc(T('d_'+c))+'</span></div>').join('');
   $('stk').querySelector('.ico').setAttribute('style',icoS(9,16));
   $('footR').textContent=T('title');

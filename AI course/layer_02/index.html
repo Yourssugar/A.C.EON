@@ -97,6 +97,7 @@
       z-index: 0;
       pointer-events: none;
       border: 1px solid rgba(69, 170, 255, 0.11);
+      border-radius: var(--r,10px);
     }
 
     .hud-frame::before,
@@ -113,6 +114,7 @@
       left: -1px;
       border-top: 1px solid;
       border-left: 1px solid;
+      border-top-left-radius: var(--r,10px);
     }
 
     .hud-frame::after {
@@ -120,6 +122,7 @@
       bottom: -1px;
       border-right: 1px solid;
       border-bottom: 1px solid;
+      border-bottom-right-radius: var(--r,10px);
     }
 
     .shell {
@@ -188,6 +191,7 @@
       font-family: var(--mono);
       font-size: 0.74rem;
       text-transform: uppercase;
+      border-radius: var(--r,10px);
     }
 
     h1 {
@@ -213,7 +217,7 @@
       margin-top: 26px;
       padding: 18px;
       border: 1px solid rgba(96, 186, 255, 0.22);
-      border-radius: 7px;
+      border-radius: var(--r,10px);
       background: linear-gradient(145deg, rgba(5, 17, 23, 0.84), rgba(3, 8, 12, 0.68));
       box-shadow: 0 0 42px rgba(69, 170, 255, 0.12);
     }
@@ -250,7 +254,7 @@
       min-height: 38px;
       padding: 9px 10px;
       border: 1px solid rgba(96, 186, 255, 0.22);
-      border-radius: 4px;
+      border-radius: var(--r,10px);
       background: rgba(4, 16, 22, 0.56);
       color: #b9d5df;
       font-family: var(--mono);
@@ -301,6 +305,7 @@
       background:
         linear-gradient(90deg, rgba(69, 170, 255, 0.08), transparent 34%, rgba(169, 139, 255, 0.08)),
         radial-gradient(circle at 50% 50%, rgba(69, 170, 255, 0.14), transparent 17rem);
+        border-radius: var(--r,10px);
     }
 
     .interface-scan::before {
@@ -311,6 +316,7 @@
       background:
         linear-gradient(90deg, transparent 49.8%, rgba(96, 186, 255, 0.16) 50%, transparent 50.2%),
         linear-gradient(180deg, transparent 49.8%, rgba(96, 186, 255, 0.12) 50%, transparent 50.2%);
+        border-radius: var(--r,10px);
     }
 
     .scan-row {
@@ -427,7 +433,7 @@
       min-width: 0;
       padding: 15px;
       border: 1px solid rgba(96, 186, 255, 0.18);
-      border-radius: 7px;
+      border-radius: var(--r,10px);
       background: rgba(5, 16, 22, 0.68);
     }
 
@@ -508,6 +514,7 @@
       color: var(--blue);
       font-family: var(--mono);
       font-size: 0.78rem;
+      border-radius: var(--r,10px);
     }
 
     .prompt-lab,
@@ -515,7 +522,7 @@
       margin-top: 18px;
       padding: 18px;
       border: 1px solid rgba(69, 170, 255, 0.25);
-      border-radius: 7px;
+      border-radius: var(--r,10px);
       background:
         linear-gradient(145deg, rgba(5, 18, 26, 0.84), rgba(3, 9, 13, 0.70)),
         radial-gradient(circle at 84% 10%, rgba(69, 170, 255, 0.10), transparent 16rem);
@@ -554,7 +561,7 @@
       min-height: 34px;
       padding: 8px 10px;
       border: 1px solid rgba(96, 186, 255, 0.24);
-      border-radius: 4px;
+      border-radius: var(--r,10px);
       background: rgba(2, 8, 12, 0.74);
       color: #bcd3dc;
       cursor: pointer;
@@ -594,7 +601,7 @@
       min-height: 226px;
       padding: 15px;
       border: 1px solid rgba(96, 186, 255, 0.18);
-      border-radius: 5px;
+      border-radius: var(--r,10px);
       background: rgba(0, 0, 0, 0.24);
       color: #d9ecf2;
       font-family: var(--mono);
@@ -643,7 +650,7 @@
       min-height: 40px;
       padding: 9px 13px;
       border: 1px solid rgba(69, 170, 255, 0.58);
-      border-radius: 4px;
+      border-radius: var(--r,10px);
       background: rgba(69, 170, 255, 0.12);
       color: #eef9ff;
       cursor: pointer;
@@ -779,6 +786,7 @@
 
       .interface-scan {
         min-height: 0;
+        border-radius: var(--r,10px);
       }
 
       .scan-row {
@@ -837,7 +845,7 @@
     .deep-link {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 5px 10px;
-      border: 1px solid rgba(69, 170, 255, 0.42); border-radius: 4px;
+      border: 1px solid rgba(69, 170, 255, 0.42); border-radius: var(--r,10px);
       background: rgba(69, 170, 255, 0.07);
       color: #a9d8f0; font-family: var(--mono); font-size: 0.7rem;
       transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;

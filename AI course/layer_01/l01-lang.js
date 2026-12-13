@@ -5,8 +5,8 @@ ru:{
   eyebrow:'NODE AI / LAYER_01 / новичок', title:'Здравствуй, машина',
   lead:'Этот слой не сделает из тебя инженера. Он нужен, чтобы перестать считать ИИ туманной магией и спокойно с ним заговорить.',
   go:'Поехали', mapT:'Что в слое',
-  s1:'что такое ИИ', s2:'не волшебство', s3:'чем поможет', s4:'как спросить', s5:'спасибо', s6:'проверь себя',
-  t1:'Что такое ИИ, если по-простому', t2:'Не волшебство и не калькулятор', t3:'Чем он поможет тебе уже сегодня', t4:'Как спросить, чтобы тебя поняли', t5:'Можно ли сказать ему спасибо', t6:'Проверь себя',
+  s1:'что такое ИИ', s2:'не волшебство', s3:'чем поможет', s4:'как спросить', s5:'проверь ответ', s6:'осторожно', s7:'проверь себя',
+  t1:'Что такое ИИ, если по-простому', t2:'Не волшебство и не калькулятор', t3:'Чем он поможет тебе уже сегодня', t4:'Как спросить, чтобы тебя поняли', t5:'Как проверить ответ', t6:'Осторожно: данные и мошенники', t7:'Проверь себя', t4b:'Можно ли сказать ему спасибо',
   more:'разобрать подробнее', moreRu:'',
   p1a:'ИИ в этом курсе: программа, которая замечает закономерности в огромном количестве примеров и по ним собирает ответ. Текст, картинку, план, код. Мысли она не читает: смотрит на твой вопрос и на всё, что было до него, и предлагает самое подходящее продолжение.',
   p1b:'Самая простая формула: ИИ не думает за тебя, он ускоряет черновую работу. Главный редактор и проверяющий всё равно ты.',
@@ -52,7 +52,7 @@ ru:{
   st_t:'Наклейки', st_got:'Наклейка: {n}', st1:'Угадыватель слов', st2:'Ловец выдумок', st3:'Мастер рычага', st4:'Сборщик запросов', st5:'Дипломат', st6:'Первый контакт',
   dr_topics:'Темы', dr_more:'Подробные разборы', dr_lang:'Язык', dr_course:'К выбору курса', dr_core:'Twenty Words Core',
   say0:'Привет. Я NODE. Пройдём первый слой вместе, без спешки.', say1:'Сыграем: угадай, какое слово я бы выбрал.', say2:'Скажу честно: иногда я сочиняю. Поймай меня.',
-  say3:'Дёрни рычаг, посмотрим, чем я пригожусь.', say4:'Собери мне нормальный запрос. Я в долгу не останусь.', say5:'Двигай стрелку. Посмотрим, как я реагирую на тон.',
+  say3:'Дёрни рычаг, посмотрим, чем я пригожусь.', say4:'Собери мне нормальный запрос. Я в долгу не останусь.', say5:'Я ошибаюсь с очень уверенным видом. Покажу, как меня ловить.',
   say6:'Финал. Почини меня правильными ответами.', say7:'Первый контакт установлен. Неплохо для начала.',
   ok:['Точно.','Вот и я так думаю.','Есть!'], bad:['Хм, нет.','Почти. Но нет.','Я бы поспорил.'],
   next:[
@@ -117,6 +117,16 @@ ru:{
     ['Пожалуйста, если вас не затруднит, не могли бы вы, возможно, рассказать что-нибудь о блинах?','Не затруднит. Но о каких блинах?','Вежливо, но размыто. Слов много, смысла мало.'],
     ['О великий всезнающий разум, яви мне тайну блинов!','Я польщён. Но я всё ещё просто модель.','Лесть на ответ не влияет. Влияет ясность.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'Модель говорит одинаково уверенно, когда права и когда ошибается. Проверять каждое слово не нужно. Проверяй там, где ошибка стоит денег, здоровья или репутации.', pc2:'Три приёма закрывают почти всё. Плюс простой трюк: попроси модель перечитать свой ответ и найти слабые места.', kc_src:'Открой ссылку', dc_src:'Модель умеет выдумывать статьи и ссылки. Считается только та, что открылась и подтверждает.', kc_num:'Пересчитай', dc_num:'В уме модель ошибается. Калькулятор или расчёт кодом надёжнее.', kc_again:'Спроси ещё раз', dc_again:'Другими словами или в новом чате. Если ответ плывёт, модель угадывает.', pk1:'Всё, что ты пишешь в чат, уходит на чужой сервер. Пароли, коды из SMS, номер карты и скан паспорта туда не отправляют. А мошенники уже пользуются ИИ: подделывают голос знакомого и пишут гладкие письма от имени банка.', pk2:'Подробный урок про это сейчас готовится.', ks_pass:'Пароли и коды', ds_pass:'Не сообщаем никому: ни людям, ни чат-боту.', ks_doc:'Документы и карты', ds_doc:'Закрой номера и лица, прежде чем загружать фото.', ks_rush:'Спешка', ds_rush:'"Срочно переведи и никому не говори" почти всегда значит обман.', soon:'урок скоро', ch_t:'Чем поймать', ch_d:'NODE уверенно отвечает. Выбери приём, которым проще всего проверить этот ответ.', ch_src:'Открыть ссылку', ch_num:'Пересчитать', ch_again:'Спросить ещё раз', ch_ok:'Да, так быстрее всего.', ch_bad:'Лучше: {m}.', ch_next:'Другой ответ', st7:'Лупа наготове', say_care:'Пароли мне не присылай. Мне они ни к чему, а вот мошенникам пригодятся.',
+  ch:[
+    ["Кофе продлевает жизнь на 7 лет. Источник: статья \"Кофе и долголетие\" в журнале \"Здоровье плюс\".", "src", "Статью легко выдумать. Открой ссылку и посмотри, есть ли там эти 7 лет."],
+    ["Если откладывать по 400 рублей в день, за год наберётся 110 000.", "num", "400 x 365 = 146 000. Такие расчёты проверяет калькулятор."],
+    ["В Эрмитаже ровно 3 120 000 экспонатов.", "again", "Точные цифры про редкие вещи модель часто угадывает. Спроси ещё раз: если число поплывёт, иди на сайт музея."],
+    ["Скидка 30% и ещё 20% сверху дают скидку 50%.", "num", "Скидки перемножаются: 0,7 x 0,8 = 0,56. Итого скидка 44%."],
+    ["Взрослому хватает 6 часов сна, так написано в докладе, вот ссылка.", "src", "Открой доклад и посмотри сам. Обычно взрослым советуют спать не меньше 7 часов."],
+    ["Первый светофор поставили в Лондоне в 1868 году.", "again", "Год редкого события модель легко путает. Спроси по-другому: если год поменяется, ищи источник."]
+  ],
   quiz:[
     ['Что лучше всего описывает ИИ на этом уровне?',['сознание в коробке','программа, которая по примерам собирает вероятный ответ','калькулятор с настроением','энциклопедия без ошибок'],1,'ИИ замечает закономерности и предлагает вероятный ответ. Это не сознание и не безошибочный справочник.'],
     ['Что сильнее всего улучшает запрос?',['написать капсом','попросить "сделай нормально"','цель, контекст и формат','пригрозить удалить приложение'],2,'Цель, контекст и формат убирают догадки.'],
@@ -127,7 +137,9 @@ ru:{
     ['Почему на один и тот же вопрос модель может ответить по-разному?',['она обиделась','она выбирает слова по вероятностям, с долей случайности','у неё плохое настроение','кто-то подменил ответ'],1,'Модель выбирает продолжение по вероятностям, поэтому ответы немного отличаются.'],
     ['Где ИИ особенно полезен новичку?',['принимать решения за тебя','начать с пустого листа и разложить мысли','хранить пароли','заменить врача'],1,'Черновики, планы и объяснения: тут он лучше всего экономит силы.'],
     ['Что лучше добавить к запросу "объясни налоги"?',['ещё восклицательных знаков','кто ты и в каком виде нужен ответ','"пожалуйста" десять раз','ничего, он сам поймёт'],1,'Контекст и формат делают ответ твоим, а не общим.'],
-    ['Кто отвечает за результат, если ты используешь ответ ИИ?',['ИИ','компания-разработчик','ты','никто'],2,'Модель помогает, но решение и проверка остаются за тобой.']
+    ['Кто отвечает за результат, если ты используешь ответ ИИ?',['ИИ','компания-разработчик','ты','никто'],2,'Модель помогает, но решение и проверка остаются за тобой.'],
+    ["Модель назвала цифру и дала ссылку. Что сделать в первую очередь?", ["Поверить: ссылка же есть", "Открыть ссылку и найти там эту цифру", "Попросить ответить увереннее", "Ничего: цифры модель не путает"], 1, "Ссылку можно выдумать. Считается только та, что открылась и подтверждает."],
+    ["Ты спросил три раза и получил три разных года. Что это значит?", ["Верен последний ответ", "Модель угадывает, нужен источник", "Верен первый ответ", "Модель обиделась"], 1, "Когда ответы расходятся, модель не знает. Ищи первоисточник."]
   ]
 },
 en:{
@@ -135,8 +147,8 @@ en:{
   eyebrow:'NODE AI / LAYER_01 / beginner', title:'Hello, machine',
   lead:'This layer will not turn you into an engineer. It is here so you stop seeing AI as foggy magic and can talk to it calmly.',
   go:'Let\'s go', mapT:'In this layer',
-  s1:'what AI is', s2:'not magic', s3:'how it helps', s4:'how to ask', s5:'thank you', s6:'check yourself',
-  t1:'What AI is, in plain words', t2:'Not magic and not a calculator', t3:'How it can help you today', t4:'How to ask so you are understood', t5:'Can you say thank you to it', t6:'Check yourself',
+  s1:'what AI is', s2:'not magic', s3:'how it helps', s4:'how to ask', s5:'check the answer', s6:'be careful', s7:'check yourself',
+  t1:'What AI is, in plain words', t2:'Not magic and not a calculator', t3:'How it can help you today', t4:'How to ask so you are understood', t5:'How to check an answer', t6:'Careful: data and scammers', t7:'Check yourself', t4b:'Can you say thank you to it',
   more:'read in detail', moreRu:'(in Russian)',
   p1a:'In this course AI means a program that spots patterns in a huge number of examples and builds an answer from them. Text, a picture, a plan, code. It does not read minds: it looks at your question and everything before it, and offers the most fitting continuation.',
   p1b:'The simplest formula: AI does not think for you, it speeds up the rough work. You are still the editor and the one who checks.',
@@ -175,7 +187,7 @@ en:{
   st_t:'Stickers', st_got:'Sticker: {n}', st1:'Word guesser', st2:'Lie catcher', st3:'Lever master', st4:'Request builder', st5:'Diplomat', st6:'First contact',
   dr_topics:'Topics', dr_more:'Detailed lessons', dr_lang:'Language', dr_course:'Back to courses', dr_core:'Twenty Words Core',
   say0:'Hi. I am NODE. Let\'s go through the first layer together, no rush.', say1:'Let\'s play: guess which word I would pick.', say2:'Honestly, sometimes I make things up. Catch me.',
-  say3:'Pull the lever, let\'s see what I am good for.', say4:'Build me a decent request. I will return the favor.', say5:'Move the needle. Let\'s see how I react to tone.',
+  say3:'Pull the lever, let\'s see what I am good for.', say4:'Build me a decent request. I will return the favor.', say5:'I make mistakes with a very confident face. Let me teach you to catch me.',
   say6:'Final round. Fix me with right answers.', say7:'First contact made. Not bad for a start.',
   ok:['Exactly.','Just what I think.','Yes!'], bad:['Hmm, no.','Close. But no.','I would argue.'],
   next:[
@@ -240,6 +252,16 @@ en:{
     ['Please, if it is not too much trouble, could you perhaps tell me something about pancakes?','No trouble. But which pancakes?','Polite but vague. Many words, little meaning.'],
     ['O great all-knowing mind, reveal to me the secret of pancakes!','I am flattered. But I am still just a model.','Flattery does not change the answer. Clarity does.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'A model sounds just as sure when it\'s right as when it\'s wrong. You don\'t need to check every word. Check where a mistake costs money, health or reputation.', pc2:'Three tricks cover almost everything. Plus one simple move: ask the model to reread its answer and find the weak spots.', kc_src:'Open the link', dc_src:'A model can make up articles and links. Only a link that opens and confirms counts.', kc_num:'Redo the numbers', dc_num:'In its head the model makes mistakes. A calculator or a calculation in code is more reliable.', kc_again:'Ask again', dc_again:'In other words or in a new chat. If the answer drifts, the model is guessing.', pk1:'Everything you type into a chat goes to someone else\'s server. Passwords, SMS codes, card numbers and passport scans don\'t go there. And scammers already use AI: they fake a friend\'s voice and write smooth letters in a bank\'s name.', pk2:'A detailed lesson on this is on the way.', ks_pass:'Passwords and codes', ds_pass:'We tell no one: not people, not a chatbot.', ks_doc:'Documents and cards', ds_doc:'Cover numbers and faces before you upload a photo.', ks_rush:'Hurry', ds_rush:'"Send money now and tell no one" almost always means a scam.', soon:'lesson coming soon', ch_t:'How to catch it', ch_d:'NODE answers confidently. Pick the easiest way to check this answer.', ch_src:'Open the link', ch_num:'Recalculate', ch_again:'Ask again', ch_ok:'Yes, that is the quickest way.', ch_bad:'Better: {m}.', ch_next:'Another answer', st7:'Lens at the ready', say_care:'Don\'t send me passwords. I have no use for them, but scammers do.',
+  ch:[
+    ["Coffee adds 7 years to your life. Source: the article \"Coffee and Longevity\" in the magazine \"Health Plus\".", "src", "An article is easy to make up. Open the link and see if those 7 years are there."],
+    ["Save $4 a day and in a year you'll have $1,100.", "num", "4 x 365 = 1,460. A calculator checks this kind of math."],
+    ["The Hermitage holds exactly 3,120,000 items.", "again", "Exact numbers about rare things are often guesses. Ask again: if the number drifts, go to the museum website."],
+    ["30% off plus another 20% on top makes 50% off.", "num", "Discounts multiply: 0.7 x 0.8 = 0.56. That is 44% off."],
+    ["An adult needs only 6 hours of sleep, says a report, here is the link.", "src", "Open the report and see for yourself. Adults are usually advised to sleep at least 7 hours."],
+    ["The first traffic light was installed in London in 1868.", "again", "Models easily mix up the year of a rare event. Ask differently: if the year changes, look for a source."]
+  ],
   quiz:[
     ['What best describes AI at this level?',['a mind in a box','a program that builds a likely answer from examples','a calculator with moods','an encyclopedia with no mistakes'],1,'AI spots patterns and offers a likely answer. It is not a mind and not a flawless reference.'],
     ['What improves a request the most?',['writing in caps','asking to "do it properly"','goal, context and format','threatening to delete the app'],2,'Goal, context and format remove the guessing.'],
@@ -250,7 +272,9 @@ en:{
     ['Why can the model answer the same question differently?',['it got offended','it picks words by probability with some randomness','it is in a bad mood','someone swapped the answer'],1,'The model picks continuations by probability, so answers vary a little.'],
     ['Where is AI most useful for a beginner?',['making decisions for you','starting from a blank page and sorting thoughts','storing passwords','replacing a doctor'],1,'Drafts, plans and explanations: that is where it saves the most effort.'],
     ['What should you add to "explain taxes"?',['more exclamation marks','who you are and what form you want','"please" ten times','nothing, it will figure it out'],1,'Context and format make the answer yours, not generic.'],
-    ['Who is responsible for the result when you use an AI answer?',['the AI','the developer company','you','nobody'],2,'The model helps, but the decision and the checking stay with you.']
+    ['Who is responsible for the result when you use an AI answer?',['the AI','the developer company','you','nobody'],2,'The model helps, but the decision and the checking stay with you.'],
+    ["The model gave a number and a link. What do you do first?", ["Trust it: there is a link", "Open the link and find that number there", "Ask it to answer more confidently", "Nothing: models never mix up numbers"], 1, "A link can be made up. Only one that opens and confirms counts."],
+    ["You asked three times and got three different years. What does that mean?", ["The last answer is right", "The model is guessing, you need a source", "The first answer is right", "The model got offended"], 1, "When answers disagree, the model doesn't know. Look for the original source."]
   ]
 },
 de:{
@@ -258,8 +282,8 @@ de:{
   eyebrow:'NODE AI / LAYER_01 / Einsteiger', title:'Hallo, Maschine',
   lead:'Diese Ebene macht dich nicht zum Ingenieur. Sie hilft dir, KI nicht mehr als nebulöse Magie zu sehen und ruhig mit ihr zu reden.',
   go:'Los geht\'s', mapT:'In dieser Ebene',
-  s1:'was KI ist', s2:'keine Magie', s3:'wobei sie hilft', s4:'wie fragen', s5:'danke sagen', s6:'teste dich',
-  t1:'Was KI ist, ganz einfach', t2:'Keine Magie und kein Taschenrechner', t3:'Wobei sie dir heute schon hilft', t4:'So fragen, dass man dich versteht', t5:'Darf man ihr danke sagen', t6:'Teste dich',
+  s1:'was KI ist', s2:'keine Magie', s3:'wobei sie hilft', s4:'wie fragen', s5:'Antwort prüfen', s6:'Vorsicht', s7:'teste dich',
+  t1:'Was KI ist, ganz einfach', t2:'Keine Magie und kein Taschenrechner', t3:'Wobei sie dir heute schon hilft', t4:'So fragen, dass man dich versteht', t5:'Wie man eine Antwort prüft', t6:'Vorsicht: Daten und Betrüger', t7:'Teste dich', t4b:'Darf man ihr danke sagen',
   more:'genauer ansehen', moreRu:'(auf Russisch)',
   p1a:'KI heißt in diesem Kurs: ein Programm, das in sehr vielen Beispielen Muster erkennt und daraus eine Antwort baut. Text, Bild, Plan, Code. Gedanken liest es nicht: Es schaut auf deine Frage und alles davor und schlägt die passendste Fortsetzung vor.',
   p1b:'Die einfachste Formel: KI denkt nicht für dich, sie beschleunigt die Rohfassung. Redakteur und Prüfer bleibst du.',
@@ -298,7 +322,7 @@ de:{
   st_t:'Sticker', st_got:'Sticker: {n}', st1:'Worträtsler', st2:'Lügenfänger', st3:'Hebelmeister', st4:'Anfragenbauer', st5:'Diplomat', st6:'Erster Kontakt',
   dr_topics:'Themen', dr_more:'Ausführliche Lektionen', dr_lang:'Sprache', dr_course:'Zur Kurswahl', dr_core:'Twenty Words Core',
   say0:'Hallo. Ich bin NODE. Gehen wir die erste Ebene zusammen durch, ohne Eile.', say1:'Spielen wir: Rate, welches Wort ich nehmen würde.', say2:'Ehrlich gesagt, manchmal erfinde ich etwas. Erwisch mich.',
-  say3:'Zieh am Hebel, mal sehen, wofür ich gut bin.', say4:'Bau mir eine ordentliche Anfrage. Ich revanchiere mich.', say5:'Beweg die Nadel. Mal sehen, wie ich auf den Ton reagiere.',
+  say3:'Zieh am Hebel, mal sehen, wofür ich gut bin.', say4:'Bau mir eine ordentliche Anfrage. Ich revanchiere mich.', say5:'Ich irre mich mit sehr sicherer Miene. Ich zeig dir, wie du mich erwischst.',
   say6:'Finale. Repariere mich mit richtigen Antworten.', say7:'Erster Kontakt hergestellt. Nicht schlecht für den Anfang.',
   ok:['Genau.','Sehe ich auch so.','Jawohl!'], bad:['Hm, nein.','Knapp. Aber nein.','Da widerspreche ich.'],
   next:[
@@ -363,6 +387,16 @@ de:{
     ['Bitte, wenn es keine Umstände macht, könnten Sie vielleicht etwas über Pfannkuchen erzählen?','Macht keine Umstände. Aber welche Pfannkuchen?','Höflich, aber vage. Viele Worte, wenig Inhalt.'],
     ['Oh großer allwissender Geist, enthülle mir das Geheimnis der Pfannkuchen!','Ich fühle mich geschmeichelt. Bin aber immer noch nur ein Modell.','Schmeichelei ändert die Antwort nicht. Klarheit schon.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'Ein Modell klingt gleich sicher, ob es recht hat oder sich irrt. Du musst nicht jedes Wort prüfen. Prüfe dort, wo ein Fehler Geld, Gesundheit oder Ruf kostet.', pc2:'Drei Tricks decken fast alles ab. Dazu ein einfacher Kniff: Bitte das Modell, seine Antwort nachzulesen und schwache Stellen zu finden.', kc_src:'Link öffnen', dc_src:'Ein Modell kann Artikel und Links erfinden. Es zählt nur ein Link, der sich öffnet und bestätigt.', kc_num:'Nachrechnen', dc_num:'Im Kopf irrt sich das Modell. Taschenrechner oder Rechnung per Code sind zuverlässiger.', kc_again:'Nochmal fragen', dc_again:'Mit anderen Worten oder in einem neuen Chat. Schwankt die Antwort, rät das Modell.', pk1:'Alles, was du in einen Chat schreibst, landet auf einem fremden Server. Passwörter, SMS-Codes, Kartennummern und Ausweisscans gehören da nicht hin. Und Betrüger nutzen KI schon: Sie fälschen die Stimme von Bekannten und schreiben glatte Briefe im Namen der Bank.', pk2:'Eine ausführliche Lektion dazu ist in Arbeit.', ks_pass:'Passwörter und Codes', ds_pass:'Verraten wir niemandem: weder Menschen noch dem Chatbot.', ks_doc:'Ausweise und Karten', ds_doc:'Decke Nummern und Gesichter ab, bevor du ein Foto hochlädst.', ks_rush:'Eile', ds_rush:'"Überweis sofort und sag es niemandem" heißt fast immer Betrug.', soon:'Lektion bald', ch_t:'Wie man ihn erwischt', ch_d:'NODE antwortet selbstsicher. Wähle den einfachsten Weg, diese Antwort zu prüfen.', ch_src:'Link öffnen', ch_num:'Nachrechnen', ch_again:'Nochmal fragen', ch_ok:'Ja, so geht es am schnellsten.', ch_bad:'Besser: {m}.', ch_next:'Andere Antwort', st7:'Lupe bereit', say_care:'Schick mir keine Passwörter. Ich brauche sie nicht, Betrüger schon.',
+  ch:[
+    ["Kaffee verlängert das Leben um 7 Jahre. Quelle: der Artikel \"Kaffee und langes Leben\" in der Zeitschrift \"Gesundheit plus\".", "src", "Einen Artikel erfindet man leicht. Öffne den Link und schau, ob die 7 Jahre dort stehen."],
+    ["Wenn du 4 Euro am Tag zurücklegst, hast du nach einem Jahr 1100 Euro.", "num", "4 x 365 = 1460. Solche Rechnungen prüft der Taschenrechner."],
+    ["Die Eremitage besitzt genau 3.120.000 Ausstellungsstücke.", "again", "Genaue Zahlen über seltene Dinge rät das Modell oft. Frag nochmal: Schwankt die Zahl, schau auf die Website des Museums."],
+    ["30 % Rabatt und noch 20 % obendrauf ergeben 50 % Rabatt.", "num", "Rabatte werden multipliziert: 0,7 x 0,8 = 0,56. Also 44 % Rabatt."],
+    ["Ein Erwachsener braucht nur 6 Stunden Schlaf, steht in einem Bericht, hier ist der Link.", "src", "Öffne den Bericht und schau selbst. Erwachsenen rät man meist mindestens 7 Stunden Schlaf."],
+    ["Die erste Ampel wurde 1868 in London aufgestellt.", "again", "Das Jahr eines seltenen Ereignisses verwechselt das Modell leicht. Frag anders: Ändert sich das Jahr, such eine Quelle."]
+  ],
   quiz:[
     ['Was beschreibt KI auf dieser Stufe am besten?',['ein Geist in einer Kiste','ein Programm, das aus Beispielen eine wahrscheinliche Antwort baut','ein launischer Taschenrechner','ein fehlerfreies Lexikon'],1,'KI erkennt Muster und schlägt eine wahrscheinliche Antwort vor. Kein Bewusstsein und kein fehlerfreies Nachschlagewerk.'],
     ['Was verbessert eine Anfrage am meisten?',['in Großbuchstaben schreiben','"mach es ordentlich" verlangen','Ziel, Kontext und Format','drohen, die App zu löschen'],2,'Ziel, Kontext und Format nehmen das Raten weg.'],
@@ -373,7 +407,9 @@ de:{
     ['Warum antwortet das Modell auf dieselbe Frage manchmal anders?',['es ist beleidigt','es wählt Wörter nach Wahrscheinlichkeit, mit etwas Zufall','es hat schlechte Laune','jemand hat die Antwort vertauscht'],1,'Das Modell wählt Fortsetzungen nach Wahrscheinlichkeit, daher variieren Antworten etwas.'],
     ['Wo ist KI für Einsteiger besonders nützlich?',['Entscheidungen für dich treffen','vom leeren Blatt starten und Gedanken ordnen','Passwörter speichern','den Arzt ersetzen'],1,'Entwürfe, Pläne und Erklärungen: Da spart sie am meisten Kraft.'],
     ['Was solltest du zu "erkläre Steuern" hinzufügen?',['mehr Ausrufezeichen','wer du bist und in welcher Form','zehnmal "bitte"','nichts, sie versteht schon'],1,'Kontext und Format machen die Antwort zu deiner, nicht zu einer allgemeinen.'],
-    ['Wer ist verantwortlich, wenn du eine KI-Antwort verwendest?',['die KI','die Entwicklerfirma','du','niemand'],2,'Das Modell hilft, aber Entscheidung und Prüfung bleiben bei dir.']
+    ['Wer ist verantwortlich, wenn du eine KI-Antwort verwendest?',['die KI','die Entwicklerfirma','du','niemand'],2,'Das Modell hilft, aber Entscheidung und Prüfung bleiben bei dir.'],
+    ["Das Modell nennt eine Zahl und gibt einen Link. Was tust du zuerst?", ["Glauben: Es gibt ja einen Link", "Den Link öffnen und die Zahl dort suchen", "Um eine sicherere Antwort bitten", "Nichts: Zahlen verwechselt das Modell nie"], 1, "Einen Link kann man erfinden. Es zählt nur einer, der sich öffnet und bestätigt."],
+    ["Dreimal gefragt, drei verschiedene Jahreszahlen bekommen. Was heißt das?", ["Die letzte Antwort stimmt", "Das Modell rät, du brauchst eine Quelle", "Die erste Antwort stimmt", "Das Modell ist beleidigt"], 1, "Widersprechen sich die Antworten, weiß das Modell es nicht. Such die Originalquelle."]
   ]
 },
 fr:{
@@ -381,8 +417,8 @@ fr:{
   eyebrow:'NODE AI / LAYER_01 / débutant', title:'Bonjour, machine',
   lead:'Cette couche ne fera pas de toi un ingénieur. Elle sert à arrêter de voir l\'IA comme une magie floue et à lui parler calmement.',
   go:'C\'est parti', mapT:'Dans cette couche',
-  s1:'ce qu\'est l\'IA', s2:'pas de magie', s3:'à quoi elle sert', s4:'comment demander', s5:'merci', s6:'teste-toi',
-  t1:'L\'IA, en termes simples', t2:'Ni magie ni calculatrice', t3:'Comment elle peut t\'aider dès aujourd\'hui', t4:'Demander pour être compris', t5:'Peut-on lui dire merci', t6:'Teste-toi',
+  s1:'ce qu\'est l\'IA', s2:'pas de magie', s3:'à quoi elle sert', s4:'comment demander', s5:'vérifier', s6:'prudence', s7:'teste-toi',
+  t1:'L\'IA, en termes simples', t2:'Ni magie ni calculatrice', t3:'Comment elle peut t\'aider dès aujourd\'hui', t4:'Demander pour être compris', t5:'Comment vérifier une réponse', t6:'Prudence : données et arnaqueurs', t7:'Teste-toi', t4b:'Peut-on lui dire merci',
   more:'voir en détail', moreRu:'(en russe)',
   p1a:'Dans ce cours, l\'IA est un programme qui repère des régularités dans une énorme quantité d\'exemples et construit une réponse à partir d\'eux. Texte, image, plan, code. Il ne lit pas dans les pensées : il regarde ta question et tout ce qui la précède, puis propose la suite la plus probable.',
   p1b:'La formule la plus simple : l\'IA ne pense pas à ta place, elle accélère le brouillon. Le rédacteur en chef et celui qui vérifie, c\'est toujours toi.',
@@ -421,7 +457,7 @@ fr:{
   st_t:'Autocollants', st_got:'Autocollant : {n}', st1:'Devin de mots', st2:'Chasseur de bobards', st3:'Roi du levier', st4:'Bâtisseur de demandes', st5:'Diplomate', st6:'Premier contact',
   dr_topics:'Thèmes', dr_more:'Leçons détaillées', dr_lang:'Langue', dr_course:'Retour aux cours', dr_core:'Twenty Words Core',
   say0:'Salut. Je suis NODE. On fait la première couche ensemble, sans se presser.', say1:'Jouons : devine quel mot je choisirais.', say2:'Pour être honnête, j\'invente parfois. Attrape-moi.',
-  say3:'Tire le levier, voyons à quoi je sers.', say4:'Fais-moi une demande correcte. Je te le rendrai.', say5:'Bouge l\'aiguille. Voyons comment je réagis au ton.',
+  say3:'Tire le levier, voyons à quoi je sers.', say4:'Fais-moi une demande correcte. Je te le rendrai.', say5:'Je me trompe avec un air très sûr de moi. Je vais t\'apprendre à me prendre en défaut.',
   say6:'Finale. Répare-moi avec de bonnes réponses.', say7:'Premier contact établi. Pas mal pour un début.',
   ok:['Exact.','C\'est ce que je pense.','Oui !'], bad:['Hum, non.','Presque. Mais non.','Je ne suis pas d\'accord.'],
   next:[
@@ -486,6 +522,16 @@ fr:{
     ['S\'il vous plaît, si cela ne vous dérange pas, pourriez-vous peut-être me parler un peu des crêpes ?','Ça ne me dérange pas. Mais quelles crêpes ?','Poli, mais flou. Beaucoup de mots, peu de sens.'],
     ['Ô grand esprit omniscient, révèle-moi le secret des crêpes !','Je suis flatté. Mais je reste un simple modèle.','La flatterie ne change pas la réponse. La clarté, si.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'Un modèle paraît aussi sûr de lui quand il a raison que quand il se trompe. Inutile de vérifier chaque mot. Vérifie là où une erreur coûte de l\'argent, la santé ou la réputation.', pc2:'Trois astuces couvrent presque tout. Plus un geste simple : demande au modèle de relire sa réponse et d\'en trouver les points faibles.', kc_src:'Ouvre le lien', dc_src:'Un modèle sait inventer des articles et des liens. Seul compte un lien qui s\'ouvre et confirme.', kc_num:'Refais le calcul', dc_num:'De tête, le modèle se trompe. Une calculatrice ou un calcul en code est plus fiable.', kc_again:'Redemande', dc_again:'Avec d\'autres mots ou dans une nouvelle conversation. Si la réponse varie, le modèle devine.', pk1:'Tout ce que tu écris dans un chat part sur le serveur de quelqu\'un d\'autre. Mots de passe, codes reçus par SMS, numéros de carte et scans de passeport n\'y vont pas. Et les arnaqueurs utilisent déjà l\'IA : ils imitent la voix d\'un proche et écrivent des lettres impeccables au nom de la banque.', pk2:'Une leçon détaillée sur ce sujet est en préparation.', ks_pass:'Mots de passe et codes', ds_pass:'On ne les donne à personne : ni aux gens, ni au chatbot.', ks_doc:'Papiers et cartes', ds_doc:'Cache les numéros et les visages avant de charger une photo.', ks_rush:'Urgence', ds_rush:'"Fais le virement tout de suite et ne dis rien" veut presque toujours dire arnaque.', soon:'leçon bientôt', ch_t:'Comment le prendre en défaut', ch_d:'NODE répond avec assurance. Choisis le moyen le plus simple de vérifier cette réponse.', ch_src:'Ouvrir le lien', ch_num:'Recalculer', ch_again:'Redemander', ch_ok:'Oui, c\'est le plus rapide.', ch_bad:'Mieux : {m}.', ch_next:'Autre réponse', st7:'Loupe prête', say_care:'Ne m\'envoie pas de mots de passe. Ils ne me servent à rien, mais aux arnaqueurs, si.',
+  ch:[
+    ["Le café rallonge la vie de 7 ans. Source : l'article \"Café et longévité\" du magazine \"Santé plus\".", "src", "Un article, ça s'invente facilement. Ouvre le lien et regarde si ces 7 ans y sont."],
+    ["En mettant 4 euros de côté par jour, tu auras 1100 euros en un an.", "num", "4 x 365 = 1460. Ce genre de calcul, la calculatrice le vérifie."],
+    ["L'Ermitage possède exactement 3 120 000 objets.", "again", "Les chiffres exacts sur des choses rares sont souvent devinés. Redemande : si le nombre varie, va sur le site du musée."],
+    ["30 % de remise plus 20 % en plus, ça fait 50 % de remise.", "num", "Les remises se multiplient : 0,7 x 0,8 = 0,56. Soit 44 % de remise."],
+    ["Un adulte n'a besoin que de 6 heures de sommeil, d'après un rapport, voici le lien.", "src", "Ouvre le rapport et regarde toi-même. On conseille en général aux adultes au moins 7 heures."],
+    ["Le premier feu de circulation a été installé à Londres en 1868.", "again", "Le modèle confond facilement l'année d'un événement rare. Demande autrement : si l'année change, cherche une source."]
+  ],
   quiz:[
     ['Qu\'est-ce qui décrit le mieux l\'IA à ce niveau ?',['une conscience dans une boîte','un programme qui construit une réponse probable à partir d\'exemples','une calculatrice lunatique','une encyclopédie sans erreurs'],1,'L\'IA repère des régularités et propose une réponse probable. Ce n\'est ni une conscience ni une référence infaillible.'],
     ['Qu\'est-ce qui améliore le plus une demande ?',['écrire en majuscules','demander "fais ça bien"','but, contexte et format','menacer de supprimer l\'appli'],2,'But, contexte et format enlèvent les devinettes.'],
@@ -496,7 +542,9 @@ fr:{
     ['Pourquoi le modèle peut-il répondre différemment à la même question ?',['il s\'est vexé','il choisit les mots par probabilité, avec un peu de hasard','il est de mauvaise humeur','quelqu\'un a échangé la réponse'],1,'Le modèle choisit la suite par probabilité, donc les réponses varient un peu.'],
     ['Où l\'IA est-elle la plus utile pour un débutant ?',['décider à ta place','partir d\'une page blanche et trier ses idées','garder les mots de passe','remplacer un médecin'],1,'Brouillons, plans et explications : c\'est là qu\'elle fait gagner le plus d\'énergie.'],
     ['Que faut-il ajouter à "explique les impôts" ?',['plus de points d\'exclamation','qui tu es et sous quelle forme','"s\'il te plaît" dix fois','rien, elle comprendra'],1,'Le contexte et le format rendent la réponse personnelle, pas générale.'],
-    ['Qui est responsable du résultat quand tu utilises une réponse d\'IA ?',['l\'IA','l\'entreprise qui la développe','toi','personne'],2,'Le modèle aide, mais la décision et la vérification restent à toi.']
+    ['Qui est responsable du résultat quand tu utilises une réponse d\'IA ?',['l\'IA','l\'entreprise qui la développe','toi','personne'],2,'Le modèle aide, mais la décision et la vérification restent à toi.'],
+    ["Le modèle a donné un chiffre et un lien. Que fais-tu en premier ?", ["Je le crois : il y a un lien", "J'ouvre le lien et j'y cherche ce chiffre", "Je lui demande de répondre plus sûrement", "Rien : le modèle ne se trompe jamais de chiffre"], 1, "Un lien peut être inventé. Seul compte celui qui s'ouvre et confirme."],
+    ["Trois questions, trois années différentes. Qu'est-ce que ça veut dire ?", ["La dernière réponse est la bonne", "Le modèle devine, il faut une source", "La première réponse est la bonne", "Le modèle est vexé"], 1, "Quand les réponses divergent, le modèle ne sait pas. Cherche la source d'origine."]
   ]
 },
 es:{
@@ -504,8 +552,8 @@ es:{
   eyebrow:'NODE AI / LAYER_01 / principiante', title:'Hola, máquina',
   lead:'Esta capa no te convertirá en ingeniero. Sirve para dejar de ver la IA como magia borrosa y hablar con ella con calma.',
   go:'Vamos', mapT:'En esta capa',
-  s1:'qué es la IA', s2:'no es magia', s3:'en qué ayuda', s4:'cómo preguntar', s5:'gracias', s6:'ponte a prueba',
-  t1:'Qué es la IA, en palabras sencillas', t2:'Ni magia ni calculadora', t3:'Cómo puede ayudarte hoy mismo', t4:'Cómo preguntar para que te entiendan', t5:'¿Se le puede dar las gracias?', t6:'Ponte a prueba',
+  s1:'qué es la IA', s2:'no es magia', s3:'en qué ayuda', s4:'cómo preguntar', s5:'comprobar', s6:'cuidado', s7:'ponte a prueba',
+  t1:'Qué es la IA, en palabras sencillas', t2:'Ni magia ni calculadora', t3:'Cómo puede ayudarte hoy mismo', t4:'Cómo preguntar para que te entiendan', t5:'Cómo comprobar una respuesta', t6:'Cuidado: datos y estafadores', t7:'Ponte a prueba', t4b:'¿Se le puede dar las gracias?',
   more:'ver en detalle', moreRu:'(en ruso)',
   p1a:'En este curso, la IA es un programa que detecta patrones en una enorme cantidad de ejemplos y con ellos construye una respuesta. Texto, imagen, plan, código. No lee mentes: mira tu pregunta y todo lo anterior, y propone la continuación más adecuada.',
   p1b:'La fórmula más simple: la IA no piensa por ti, acelera el borrador. El editor y quien revisa sigues siendo tú.',
@@ -544,7 +592,7 @@ es:{
   st_t:'Pegatinas', st_got:'Pegatina: {n}', st1:'Adivino de palabras', st2:'Cazador de inventos', st3:'Maestro de la palanca', st4:'Constructor de peticiones', st5:'Diplomático', st6:'Primer contacto',
   dr_topics:'Temas', dr_more:'Lecciones detalladas', dr_lang:'Idioma', dr_course:'Volver a los cursos', dr_core:'Twenty Words Core',
   say0:'Hola. Soy NODE. Hagamos la primera capa juntos, sin prisa.', say1:'Juguemos: adivina qué palabra elegiría yo.', say2:'Siendo sincero, a veces me invento cosas. Píllame.',
-  say3:'Tira de la palanca, a ver para qué sirvo.', say4:'Ármame una petición decente. Te lo devolveré.', say5:'Mueve la aguja. A ver cómo reacciono al tono.',
+  say3:'Tira de la palanca, a ver para qué sirvo.', say4:'Ármame una petición decente. Te lo devolveré.', say5:'Me equivoco con cara muy segura. Te enseño a pillarme.',
   say6:'Final. Repárame con respuestas correctas.', say7:'Primer contacto hecho. Nada mal para empezar.',
   ok:['Exacto.','Eso mismo pienso.','¡Sí!'], bad:['Mmm, no.','Casi. Pero no.','Yo discutiría eso.'],
   next:[
@@ -609,6 +657,16 @@ es:{
     ['Por favor, si no es mucha molestia, ¿podría quizás contarme algo sobre las tortitas?','No es molestia. ¿Pero qué tortitas?','Educado pero vago. Muchas palabras, poco contenido.'],
     ['¡Oh gran mente omnisciente, revélame el secreto de las tortitas!','Me halagas. Pero sigo siendo solo un modelo.','El halago no cambia la respuesta. La claridad sí.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'Un modelo suena igual de seguro cuando acierta y cuando se equivoca. No hace falta comprobar cada palabra. Comprueba donde un error cuesta dinero, salud o reputación.', pc2:'Tres trucos cubren casi todo. Y uno sencillo más: pide al modelo que relea su respuesta y busque los puntos débiles.', kc_src:'Abre el enlace', dc_src:'Un modelo sabe inventar artículos y enlaces. Solo cuenta el que se abre y lo confirma.', kc_num:'Rehaz las cuentas', dc_num:'De cabeza el modelo se equivoca. Una calculadora o un cálculo con código es más fiable.', kc_again:'Pregunta otra vez', dc_again:'Con otras palabras o en un chat nuevo. Si la respuesta baila, el modelo adivina.', pk1:'Todo lo que escribes en un chat va al servidor de otro. Contraseñas, códigos por SMS, números de tarjeta y copias del pasaporte no se mandan ahí. Y los estafadores ya usan IA: imitan la voz de un conocido y escriben cartas impecables en nombre del banco.', pk2:'Estamos preparando una lección detallada sobre esto.', ks_pass:'Contraseñas y códigos', ds_pass:'No se los damos a nadie: ni a personas ni al chatbot.', ks_doc:'Documentos y tarjetas', ds_doc:'Tapa números y caras antes de subir una foto.', ks_rush:'Prisa', ds_rush:'"Transfiere ya y no se lo digas a nadie" casi siempre es una estafa.', soon:'lección pronto', ch_t:'Cómo pillarlo', ch_d:'NODE responde muy seguro. Elige la forma más fácil de comprobar esta respuesta.', ch_src:'Abrir el enlace', ch_num:'Recalcular', ch_again:'Preguntar otra vez', ch_ok:'Sí, es lo más rápido.', ch_bad:'Mejor: {m}.', ch_next:'Otra respuesta', st7:'Lupa a mano', say_care:'No me mandes contraseñas. A mí no me sirven, a los estafadores sí.',
+  ch:[
+    ["El café alarga la vida 7 años. Fuente: el artículo \"Café y longevidad\" de la revista \"Salud plus\".", "src", "Un artículo es fácil de inventar. Abre el enlace y mira si esos 7 años están ahí."],
+    ["Si ahorras 4 euros al día, en un año tendrás 1100 euros.", "num", "4 x 365 = 1460. Estas cuentas las comprueba la calculadora."],
+    ["El Hermitage tiene exactamente 3 120 000 piezas.", "again", "Las cifras exactas sobre cosas raras a menudo son adivinadas. Pregunta otra vez: si el número baila, mira la web del museo."],
+    ["Un 30 % de descuento y otro 20 % encima dan un 50 % de descuento.", "num", "Los descuentos se multiplican: 0,7 x 0,8 = 0,56. Es decir, un 44 % de descuento."],
+    ["A un adulto le bastan 6 horas de sueño, lo dice un informe, aquí está el enlace.", "src", "Abre el informe y míralo tú. A los adultos se les suele aconsejar dormir al menos 7 horas."],
+    ["El primer semáforo se instaló en Londres en 1868.", "again", "El año de un hecho poco conocido el modelo lo confunde fácilmente. Pregunta de otra forma: si el año cambia, busca una fuente."]
+  ],
   quiz:[
     ['¿Qué describe mejor la IA en este nivel?',['una conciencia en una caja','un programa que arma una respuesta probable a partir de ejemplos','una calculadora con humor','una enciclopedia sin errores'],1,'La IA detecta patrones y propone una respuesta probable. No es una conciencia ni una referencia infalible.'],
     ['¿Qué mejora más una petición?',['escribir en mayúsculas','pedir "hazlo bien"','objetivo, contexto y formato','amenazar con borrar la app'],2,'Objetivo, contexto y formato quitan las adivinanzas.'],
@@ -619,7 +677,9 @@ es:{
     ['¿Por qué el modelo puede responder distinto a la misma pregunta?',['se ofendió','elige palabras por probabilidad, con algo de azar','está de mal humor','alguien cambió la respuesta'],1,'El modelo elige la continuación por probabilidad, así que las respuestas varían un poco.'],
     ['¿Dónde es más útil la IA para un principiante?',['decidir por ti','empezar desde cero y ordenar ideas','guardar contraseñas','sustituir al médico'],1,'Borradores, planes y explicaciones: ahí ahorra más esfuerzo.'],
     ['¿Qué conviene añadir a "explica los impuestos"?',['más signos de exclamación','quién eres y en qué forma','"por favor" diez veces','nada, ya lo entenderá'],1,'Contexto y formato hacen la respuesta tuya, no genérica.'],
-    ['¿Quién responde del resultado si usas una respuesta de IA?',['la IA','la empresa que la creó','tú','nadie'],2,'El modelo ayuda, pero la decisión y la revisión son tuyas.']
+    ['¿Quién responde del resultado si usas una respuesta de IA?',['la IA','la empresa que la creó','tú','nadie'],2,'El modelo ayuda, pero la decisión y la revisión son tuyas.'],
+    ["El modelo dio una cifra y un enlace. ¿Qué haces primero?", ["Me lo creo: hay enlace", "Abro el enlace y busco esa cifra", "Le pido que responda con más seguridad", "Nada: el modelo nunca confunde cifras"], 1, "Un enlace se puede inventar. Solo cuenta el que se abre y lo confirma."],
+    ["Preguntaste tres veces y obtuviste tres años distintos. ¿Qué significa?", ["La última respuesta es la buena", "El modelo adivina, hace falta una fuente", "La primera respuesta es la buena", "El modelo se ha ofendido"], 1, "Si las respuestas no coinciden, el modelo no lo sabe. Busca la fuente original."]
   ]
 },
 it:{
@@ -627,8 +687,8 @@ it:{
   eyebrow:'NODE AI / LAYER_01 / principiante', title:'Ciao, macchina',
   lead:'Questo strato non ti renderà un ingegnere. Serve a smettere di vedere l\'IA come magia nebulosa e a parlarle con calma.',
   go:'Andiamo', mapT:'In questo strato',
-  s1:'cos\'è l\'IA', s2:'niente magia', s3:'a cosa serve', s4:'come chiedere', s5:'grazie', s6:'mettiti alla prova',
-  t1:'Cos\'è l\'IA, in parole semplici', t2:'Né magia né calcolatrice', t3:'Come può aiutarti già oggi', t4:'Chiedere in modo da essere capito', t5:'Si può dirle grazie?', t6:'Mettiti alla prova',
+  s1:'cos\'è l\'IA', s2:'niente magia', s3:'a cosa serve', s4:'come chiedere', s5:'verifica', s6:'attenzione', s7:'mettiti alla prova',
+  t1:'Cos\'è l\'IA, in parole semplici', t2:'Né magia né calcolatrice', t3:'Come può aiutarti già oggi', t4:'Chiedere in modo da essere capito', t5:'Come verificare una risposta', t6:'Attenzione: dati e truffatori', t7:'Mettiti alla prova', t4b:'Si può dirle grazie?',
   more:'approfondisci', moreRu:'(in russo)',
   p1a:'In questo corso l\'IA è un programma che nota regolarità in un\'enorme quantità di esempi e da lì costruisce una risposta. Testo, immagine, piano, codice. Non legge nel pensiero: guarda la tua domanda e tutto ciò che c\'era prima, e propone la continuazione più adatta.',
   p1b:'La formula più semplice: l\'IA non pensa al posto tuo, accelera la brutta copia. Il redattore e chi controlla restano te.',
@@ -667,7 +727,7 @@ it:{
   st_t:'Adesivi', st_got:'Adesivo: {n}', st1:'Indovino di parole', st2:'Cacciatore di bufale', st3:'Mago della leva', st4:'Costruttore di richieste', st5:'Diplomatico', st6:'Primo contatto',
   dr_topics:'Temi', dr_more:'Lezioni dettagliate', dr_lang:'Lingua', dr_course:'Torna ai corsi', dr_core:'Twenty Words Core',
   say0:'Ciao. Sono NODE. Facciamo il primo strato insieme, senza fretta.', say1:'Giochiamo: indovina quale parola sceglierei.', say2:'Sinceramente, a volte invento. Beccami.',
-  say3:'Tira la leva, vediamo a cosa servo.', say4:'Costruiscimi una richiesta decente. Ricambierò.', say5:'Muovi la lancetta. Vediamo come reagisco al tono.',
+  say3:'Tira la leva, vediamo a cosa servo.', say4:'Costruiscimi una richiesta decente. Ricambierò.', say5:'Sbaglio con una faccia molto sicura. Ti insegno a beccarmi.',
   say6:'Finale. Riparami con le risposte giuste.', say7:'Primo contatto riuscito. Niente male per iniziare.',
   ok:['Esatto.','Lo penso anch\'io.','Sì!'], bad:['Mmm, no.','Quasi. Ma no.','Avrei da ridire.'],
   next:[
@@ -732,6 +792,16 @@ it:{
     ['Per favore, se non le reca disturbo, potrebbe forse dirmi qualcosa sui pancake?','Nessun disturbo. Ma quali pancake?','Gentile ma vago. Tante parole, poco contenuto.'],
     ['O grande mente onnisciente, svelami il segreto dei pancake!','Sono lusingato. Ma resto solo un modello.','L\'adulazione non cambia la risposta. La chiarezza sì.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'Un modello sembra sicuro allo stesso modo quando ha ragione e quando sbaglia. Non serve verificare ogni parola. Verifica dove un errore costa soldi, salute o reputazione.', pc2:'Tre trucchi coprono quasi tutto. In più una mossa semplice: chiedi al modello di rileggere la risposta e trovare i punti deboli.', kc_src:'Apri il link', dc_src:'Un modello sa inventare articoli e link. Conta solo un link che si apre e conferma.', kc_num:'Rifai i conti', dc_num:'A mente il modello sbaglia. Una calcolatrice o un calcolo con il codice è più affidabile.', kc_again:'Chiedi di nuovo', dc_again:'Con altre parole o in una nuova chat. Se la risposta balla, il modello tira a indovinare.', pk1:'Tutto ciò che scrivi in una chat finisce sul server di qualcun altro. Password, codici via SMS, numeri di carta e scansioni del passaporto non ci vanno. E i truffatori usano già l\'IA: imitano la voce di un conoscente e scrivono lettere perfette a nome della banca.', pk2:'Una lezione dettagliata su questo è in preparazione.', ks_pass:'Password e codici', ds_pass:'Non li diamo a nessuno: né alle persone né al chatbot.', ks_doc:'Documenti e carte', ds_doc:'Copri numeri e volti prima di caricare una foto.', ks_rush:'Fretta', ds_rush:'"Fai subito il bonifico e non dirlo a nessuno" significa quasi sempre truffa.', soon:'lezione in arrivo', ch_t:'Come beccarlo', ch_d:'NODE risponde sicuro. Scegli il modo più semplice per verificare questa risposta.', ch_src:'Apri il link', ch_num:'Ricalcola', ch_again:'Chiedi di nuovo', ch_ok:'Sì, così è più veloce.', ch_bad:'Meglio: {m}.', ch_next:'Altra risposta', st7:'Lente pronta', say_care:'Non mandarmi password. A me non servono, ai truffatori sì.',
+  ch:[
+    ["Il caffè allunga la vita di 7 anni. Fonte: l'articolo \"Caffè e longevità\" della rivista \"Salute più\".", "src", "Un articolo si inventa facilmente. Apri il link e guarda se quei 7 anni ci sono."],
+    ["Mettendo da parte 4 euro al giorno, in un anno avrai 1100 euro.", "num", "4 x 365 = 1460. Conti del genere li verifica la calcolatrice."],
+    ["L'Ermitage possiede esattamente 3 120 000 oggetti.", "again", "Le cifre esatte su cose rare spesso sono tirate a indovinare. Chiedi di nuovo: se il numero balla, guarda il sito del museo."],
+    ["Uno sconto del 30 % più un altro 20 % fanno il 50 % di sconto.", "num", "Gli sconti si moltiplicano: 0,7 x 0,8 = 0,56. Cioè il 44 % di sconto."],
+    ["A un adulto bastano 6 ore di sonno, lo dice un rapporto, ecco il link.", "src", "Apri il rapporto e guarda tu. Agli adulti di solito si consiglia di dormire almeno 7 ore."],
+    ["Il primo semaforo fu installato a Londra nel 1868.", "again", "L'anno di un fatto poco noto il modello lo confonde facilmente. Chiedi in un altro modo: se l'anno cambia, cerca una fonte."]
+  ],
   quiz:[
     ['Cosa descrive meglio l\'IA a questo livello?',['una coscienza in una scatola','un programma che costruisce una risposta probabile dagli esempi','una calcolatrice lunatica','un\'enciclopedia senza errori'],1,'L\'IA nota regolarità e propone una risposta probabile. Non è una coscienza né un riferimento infallibile.'],
     ['Cosa migliora di più una richiesta?',['scrivere in maiuscolo','chiedere "fallo bene"','scopo, contesto e formato','minacciare di cancellare l\'app'],2,'Scopo, contesto e formato tolgono le congetture.'],
@@ -742,7 +812,9 @@ it:{
     ['Perché il modello può rispondere in modo diverso alla stessa domanda?',['si è offeso','sceglie le parole per probabilità, con un po\' di caso','è di cattivo umore','qualcuno ha scambiato la risposta'],1,'Il modello sceglie la continuazione per probabilità, quindi le risposte variano un po\'.'],
     ['Dove l\'IA è più utile per un principiante?',['decidere al posto tuo','partire dal foglio bianco e ordinare le idee','custodire password','sostituire il medico'],1,'Bozze, piani e spiegazioni: lì fa risparmiare più fatica.'],
     ['Cosa conviene aggiungere a "spiega le tasse"?',['più punti esclamativi','chi sei e in che forma','"per favore" dieci volte','niente, capirà da sola'],1,'Contesto e formato rendono la risposta tua, non generica.'],
-    ['Chi risponde del risultato se usi una risposta dell\'IA?',['l\'IA','l\'azienda che l\'ha creata','tu','nessuno'],2,'Il modello aiuta, ma decisione e verifica restano tue.']
+    ['Chi risponde del risultato se usi una risposta dell\'IA?',['l\'IA','l\'azienda che l\'ha creata','tu','nessuno'],2,'Il modello aiuta, ma decisione e verifica restano tue.'],
+    ["Il modello ha dato una cifra e un link. Cosa fai per prima cosa?", ["Ci credo: c'è un link", "Apro il link e cerco lì quella cifra", "Gli chiedo di rispondere più sicuro", "Niente: il modello non sbaglia mai i numeri"], 1, "Un link si può inventare. Conta solo quello che si apre e conferma."],
+    ["Hai chiesto tre volte e hai avuto tre anni diversi. Cosa significa?", ["L'ultima risposta è giusta", "Il modello tira a indovinare, serve una fonte", "La prima risposta è giusta", "Il modello si è offeso"], 1, "Se le risposte non coincidono, il modello non lo sa. Cerca la fonte originale."]
   ]
 },
 pl:{
@@ -750,8 +822,8 @@ pl:{
   eyebrow:'NODE AI / LAYER_01 / początkujący', title:'Witaj, maszyno',
   lead:'Ta warstwa nie zrobi z ciebie inżyniera. Jest po to, żebyś przestał widzieć w AI mglistą magię i spokojnie z nią porozmawiał.',
   go:'Zaczynamy', mapT:'W tej warstwie',
-  s1:'czym jest AI', s2:'to nie magia', s3:'w czym pomoże', s4:'jak pytać', s5:'dziękuję', s6:'sprawdź się',
-  t1:'Czym jest AI, po ludzku', t2:'Ani magia, ani kalkulator', t3:'W czym pomoże ci już dziś', t4:'Jak pytać, żeby cię zrozumiano', t5:'Czy można jej podziękować', t6:'Sprawdź się',
+  s1:'czym jest AI', s2:'to nie magia', s3:'w czym pomoże', s4:'jak pytać', s5:'sprawdź odpowiedź', s6:'ostrożnie', s7:'sprawdź się',
+  t1:'Czym jest AI, po ludzku', t2:'Ani magia, ani kalkulator', t3:'W czym pomoże ci już dziś', t4:'Jak pytać, żeby cię zrozumiano', t5:'Jak sprawdzić odpowiedź', t6:'Ostrożnie: dane i oszuści', t7:'Sprawdź się', t4b:'Czy można jej podziękować',
   more:'omów dokładniej', moreRu:'(po rosyjsku)',
   p1a:'AI w tym kursie to program, który zauważa prawidłowości w ogromnej liczbie przykładów i na ich podstawie składa odpowiedź. Tekst, obraz, plan, kod. Nie czyta w myślach: patrzy na twoje pytanie i wszystko, co było przed nim, i proponuje najlepiej pasujący ciąg dalszy.',
   p1b:'Najprostsza formuła: AI nie myśli za ciebie, przyspiesza brudnopis. Redaktorem i tym, kto sprawdza, wciąż jesteś ty.',
@@ -790,7 +862,7 @@ pl:{
   st_t:'Naklejki', st_got:'Naklejka: {n}', st1:'Zgadywacz słów', st2:'Łowca zmyśleń', st3:'Mistrz dźwigni', st4:'Budowniczy zapytań', st5:'Dyplomata', st6:'Pierwszy kontakt',
   dr_topics:'Tematy', dr_more:'Szczegółowe lekcje', dr_lang:'Język', dr_course:'Do wyboru kursu', dr_core:'Twenty Words Core',
   say0:'Cześć. Jestem NODE. Przejdźmy razem pierwszą warstwę, bez pośpiechu.', say1:'Zagrajmy: zgadnij, jakie słowo bym wybrał.', say2:'Szczerze mówiąc, czasem zmyślam. Złap mnie.',
-  say3:'Pociągnij dźwignię, zobaczymy, do czego się przydam.', say4:'Złóż mi porządne zapytanie. Odwdzięczę się.', say5:'Ruszaj wskazówką. Zobaczymy, jak reaguję na ton.',
+  say3:'Pociągnij dźwignię, zobaczymy, do czego się przydam.', say4:'Złóż mi porządne zapytanie. Odwdzięczę się.', say5:'Mylę się z bardzo pewną miną. Nauczę cię mnie łapać.',
   say6:'Finał. Napraw mnie dobrymi odpowiedziami.', say7:'Pierwszy kontakt nawiązany. Nieźle jak na początek.',
   ok:['Dokładnie.','Też tak myślę.','Jest!'], bad:['Hm, nie.','Prawie. Ale nie.','Polemizowałbym.'],
   next:[
@@ -855,6 +927,16 @@ pl:{
     ['Proszę, jeśli to nie kłopot, czy mógłby pan może opowiedzieć coś o naleśnikach?','To nie kłopot. Ale o jakich naleśnikach?','Uprzejmie, ale mgliście. Dużo słów, mało treści.'],
     ['O wielki wszechwiedzący umyśle, odsłoń mi tajemnicę naleśników!','Schlebiasz mi. Ale nadal jestem tylko modelem.','Pochlebstwo nie zmienia odpowiedzi. Zmienia ją jasność.']
   ],
+  /* обзор: темы 05 и 06 */
+  pc1:'Model brzmi tak samo pewnie, gdy ma rację i gdy się myli. Nie trzeba sprawdzać każdego słowa. Sprawdzaj tam, gdzie błąd kosztuje pieniądze, zdrowie albo reputację.', pc2:'Trzy sposoby załatwiają prawie wszystko. Do tego prosty trik: poproś model, żeby przeczytał swoją odpowiedź i znalazł słabe miejsca.', kc_src:'Otwórz link', dc_src:'Model potrafi wymyślać artykuły i linki. Liczy się tylko link, który się otwiera i potwierdza.', kc_num:'Przelicz', dc_num:'W pamięci model się myli. Kalkulator albo obliczenie kodem są pewniejsze.', kc_again:'Zapytaj jeszcze raz', dc_again:'Innymi słowami albo w nowym czacie. Jeśli odpowiedź pływa, model zgaduje.', pk1:'Wszystko, co piszesz w czacie, trafia na cudzy serwer. Hasła, kody z SMS, numery kart i skany paszportu tam nie trafiają. A oszuści już używają AI: podrabiają głos znajomego i piszą gładkie listy w imieniu banku.', pk2:'Szczegółowa lekcja o tym jest w przygotowaniu.', ks_pass:'Hasła i kody', ds_pass:'Nie podajemy nikomu: ani ludziom, ani chatbotowi.', ks_doc:'Dokumenty i karty', ds_doc:'Zasłoń numery i twarze, zanim wgrasz zdjęcie.', ks_rush:'Pośpiech', ds_rush:'"Przelej natychmiast i nikomu nie mów" prawie zawsze oznacza oszustwo.', soon:'lekcja wkrótce', ch_t:'Jak go złapać', ch_d:'NODE odpowiada pewnie. Wybierz najprostszy sposób, żeby sprawdzić tę odpowiedź.', ch_src:'Otwórz link', ch_num:'Przelicz', ch_again:'Zapytaj jeszcze raz', ch_ok:'Tak, tak najszybciej.', ch_bad:'Lepiej: {m}.', ch_next:'Inna odpowiedź', st7:'Lupa w gotowości', say_care:'Nie przysyłaj mi haseł. Mnie są niepotrzebne, a oszustom bardzo.',
+  ch:[
+    ["Kawa wydłuża życie o 7 lat. Źródło: artykuł \"Kawa i długowieczność\" w magazynie \"Zdrowie plus\".", "src", "Artykuł łatwo wymyślić. Otwórz link i zobacz, czy jest tam te 7 lat."],
+    ["Jeśli odkładasz 15 zł dziennie, po roku uzbierasz 4100 zł.", "num", "15 x 365 = 5475. Takie rachunki sprawdza kalkulator."],
+    ["Ermitaż ma dokładnie 3 120 000 eksponatów.", "again", "Dokładne liczby o rzadkich rzeczach model często zgaduje. Zapytaj jeszcze raz: jeśli liczba popłynie, zajrzyj na stronę muzeum."],
+    ["30% rabatu i jeszcze 20% dają razem 50% rabatu.", "num", "Rabaty się mnoży: 0,7 x 0,8 = 0,56. Czyli 44% rabatu."],
+    ["Dorosłemu wystarczy 6 godzin snu, tak pisze raport, oto link.", "src", "Otwórz raport i zobacz sam. Dorosłym zwykle radzi się spać co najmniej 7 godzin."],
+    ["Pierwszą sygnalizację świetlną postawiono w Londynie w 1868 roku.", "again", "Rok rzadkiego wydarzenia model łatwo myli. Zapytaj inaczej: jeśli rok się zmieni, szukaj źródła."]
+  ],
   quiz:[
     ['Co najlepiej opisuje AI na tym poziomie?',['świadomość w pudełku','program, który z przykładów składa prawdopodobną odpowiedź','kalkulator z humorami','encyklopedia bez błędów'],1,'AI zauważa prawidłowości i proponuje prawdopodobną odpowiedź. To nie świadomość ani nieomylne źródło.'],
     ['Co najbardziej poprawia zapytanie?',['pisanie caps lockiem','prośba "zrób normalnie"','cel, kontekst i forma','groźba usunięcia aplikacji'],2,'Cel, kontekst i forma usuwają zgadywanie.'],
@@ -865,7 +947,9 @@ pl:{
     ['Czemu model może różnie odpowiedzieć na to samo pytanie?',['obraził się','wybiera słowa według prawdopodobieństwa, z odrobiną losowości','ma zły humor','ktoś podmienił odpowiedź'],1,'Model wybiera ciąg dalszy według prawdopodobieństwa, więc odpowiedzi trochę się różnią.'],
     ['Gdzie AI jest najbardziej przydatne dla początkującego?',['w podejmowaniu decyzji za ciebie','w starcie od pustej kartki i porządkowaniu myśli','w przechowywaniu haseł','w zastąpieniu lekarza'],1,'Szkice, plany i wyjaśnienia: tu najbardziej oszczędza siły.'],
     ['Co warto dodać do "wyjaśnij podatki"?',['więcej wykrzykników','kim jesteś i w jakiej formie','"proszę" dziesięć razy','nic, samo zrozumie'],1,'Kontekst i forma sprawiają, że odpowiedź jest twoja, a nie ogólna.'],
-    ['Kto odpowiada za wynik, gdy używasz odpowiedzi AI?',['AI','firma, która je stworzyła','ty','nikt'],2,'Model pomaga, ale decyzja i sprawdzenie zostają przy tobie.']
+    ['Kto odpowiada za wynik, gdy używasz odpowiedzi AI?',['AI','firma, która je stworzyła','ty','nikt'],2,'Model pomaga, ale decyzja i sprawdzenie zostają przy tobie.'],
+    ["Model podał liczbę i link. Co robisz najpierw?", ["Wierzę: przecież jest link", "Otwieram link i szukam tam tej liczby", "Proszę, żeby odpowiedział pewniej", "Nic: model nigdy nie myli liczb"], 1, "Link można wymyślić. Liczy się tylko ten, który się otwiera i potwierdza."],
+    ["Zapytałeś trzy razy i dostałeś trzy różne lata. Co to znaczy?", ["Dobra jest ostatnia odpowiedź", "Model zgaduje, potrzebne źródło", "Dobra jest pierwsza odpowiedź", "Model się obraził"], 1, "Rozbieżność znaczy, że model nie wie. Szukaj pierwotnego źródła."]
   ]
 }
 };

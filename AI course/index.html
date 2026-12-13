@@ -68,7 +68,7 @@
   @media (max-width:760px){ #rail{display:none} }
 
   /* ── прокрутка: высокий блок, внутри липкая сцена ── */
-  #scroller{position:relative;z-index:3;height:520vh}
+  #scroller{position:relative;z-index:3;height:730vh}
   #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
   .scn{position:absolute;left:clamp(18px,6vw,96px);top:50%;width:min(540px,46vw);transform:translateY(-50%);
     opacity:0;visibility:hidden;will-change:opacity,transform}
@@ -84,6 +84,7 @@
   .s0 h1 span{color:var(--blue)}
   .s0 .sub{font:500 clamp(15px,2vw,19px)/1.4 var(--sans);color:var(--text);margin-top:16px}
   .s0 .lead{color:var(--muted);margin:12px auto 0;max-width:560px;font-size:15px}
+  .s0 .free{font:500 11px/1.5 var(--mono);letter-spacing:.08em;color:var(--green);margin:14px auto 0;max-width:560px;opacity:.85}
   #resume{display:none;margin:22px auto 0;width:max-content;max-width:100%;padding:10px 16px;border:1px solid var(--line-hi);
     background:rgba(2,10,16,.7);font:500 12px/1.3 var(--mono);letter-spacing:.06em;color:var(--text)}
   #resume.on{display:block}
@@ -118,24 +119,34 @@
   a.lay:hover{border-color:var(--lc);background:color-mix(in srgb,var(--lc) 8%,rgba(2,10,16,.7))}
   .lay .code{font:500 11px var(--mono);letter-spacing:.08em;color:var(--lc);flex:none}
   .lay .nm{flex:1;font-size:14px;color:var(--text);min-width:0}
+  .lay .nm small{display:block;font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px}
+  .lay .ico.none{width:30px;height:30px;background:none}
   .lay .st{font:500 10px var(--mono);letter-spacing:.1em;color:var(--faint);text-transform:uppercase;flex:none}
   .lay.dn .st{color:var(--green)}
-  .lay.soon{opacity:.55;border-style:dashed}
+  .lay.soon{opacity:.6;border-style:dashed}
+  .cta[hidden]{display:none}
+  .cta.off{background:transparent;color:var(--faint);border-color:var(--line);border-style:dashed;cursor:default}
+  .cta.off:hover{filter:none;box-shadow:none}
   .cta{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border:1px solid var(--lc);color:#04121a;background:var(--lc);
     font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:filter .2s,box-shadow .2s}
   .cta:hover{filter:brightness(1.1);box-shadow:0 0 22px color-mix(in srgb,var(--lc) 50%,transparent)}
   .cta.ghost{background:transparent;color:var(--lc)}
 
   /* ── выбор уровня (обычный поток страницы) ── */
-  #choose{position:relative;z-index:3;min-height:100vh;padding:110px clamp(16px,5vw,64px) 40px;max-width:1180px;margin:0 auto}
+  #choose{position:relative;z-index:3;min-height:100vh;padding:110px clamp(16px,4vw,56px) 40px;max-width:1380px;margin:0 auto}
   #choose > h2{text-align:center}
   #choose > .d{text-align:center;color:var(--muted);margin:-6px auto 28px;max-width:560px}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  /* 5 карточек: в ряд на широком экране, 3+2 на среднем, столбиком на телефоне */
+  .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .card{flex:0 1 calc((100% - 56px)/5);min-width:0}
+  @media (max-width:1240px){ .card{flex-basis:calc((100% - 28px)/3)} }
+  @media (max-width:760px){ .card{flex-basis:100%} }
+  @media (min-width:761px){ .card .row{flex-direction:column} .card .row .cta{justify-content:center} }
   .card{--lc:var(--blue);position:relative;border:1px solid var(--line);background:var(--panel);padding:20px 18px 18px;display:flex;flex-direction:column;
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .25s,box-shadow .25s,transform .25s}
   .card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--lc) 55%,transparent)}
   .card.sel{border-color:var(--lc);box-shadow:0 0 0 1px var(--lc),0 0 30px color-mix(in srgb,var(--lc) 22%,transparent)}
-  .card h3{font:700 22px/1.2 var(--sans);color:var(--lc);margin-bottom:10px}
+  .card h3{font:700 21px/1.2 var(--sans);color:var(--lc);margin-bottom:10px;overflow-wrap:anywhere}
   .card .who{font-size:14px;color:var(--muted);flex:1}
   .bar{height:3px;background:rgba(255,255,255,.06);margin:14px 0 6px}
   .bar i{display:block;height:100%;background:var(--lc);box-shadow:0 0 8px var(--lc);transition:width .6s}
@@ -143,8 +154,7 @@
   .card .row{display:flex;gap:8px;flex-wrap:wrap}
   .card .cta{padding:9px 14px;font-size:11px}
   .card .selmark{position:absolute;top:12px;right:12px;font:600 10px var(--mono);letter-spacing:.14em;color:var(--lc);text-transform:uppercase;display:none}
-  .card.sel .selmark{display:block}
-  @media (max-width:860px){ .cards{grid-template-columns:1fr} }
+  /* метку выбранного уровня заменяет кнопка "Твой уровень" и рамка карточки */
 
   #quiz{margin:26px auto 0;max-width:640px;border:1px solid var(--line);background:var(--panel);padding:20px;text-align:center}
   #quiz h4{font:600 17px/1.3 var(--sans);color:#eef8ff;margin-bottom:6px}
@@ -201,13 +211,12 @@
     .hint{display:none}
     h2{font-size:26px;margin-bottom:12px}
     .who{font-size:14px;margin-bottom:12px}
-    .learn{margin-bottom:12px}
-    .learn li,.how p{font-size:13px}
+    .how p{font-size:13px}
     .lays{margin-bottom:14px}
     .lay{padding:8px 10px}
     #choose{padding-top:84px}
   }
-  @media (max-height:640px) and (max-width:760px){ .learn{display:none} }
+  @media (max-height:700px) and (max-width:760px){ .lay .nm small{display:none} }
 
 
   /* ── картинки сцен, робот, облачко ── */
@@ -257,6 +266,7 @@
         <h1>NODE <span>AI</span></h1>
         <p class="sub" id="sub"></p>
         <p class="lead" id="lead"></p>
+        <p class="free" id="free"></p>
         <a id="resume" href="#"></a>
       </section>
       <section class="scn s1" data-s="1">
@@ -267,7 +277,7 @@
           <div><i class="ico" data-i="2"></i><b><span>03</span><em id="how3t"></em></b><p id="how3d"></p></div>
         </div>
       </section>
-      <!-- сцены уровней 2..4 собираются из LEVELS в hub.js -->
+      <!-- сцены уровней 2..6 собираются из LEVELS в hub.js -->
       <div class="hint" id="hint"><span id="hintT"></span><i></i></div>
     </div>
   </div>
@@ -302,8 +312,8 @@
 <script src="../games/shared/store.js?v=1"></script>
 <script src="../games/shared/i18n.js?v=1"></script>
 <script src="../shared/trace.js?v=1"></script>
-<script src="hub-lang.js?v=2"></script>
+<script src="hub-lang.js?v=3"></script>
 <script src="bot.js?v=7"></script>
-<script src="hub.js?v=2"></script>
+<script src="hub.js?v=3"></script>
 </body>
 </html>

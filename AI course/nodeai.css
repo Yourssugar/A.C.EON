@@ -23,7 +23,7 @@
   min-height: 40px;
   padding: 9px 13px;
   border: 1px solid rgba(96, 186, 255, 0.28);
-  border-radius: 4px;
+  border-radius: var(--r,10px);
   background: rgba(2, 8, 12, 0.5);
   color: #a9c6d2;
   cursor: pointer;
@@ -50,6 +50,7 @@
   font-family: var(--mono);
   font-size: 0.64rem;
   letter-spacing: .04em;
+  border-radius: var(--r,10px);
 }
 
 .sim-badge i {
@@ -79,7 +80,7 @@
 
 .reply-card {
   border: 1px solid rgba(96, 186, 255, 0.22);
-  border-radius: 6px;
+  border-radius: var(--r,10px);
   background: rgba(3, 12, 18, 0.72);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
 }
@@ -168,7 +169,7 @@
   min-height: 30px;
   padding: 6px 10px;
   border: 1px solid rgba(24, 226, 140, 0.4);
-  border-radius: 4px;
+  border-radius: var(--r,10px);
   background: rgba(24, 226, 140, 0.08);
   color: #cffbe9;
   cursor: pointer;

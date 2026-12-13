@@ -50,7 +50,7 @@ const LEVELS=[
    lessons = уроки новой темы из Store('aicourse').t02.deep, тема пройдена, когда пройдены все */
 const TOPICS={
   1:{href:'layer_01/',layers:[1],ic:3},
-  2:{href:'people/history/',lessons:['history','usage'],paths:['people/history/','people/usage/'],ic:2},
+  2:{href:'people/history/',lessons:['history','usage','fears'],paths:['people/history/','people/usage/','people/fears/'],ic:2},
   3:{href:'layer_02/',layers:[2],ic:4,old:1},
   4:{href:'layer_04/',layers:[4],ic:0,old:1},
   5:{href:'layer_03/',layers:[3],ic:5,old:1},

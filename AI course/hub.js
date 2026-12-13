@@ -50,7 +50,7 @@ const LEVELS=[
    lessons = уроки новой темы из Store('aicourse').t02.deep, тема пройдена, когда пройдены все */
 const TOPICS={
   1:{href:'layer_01/',layers:[1],ic:3},
-  2:{href:'people/history/',lessons:['history'],ic:2},
+  2:{href:'people/history/',lessons:['history','usage'],paths:['people/history/','people/usage/'],ic:2},
   3:{href:'layer_02/',layers:[2],ic:4,old:1},
   4:{href:'layer_04/',layers:[4],ic:0,old:1},
   5:{href:'layer_03/',layers:[3],ic:5,old:1},
@@ -65,6 +65,8 @@ const code=n=>T('tcode',{n:num(n)});
 const PKEY='aceon.nodeai.progress';
 function done(){ try{ const a=JSON.parse(localStorage.getItem(PKEY)||'[]'); return Array.isArray(a)?a.filter(n=>n>=1&&n<=5):[]; }catch(e){ return []; } }
 function tDone(n,d){ const t=TOPICS[n]; d=d||done(); if(t.lessons){ const l=(mem&&mem.t02&&mem.t02.deep)||[]; return t.lessons.every(x=>l.indexOf(x)>=0); } return !!(t.layers&&t.layers.every(x=>d.indexOf(x)>=0)); }
+/* ссылка темы: у новой темы ведёт на первый непройденный урок (paths идут в порядке lessons) */
+function tHref(n){ const t=TOPICS[n]; if(!t.paths)return t.href; const l=(mem&&mem.t02&&mem.t02.deep)||[], i=t.lessons.findIndex(x=>l.indexOf(x)<0); return t.paths[i<0?0:i]; }
 const avail=lv=>lv.topics.filter(n=>TOPICS[n].href);
 /* следующая непройденная тема, которую уже можно открыть: внутри уровня или по всему курсу */
 function nextTopic(lv){
@@ -345,14 +347,14 @@ function topicRow(n){
   const ic=t.ic>=0?'<i class="ico" style="'+icoS(t.ic,30)+'"></i>':'<i class="ico none"></i>';
   const body=ic+'<span class="code">'+num(n)+'</span><span class="nm">'+esc(T('T'+n))+'<small>'+esc(T('D'+n))+'</small></span>';
   if(!t.href)return '<div class="lay soon">'+body+'<span class="st">'+esc(T('soon'))+'</span></div>';
-  return '<a class="lay'+(d?' dn':'')+'" href="'+t.href+'">'+body+'<span class="st">'+esc(d?T('done'):t.old?T('st_old'):'')+'</span></a>';
+  return '<a class="lay'+(d?' dn':'')+'" href="'+tHref(n)+'">'+body+'<span class="st">'+esc(d?T('done'):t.old?T('st_old'):'')+'</span></a>';
 }
 /* кнопка уровня: null, если в уровне ещё ничего не готово */
 function ctaFor(lv){
   const av=avail(lv); if(!av.length)return null;
   const nx=nextTopic(lv), d=done(), any=lv.topics.some(n=>tDone(n,d));
-  if(!nx)return {href:TOPICS[av[0]].href,text:T('again')};
-  return {href:TOPICS[nx].href,text:(any?T('cont'):T('start'))+': '+code(nx)};
+  if(!nx)return {href:tHref(av[0]),text:T('again')};
+  return {href:tHref(nx),text:(any?T('cont'):T('start'))+': '+code(nx)};
 }
 function renderDynamic(){
   const d=done();
@@ -385,7 +387,7 @@ function renderDynamic(){
   if(!lv)chip.style.removeProperty('--lc');
   /* продолжить */
   const r=$('resume'), nx=nextTopic(lv)||nextTopic(null);
-  if(d.length&&nx){ r.href=TOPICS[nx].href; r.textContent=T('resume',{l:code(nx)+' · '+T('T'+nx)})+' >'; r.classList.add('on'); r.style.setProperty('--lc',lv?lv.col:'#45aaff'); }
+  if(d.length&&nx){ r.href=tHref(nx); r.textContent=T('resume',{l:code(nx)+' · '+T('T'+nx)})+' >'; r.classList.add('on'); r.style.setProperty('--lc',lv?lv.col:'#45aaff'); }
   else r.classList.remove('on');
   buildMenu();
 }
@@ -424,7 +426,7 @@ function buildMenu(){
     const el=document.createElement('div'); el.className='dlv'+(mem.level===l.id?' sel':''); el.style.setProperty('--lc',l.col);
     el.innerHTML='<div class="dlvh"><span class="t"></span><span class="n"></span><button type="button"></button></div>'
       +l.topics.map(n=>TOPICS[n].href
-        ?'<a href="'+TOPICS[n].href+'"><span class="c">'+num(n)+'</span><span class="nm">'+esc(T('T'+n))+'</span>'+(tDone(n,d)?'<span class="ok">'+esc(T('done'))+'</span>':'')+'</a>'
+        ?'<a href="'+tHref(n)+'"><span class="c">'+num(n)+'</span><span class="nm">'+esc(T('T'+n))+'</span>'+(tDone(n,d)?'<span class="ok">'+esc(T('done'))+'</span>':'')+'</a>'
         :'<div class="soonrow"><span class="c">'+num(n)+'</span><span>'+esc(T('T'+n))+' · '+esc(T('soon'))+'</span></div>').join('');
     el.querySelector('.t').textContent=T('lvtag',{n:l.n}); el.querySelector('.n').textContent=T(l.name);
     const b=el.querySelector('button'); b.textContent=mem.level===l.id?T('picked'):T('pick'); b.addEventListener('click',()=>setLevel(l.id));

@@ -44,7 +44,7 @@ if(window.Store){ try{ Store.define('aicourse',{version:1,defaults:{level:null,l
 else { try{ const o=JSON.parse(localStorage.getItem('aceon:aicourse')||'null'); if(o){ mem=o; if(!mem.l01)mem.l01={st:[]}; } }catch(e){} }
 function save(){ if(window.Store){ try{ Store.save('aicourse'); return; }catch(e){} } try{ localStorage.setItem('aceon:aicourse',JSON.stringify(mem)); }catch(e){} }
 /* номера наклеек хранятся в памяти, поэтому старые не перенумеровываем: 5 тон-метр (теперь в теме 04), 6 проверка, 7 тема 05 */
-const ST_ORDER=[1,2,3,4,5,7,6];
+const ST_ORDER=[1,2,3,4,5,7,8,6];
 const TOPIC_ST=[[1],[2],[3],[4,5],[7],[8],[6]];
 const has=n=>mem.l01.st.indexOf(n)>=0;
 let toastT=null;
@@ -144,7 +144,7 @@ else { bc.style.display='none'; hit.style.display='none'; }
 /* ---------- фон и текущая тема ---------- */
 /* фоны тем: вход и итог с главной курса (../img/bg-*), темы свои (img/l01-*) */
 /* тема 05 берёт фон урока check-answer; тема 06 пока на фоне l01-polite, до своего урока */
-const BG=['../img/bg-novice','img/l01-what','img/l01-magic','img/l01-use','img/l01-prompt','check-answer/img/w05-scale','img/l01-polite','img/l01-test','../img/bg-choose'];
+const BG=['../img/bg-novice','img/l01-what','img/l01-magic','img/l01-use','img/l01-prompt','check-answer/img/w05-scale','careful/img/w06-light','img/l01-test','../img/bg-choose'];
 const SAY=['say0','say1','say2','say3','say4','say5','say_care','say6','say7'];
 const bgs=$('bgs'), bgEl=[]; let bgCur=-1;
 const mob=()=>W/H<.8||W<=760;
@@ -439,6 +439,30 @@ TOOLS.push((function(){
   return {render};
 })());
 
+/* 6. Светофор данных: что можно отправить в чат */
+TOOLS.push((function(){
+  const box=$('cr'), M=['ok','mask','never'], IMG={ok:'careful/img/fr-ok.webp',mask:'careful/img/mk-marker.webp',never:'careful/img/fx-lock.webp'};
+  let order=null, k=0, right=0, done=false;
+  function render(){
+    const C=D().cr; if(!order||order.length!==C.length){ order=shuffle([...C.keys()]); k=0; }
+    const it=C[order[k%order.length]];
+    box.innerHTML=head('06','cr_t','cr_d')+'<div class="li"><div><p class="li-says">'+esc(T('cr_says'))+'</p><div class="ch-q">'+esc(it[0])+'</div>'
+      +'<div class="sl-cards ch-m">'+M.map(m=>'<button type="button" data-m="'+m+'"><img src="'+IMG[m]+'" alt="">'+esc(T('cr_'+m))+'</button>').join('')+'</div>'
+      +'<p class="msg" id="crMsg"></p><div class="row"><button class="btn ghost" type="button" id="crNext">'+esc(T('cr_next'))+'</button></div></div>'
+      +'<div class="device"><img src="careful/img/dt-chat.webp" alt=""></div></div>';
+    done=false;
+    box.querySelectorAll('.ch-m button').forEach(b=>b.addEventListener('click',()=>{
+      if(done)return; done=true; const ok=b.dataset.m===it[1];
+      box.querySelectorAll('.ch-m button').forEach(x=>{ x.disabled=true; if(x.dataset.m===it[1])x.classList.add('ok'); });
+      if(!ok)b.classList.add('no');
+      const m=$('crMsg'); m.className='msg '+(ok?'ok':'bad'); m.textContent=(ok?T('cr_okw'):T('cr_bad',{m:T('cr_'+it[1])}))+' '+it[2];
+      react(ok?'ok':'bad'); if(ok){ right++; if(right>=3)sticker(8); }
+    }));
+    $('crNext').addEventListener('click',()=>{ k++; render(); });
+  }
+  return {render};
+})());
+
 /* 6. Проверка */
 TOOLS.push((function(){
   const box=$('qz'); let set=null, qi=0, score=0, res=[];
@@ -478,8 +502,7 @@ const drawer=$('drawer'), menuBtn=$('menuBtn'); let menuPushed=false;
 function buildMenu(){
   $('drTopics').innerHTML=[1,2,3,4,5,6,7].map(i=>'<button class="dbtn" type="button" data-t="'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('t'+i))+'</span><span class="ok"></span></button>').join('');
   $('drTopics').querySelectorAll('.dbtn').forEach(b=>b.addEventListener('click',()=>{ closeMenu(); setTimeout(()=>$('t'+b.dataset.t).scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:220); }));
-  /* урока 06 пока нет: пункт без ссылки */
-  const MORE=['what-is-ai','not-magic','human-use','first-request','check-answer',''];
+  const MORE=['what-is-ai','not-magic','human-use','first-request','check-answer','careful'];
   $('drMore').innerHTML=MORE.map((m,i)=>m?'<a class="dbtn" href="'+m+'/"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+'</span></a>'
     :'<span class="dbtn soon"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+' ('+esc(T('soon'))+')</span></span>').join('');
   const lg=$('langs'); lg.innerHTML='';

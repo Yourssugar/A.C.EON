@@ -57,6 +57,7 @@ function award(){
   stickerUI();
 }
 function stickerUI(){
+  if(window.PeopleNav)PeopleNav.render(lang(),mem.t02.deep);
   const g=done();
   $('stk').classList.toggle('got',g); $('stk').querySelector('span').textContent=(g?1:0)+'/1';
   $('finBig').classList.toggle('got',g);

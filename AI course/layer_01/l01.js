@@ -497,12 +497,15 @@ TOOLS.push((function(){
   return {render};
 })());
 
+/* подробные уроки по темам 01..06, папка урока; пройденные лежат в Store('aicourse').l01.deep */
+const MORE=['what-is-ai','not-magic','human-use','first-request','check-answer','careful'];
+const deepDone=m=>!!(mem.l01&&Array.isArray(mem.l01.deep)&&mem.l01.deep.indexOf(m)>=0);
+
 /* ---------- меню ---------- */
 const drawer=$('drawer'), menuBtn=$('menuBtn'); let menuPushed=false;
 function buildMenu(){
   $('drTopics').innerHTML=[1,2,3,4,5,6,7].map(i=>'<button class="dbtn" type="button" data-t="'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('t'+i))+'</span><span class="ok"></span></button>').join('');
   $('drTopics').querySelectorAll('.dbtn').forEach(b=>b.addEventListener('click',()=>{ closeMenu(); setTimeout(()=>$('t'+b.dataset.t).scrollIntoView({behavior:RM?'auto':'smooth'}),RM?0:220); }));
-  const MORE=['what-is-ai','not-magic','human-use','first-request','check-answer','careful'];
   $('drMore').innerHTML=MORE.map((m,i)=>m?'<a class="dbtn" href="'+m+'/"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+'</span></a>'
     :'<span class="dbtn soon"><span class="n">0'+(i+1)+'</span><span>'+esc(T('t'+(i+1)))+' ('+esc(T('soon'))+')</span></span>').join('');
   const lg=$('langs'); lg.innerHTML='';
@@ -535,7 +538,12 @@ function texts(){
   $('drTitle').textContent=T('menu'); $('drClose').setAttribute('aria-label',T('close'));
   $('eyebrow').textContent=T('eyebrow'); $('title').textContent=T('title'); $('lead').textContent=T('lead'); $('mapT').textContent=T('mapT'); $('go').textContent=T('go')+' >';
   $('map').innerHTML=[1,2,3,4,5,6,7].map(i=>'<a href="#t'+i+'"><span class="n">0'+i+'</span><span>'+esc(T('s'+i))+'</span></a>').join('');
-  document.querySelectorAll('[data-more]').forEach(a=>a.textContent=T('more')+' >');
+  const more=T('more'), moreCap=more.charAt(0).toUpperCase()+more.slice(1);
+  document.querySelectorAll('[data-more]').forEach(a=>{
+    const m=a.getAttribute('href').replace(/\/$/,''), n='0'+(MORE.indexOf(m)+1), ok=deepDone(m);
+    a.classList.toggle('done',ok);
+    a.innerHTML='<span class="mi">'+n+'</span><span class="mt"><small>'+esc(T('more_lbl',{n:n}))+(ok?' / '+esc(T('more_ok')):'')+'</small><b>'+esc(moreCap)+'</b></span><span class="ma">&gt;</span>';
+  });
   document.querySelectorAll('[data-soon]').forEach(a=>a.textContent=T('soon'));
   $('useCards').innerHTML=['understand','build','rewrite','check','invent','start'].map(c=>'<div class="card"><b>'+esc(T('c_'+c))+'</b><span>'+esc(T('d_'+c))+'</span></div>').join('');
   $('stk').querySelector('.ico').setAttribute('style',icoS(9,16));

@@ -47,11 +47,12 @@ const LEVELS=[
   {id:'research',n:5,name:'lv_research',who:'research_who',topics:[9,10],col:'#a98bff',rgb:[.66,.55,1]}
 ];
 /* темы: href null = готовится; old = старая страница, пока тему не переписали; layers = номера слоёв для отметки "пройдена";
-   lessons = уроки новой темы из Store('aicourse').t02.deep, тема пройдена, когда пройдены все */
+   lessons = уроки новой темы из Store('aicourse')[key].deep (key t02, t03...), тема пройдена, когда пройдены все;
+   paths идут в порядке lessons, у ещё не переписанных уроков там старая страница */
 const TOPICS={
   1:{href:'layer_01/',layers:[1],ic:3},
-  2:{href:'people/history/',lessons:['history','usage','fears','useful','family'],paths:['people/history/','people/usage/','people/fears/','people/useful/','people/family/'],ic:2},
-  3:{href:'layer_02/',layers:[2],ic:4,old:1},
+  2:{href:'people/history/',key:'t02',lessons:['history','usage','fears','useful','family'],paths:['people/history/','people/usage/','people/fears/','people/useful/','people/family/'],ic:2},
+  3:{href:'talk/dialog/',key:'t03',lessons:['dialog','frames','media','search','think','mistakes'],paths:['talk/dialog/','layer_02/anatomy/','layer_02/interfaces/','layer_02/','layer_02/','layer_02/errors/'],ic:4},
   4:{href:'layer_04/',layers:[4],ic:0,old:1},
   5:{href:'layer_03/',layers:[3],ic:5,old:1},
   6:{href:'layer_03/api/',layers:[3,4],ic:6,old:1},
@@ -64,9 +65,10 @@ const num=n=>(n<10?'0':'')+n;
 const code=n=>T('tcode',{n:num(n)});
 const PKEY='aceon.nodeai.progress';
 function done(){ try{ const a=JSON.parse(localStorage.getItem(PKEY)||'[]'); return Array.isArray(a)?a.filter(n=>n>=1&&n<=5):[]; }catch(e){ return []; } }
-function tDone(n,d){ const t=TOPICS[n]; d=d||done(); if(t.lessons){ const l=(mem&&mem.t02&&mem.t02.deep)||[]; return t.lessons.every(x=>l.indexOf(x)>=0); } return !!(t.layers&&t.layers.every(x=>d.indexOf(x)>=0)); }
+const tDeep=t=>(mem&&mem[t.key]&&mem[t.key].deep)||[];
+function tDone(n,d){ const t=TOPICS[n]; d=d||done(); if(t.lessons){ const l=tDeep(t); return t.lessons.every(x=>l.indexOf(x)>=0); } return !!(t.layers&&t.layers.every(x=>d.indexOf(x)>=0)); }
 /* ссылка темы: у новой темы ведёт на первый непройденный урок (paths идут в порядке lessons) */
-function tHref(n){ const t=TOPICS[n]; if(!t.paths)return t.href; const l=(mem&&mem.t02&&mem.t02.deep)||[], i=t.lessons.findIndex(x=>l.indexOf(x)<0); return t.paths[i<0?0:i]; }
+function tHref(n){ const t=TOPICS[n]; if(!t.paths)return t.href; const l=tDeep(t), i=t.lessons.findIndex(x=>l.indexOf(x)<0); return t.paths[i<0?0:i]; }
 const avail=lv=>lv.topics.filter(n=>TOPICS[n].href);
 /* следующая непройденная тема, которую уже можно открыть: внутри уровня или по всему курсу */
 function nextTopic(lv){

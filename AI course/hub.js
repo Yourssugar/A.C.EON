@@ -52,7 +52,7 @@ const LEVELS=[
 const TOPICS={
   1:{href:'layer_01/',layers:[1],ic:3},
   2:{href:'people/history/',key:'t02',lessons:['history','usage','fears','useful','family'],paths:['people/history/','people/usage/','people/fears/','people/useful/','people/family/'],ic:2},
-  3:{href:'talk/dialog/',key:'t03',lessons:['dialog','frames','media','search','think','mistakes'],paths:['talk/dialog/','talk/frames/','layer_02/interfaces/','layer_02/','layer_02/','layer_02/errors/'],ic:4},
+  3:{href:'talk/dialog/',key:'t03',lessons:['dialog','frames','media','search','think','mistakes'],paths:['talk/dialog/','talk/frames/','talk/media/','layer_02/','layer_02/','layer_02/errors/'],ic:4},
   4:{href:'layer_04/',layers:[4],ic:0,old:1},
   5:{href:'layer_03/',layers:[3],ic:5,old:1},
   6:{href:'layer_03/api/',layers:[3,4],ic:6,old:1},

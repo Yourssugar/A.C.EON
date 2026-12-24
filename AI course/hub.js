@@ -9,7 +9,7 @@
    5 инженер: пять агентов-узлов, у каждого спутники, янтарь
    6 исследователь: слои токенов, каждый смотрит на каждый (attention), фиолетовый
    7 выбор уровня: пять кластеров в цветах уровней
-   Курс: 5 уровней по 2 темы (TOPICS). Темы 05-07 пока ведут на старые слои, неготовые показаны как "готовится".
+   Курс: 5 уровней по 2 темы (TOPICS). Темы 06 и 07 пока ведут на старые слои, неготовые показаны как "готовится".
    Сеть рисуется WebGL (точки и линии, позиции считает процессор, их мало). U-1 и без WebGL: неподвижные узлы CSS.
    Прогресс общий со слоями: localStorage aceon.nodeai.progress (номера старых слоёв 1..5), тема пройдена, когда пройдены её слои (old).
    Выбранный уровень: Store('aicourse').level. */
@@ -54,7 +54,7 @@ const TOPICS={
   2:{href:'people/history/',key:'t02',lessons:['history','usage','fears','useful','family'],paths:['people/history/','people/usage/','people/fears/','people/useful/','people/family/'],ic:2},
   3:{href:'talk/dialog/',key:'t03',lessons:['dialog','frames','media','search','think','mistakes'],paths:['talk/dialog/','talk/frames/','talk/media/','talk/search/','talk/think/','talk/mistakes/'],ic:4},
   4:{href:'work/study/',key:'t04',lessons:['study','files','projects','access','service'],paths:['work/study/','work/files/','work/projects/','work/access/','work/service/'],ic:0},
-  5:{href:'layer_03/',layers:[3],ic:5,old:1},
+  5:{href:'inside/message/',key:'t05',lessons:['message','tokens','wheel','draft','map'],paths:['inside/message/','inside/tokens/','inside/wheel/','inside/draft/','inside/map/'],ic:5},
   6:{href:'layer_03/api/',layers:[3,4],ic:6,old:1},
   7:{href:'layer_05/',layers:[5],ic:8,old:1},
   8:{href:null,ic:-1}, 9:{href:null,ic:-1}, 10:{href:null,ic:-1}

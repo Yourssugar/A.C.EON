@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 const LESSONS=['dialog','frames','media','search','think','mistakes'];
-const READY=['dialog','frames','media'];
+const READY=['dialog','frames','media','search','think','mistakes'];
 const TITLES={
   ru:['Диалог вместо одного запроса','Рамки и примеры','Не только текст','Поиск и источники','Режим "подумать"','Ошибки новичков'],
   en:['Dialogue, not one request','Frames and examples','Not just text','Search and sources','Thinking mode','Beginner mistakes'],

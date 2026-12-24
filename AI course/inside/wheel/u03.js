@@ -263,7 +263,7 @@ TOOLS.push((function(){
     const pt=v=>{ const a=v/100*Math.PI*2; return (100+92*Math.sin(a)).toFixed(2)+' '+(100-92*Math.cos(a)).toFixed(2); };
     return to-from<.05?'':'M100 100L'+pt(from)+'A92 92 0 '+(to-from>50?1:0)+' 1 '+pt(to)+'Z';
   }
-  function sectors(){ let p=0; box.querySelectorAll('.whw path').forEach((el,k)=>{ el.setAttribute('d',arc(p,p+shares[k])); p+=shares[k]; }); }
+  function sectors(){ let p=0; box.querySelectorAll('.whw g path').forEach((el,k)=>{ el.setAttribute('d',arc(p,p+shares[k])); p+=shares[k]; }); }
   function grow(){
     const from=shares.slice(), to=part(lv), t0=performance.now(), me=++run;
     if(RM){ shares=to; sectors(); return; }

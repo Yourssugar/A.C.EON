@@ -18,6 +18,8 @@ function subIcon(gid,sid){
   var g=QCat.genre(gid),i=g.subs.indexOf(sid);
   return 'background-image:url('+img('subs-'+gid)+');background-position:'+(i/7*100).toFixed(3)+'% 0';
 }
+/* игрок ещё не прошёл ни одного уровня */
+function isNew(){var p=mem().prog;return !Object.keys(p).some(function(k){return p[k].done>0;});}
 function doneIn(key){var p=mem().prog[key];return p?p.done||0:0;}
 function totalCards(){return QCat.totalSubs()*QCat.levels;}
 function cardsHave(){return mem().cards.length;}
@@ -141,17 +143,18 @@ function renderPanel(gid,sid){
   var key=gid+'-'+sid,ready=QCat.ready(key),done=doneIn(key),stars=(mem().prog[key]||{}).stars||[];
   var rk=I18n.t('ranks'),h='';
   h+='<div class="sp-top"><div class="sico" style="'+subIcon(gid,sid)+'"></div><div><h2>'+esc(QCat.name(key))+'</h2><div class="goal">'+esc(I18n.t('s.goal'))+'</div></div></div>';
-  h+='<div class="say"><div class="bust"></div><p id="sayP">'+esc(QCat.desc(key))+'</p></div>';
+  h+='<div class="say"><div class="bust"></div><p id="sayP">'+esc(ready&&isNew()?I18n.t('s.first'):QCat.desc(key))+'</p></div>';
   h+='<div class="levels">';
   for(var i=1;i<=10;i++){
     var st=i>ready?'soon':i>done+1?'lock':'open';
-    var sub=st==='soon'?I18n.t('s.lsoon'):st==='lock'?I18n.t('s.locked',{n:i-1}):I18n.t('s.play');
+    var open=st==='open',cur=open&&i===done+1,sub=st==='soon'?I18n.t('s.lsoon'):I18n.t('s.locked',{n:i-1});
     var lives='',s3='';
     for(var l=0;l<QCat.lives(i);l++)lives+='<i class="ico ico-life"></i>';
     for(var z=0;z<3;z++)s3+='<i class="ico ico-star'+(z<(stars[i-1]||0)?'':' off')+'"></i>';
-    h+='<button type="button" class="lv'+(st!=='open'?' lock':'')+'" style="--lc:'+LV[i-1]+'" data-l="'+i+'" data-st="'+st+'">'+
-      '<span class="n">'+i+'</span><span class="t"><b>'+esc(I18n.t('s.level',{n:i}))+' &middot; '+esc(rk[i-1])+'</b><span>'+esc(sub)+'</span></span>'+
-      '<span class="r">'+lives+'<span style="width:6px"></span>'+s3+'</span></button>';
+    var icons=lives+'<span style="width:6px"></span>'+s3;
+    h+='<button type="button" class="lv'+(cur?' cur':open?'':' lock')+'" style="--lc:'+LV[i-1]+'" data-l="'+i+'" data-st="'+st+'">'+
+      '<span class="n">'+i+'</span><span class="t"><b>'+esc(I18n.t('s.level',{n:i}))+' &middot; '+esc(rk[i-1])+'</b>'+(open?'<span class="r">'+icons+'</span>':'<span>'+esc(sub)+'</span>')+'</span>'+
+      (open?'<span class="go'+(cur?'':' re')+'">'+(cur?'<i></i>':'')+esc(I18n.t(cur?'s.play':'s.again'))+'</span>':'<span class="r">'+icons+'</span>')+'</button>';
   }
   h+='</div>';
   pn.innerHTML=h;

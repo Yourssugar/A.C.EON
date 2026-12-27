@@ -27,7 +27,7 @@ I18n.add('ru',{
   'g.levels':'Уровней готово: {n} из {t}','g.wip':'Первые вопросы уже пишутся. Пока можно посмотреть все темы.',
   'g.ruonly':'Вопросы пока пишутся на русском, переводы будут позже.',
   's.pick':'Выбери подтему','s.level':'Уровень {n}','s.lsoon':'Вопросы в работе','s.locked':'Сначала пройди уровень {n}',
-  's.play':'Играть','s.lives':'Жизни','s.goal':'Цель: 10 верных ответов',
+  's.play':'Играть','s.again':'Ещё раз','s.first':'Жми "Играть", и начнём!','s.lives':'Жизни','s.goal':'Цель: 10 верных ответов',
   'c.h':'Коллекция','c.count':'Карточек: {n} из {t}','c.empty':'Пока пусто. За каждый пройденный уровень сюда ляжет своя карточка.',
   'm.gfx':'Графика','gfx.auto':'Авто','gfx.high':'Высокая','gfx.low':'Лёгкая','m.reset':'Сбросить прогресс',
   'm.resetq':'Стереть прогресс и коллекцию?','m.yes':'Да','m.no':'Нет','m.close':'Закрыть'
@@ -57,7 +57,7 @@ I18n.add('en',{
   'g.levels':'Levels ready: {n} of {t}','g.wip':'The first questions are being written. For now you can browse all topics.',
   'g.ruonly':'Questions are written in Russian first. Translations will follow.',
   's.pick':'Pick a topic','s.level':'Level {n}','s.lsoon':'Questions in progress','s.locked':'Beat level {n} first',
-  's.play':'Play','s.lives':'Lives','s.goal':'Goal: 10 correct answers',
+  's.play':'Play','s.again':'Replay','s.first':'Hit "Play" and let\'s go!','s.lives':'Lives','s.goal':'Goal: 10 correct answers',
   'c.h':'Collection','c.count':'Cards: {n} of {t}','c.empty':'Empty for now. Every level you beat adds its own card here.',
   'm.gfx':'Graphics','gfx.auto':'Auto','gfx.high':'High','gfx.low':'Light','m.reset':'Reset progress',
   'm.resetq':'Erase progress and collection?','m.yes':'Yes','m.no':'No','m.close':'Close'
@@ -87,7 +87,7 @@ I18n.add('de',{
   'g.levels':'Level bereit: {n} von {t}','g.wip':'Die ersten Fragen werden gerade geschrieben. Schau dir schon mal alle Themen an.',
   'g.ruonly':'Die Fragen entstehen zuerst auf Russisch, Übersetzungen folgen.',
   's.pick':'Wähle ein Thema','s.level':'Level {n}','s.lsoon':'Fragen in Arbeit','s.locked':'Schaffe zuerst Level {n}',
-  's.play':'Spielen','s.lives':'Leben','s.goal':'Ziel: 10 richtige Antworten',
+  's.play':'Spielen','s.again':'Noch mal','s.first':'Tippe auf "Spielen" und los geht\'s!','s.lives':'Leben','s.goal':'Ziel: 10 richtige Antworten',
   'c.h':'Sammlung','c.count':'Karten: {n} von {t}','c.empty':'Noch leer. Jedes geschaffte Level legt hier seine eigene Karte ab.',
   'm.gfx':'Grafik','gfx.auto':'Auto','gfx.high':'Hoch','gfx.low':'Leicht','m.reset':'Fortschritt zurücksetzen',
   'm.resetq':'Fortschritt und Sammlung löschen?','m.yes':'Ja','m.no':'Nein','m.close':'Schließen'
@@ -117,7 +117,7 @@ I18n.add('fr',{
   'g.levels':'Niveaux prêts : {n} sur {t}','g.wip':'Les premières questions sont en cours d\'écriture. Tu peux déjà parcourir les thèmes.',
   'g.ruonly':'Les questions sont d\'abord écrites en russe, les traductions suivront.',
   's.pick':'Choisis un thème','s.level':'Niveau {n}','s.lsoon':'Questions en préparation','s.locked':'Termine d\'abord le niveau {n}',
-  's.play':'Jouer','s.lives':'Vies','s.goal':'Objectif : 10 bonnes réponses',
+  's.play':'Jouer','s.again':'Rejouer','s.first':'Appuie sur "Jouer" et c\'est parti !','s.lives':'Vies','s.goal':'Objectif : 10 bonnes réponses',
   'c.h':'Collection','c.count':'Cartes : {n} sur {t}','c.empty':'Vide pour l\'instant. Chaque niveau réussi ajoute ici sa propre carte.',
   'm.gfx':'Graphismes','gfx.auto':'Auto','gfx.high':'Élevés','gfx.low':'Légers','m.reset':'Réinitialiser la progression',
   'm.resetq':'Effacer la progression et la collection ?','m.yes':'Oui','m.no':'Non','m.close':'Fermer'
@@ -147,7 +147,7 @@ I18n.add('es',{
   'g.levels':'Niveles listos: {n} de {t}','g.wip':'Las primeras preguntas se están escribiendo. Ya puedes ver todos los temas.',
   'g.ruonly':'Las preguntas se escriben primero en ruso, las traducciones llegarán después.',
   's.pick':'Elige un tema','s.level':'Nivel {n}','s.lsoon':'Preguntas en preparación','s.locked':'Supera antes el nivel {n}',
-  's.play':'Jugar','s.lives':'Vidas','s.goal':'Meta: 10 respuestas correctas',
+  's.play':'Jugar','s.again':'Otra vez','s.first':'¡Pulsa "Jugar" y empezamos!','s.lives':'Vidas','s.goal':'Meta: 10 respuestas correctas',
   'c.h':'Colección','c.count':'Cartas: {n} de {t}','c.empty':'Vacío por ahora. Cada nivel superado añade aquí su propia carta.',
   'm.gfx':'Gráficos','gfx.auto':'Auto','gfx.high':'Altos','gfx.low':'Ligeros','m.reset':'Restablecer progreso',
   'm.resetq':'¿Borrar el progreso y la colección?','m.yes':'Sí','m.no':'No','m.close':'Cerrar'
@@ -177,7 +177,7 @@ I18n.add('it',{
   'g.levels':'Livelli pronti: {n} su {t}','g.wip':'Le prime domande sono in lavorazione. Intanto puoi guardare tutti i temi.',
   'g.ruonly':'Le domande sono scritte prima in russo, le traduzioni arriveranno.',
   's.pick':'Scegli un tema','s.level':'Livello {n}','s.lsoon':'Domande in preparazione','s.locked':'Prima supera il livello {n}',
-  's.play':'Gioca','s.lives':'Vite','s.goal':'Obiettivo: 10 risposte giuste',
+  's.play':'Gioca','s.again':'Rigioca','s.first':'Premi "Gioca" e si parte!','s.lives':'Vite','s.goal':'Obiettivo: 10 risposte giuste',
   'c.h':'Collezione','c.count':'Carte: {n} su {t}','c.empty':'Ancora vuota. Ogni livello superato aggiunge qui la sua carta.',
   'm.gfx':'Grafica','gfx.auto':'Auto','gfx.high':'Alta','gfx.low':'Leggera','m.reset':'Azzera progressi',
   'm.resetq':'Cancellare progressi e collezione?','m.yes':'Sì','m.no':'No','m.close':'Chiudi'
@@ -207,7 +207,7 @@ I18n.add('pl',{
   'g.levels':'Gotowe poziomy: {n} z {t}','g.wip':'Pierwsze pytania są w przygotowaniu. Na razie możesz przejrzeć tematy.',
   'g.ruonly':'Pytania powstają najpierw po rosyjsku, tłumaczenia będą później.',
   's.pick':'Wybierz temat','s.level':'Poziom {n}','s.lsoon':'Pytania w przygotowaniu','s.locked':'Najpierw przejdź poziom {n}',
-  's.play':'Graj','s.lives':'Życia','s.goal':'Cel: 10 poprawnych odpowiedzi',
+  's.play':'Graj','s.again':'Jeszcze raz','s.first':'Kliknij "Graj" i zaczynamy!','s.lives':'Życia','s.goal':'Cel: 10 poprawnych odpowiedzi',
   'c.h':'Kolekcja','c.count':'Karty: {n} z {t}','c.empty':'Na razie pusto. Każdy ukończony poziom doda tu swoją kartę.',
   'm.gfx':'Grafika','gfx.auto':'Auto','gfx.high':'Wysoka','gfx.low':'Lekka','m.reset':'Resetuj postęp',
   'm.resetq':'Usunąć postęp i kolekcję?','m.yes':'Tak','m.no':'Nie','m.close':'Zamknij'

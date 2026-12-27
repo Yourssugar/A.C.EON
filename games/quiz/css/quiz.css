@@ -280,7 +280,16 @@ html.nogl .gfall{display:flex}
 .lv .r .ico.off{filter:grayscale(1) brightness(.4)}
 .lv.lock{opacity:.55}
 .lv.lock .n{background:rgba(255,255,255,.14);color:var(--mut)}
+.lv .t .r{margin-top:5px}
 .lv:not(.lock):hover{border-color:var(--lc)}
+.lv.cur{padding:12px 10px;border-color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,rgba(255,255,255,.04));box-shadow:0 0 18px color-mix(in srgb,var(--lc) 35%,transparent)}
+.lv .go{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 11px;border-radius:11px;border:1px solid var(--line2);font:400 12px/1 var(--hd);color:var(--txt);white-space:nowrap}
+.lv.cur .go{height:40px;padding:0 16px;border-color:rgba(255,255,255,.35);font-size:15px;color:#071018;background:var(--lc);animation:go 2.4s ease-in-out infinite}
+.lv .go i{border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+.lv:hover .go.re{border-color:var(--lc)}
+.lv.cur:hover .go{filter:brightness(1.12)}
+.lv.cur:active .go{transform:scale(.96)}
+@keyframes go{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lc) 55%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--lc) 0%,transparent),0 4px 18px color-mix(in srgb,var(--lc) 50%,transparent)}}
 @media (max-width:860px){
   .gwrap{grid-template-columns:1fr}
   .spanel{position:relative;top:0}

@@ -162,8 +162,10 @@ function create(o){
     return R;
   }
   let run=null, timer=null;
+  /* запуск короче настроек: если верх песочницы ушёл за край, вернуть его на экран */
+  const home=()=>{ const s=box.querySelector('.sbs'); if(s.getBoundingClientRect().top<60)s.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'}); };
   const later=(f,ms)=>{ clearTimeout(timer); if(RM)f(); else timer=setTimeout(f,ms); };
-  function start(){ const key=box.contains(document.activeElement); clearTimeout(timer); rep=null; file='agent'; run={R:plan(),i:0,n:0,spent:0,out:[],busy:false,key}; old=null; draw(); step(); o.track('run'); }
+  function start(){ const key=box.contains(document.activeElement); clearTimeout(timer); rep=null; file='agent'; run={R:plan(),i:0,n:0,spent:0,out:[],busy:false,key}; old=null; draw(); home(); step(); o.track('run'); }
   function row(cls,ic,lab,html){ const d=document.createElement('div'); d.className='rnl '+cls; d.innerHTML=(ic?pic(ic,30):'')+'<div><small>'+esc(lab)+'</small>'+html+'</div>'; box.querySelector('.rnw:last-child .rnb').appendChild(d); }
   const codeLine=s=>s?'<code class="rnc">'+esc(s)+'</code>':'';
   function step(){
@@ -228,7 +230,7 @@ function create(o){
     const first=w.querySelector('button:not(:disabled)'); if(r.key&&first&&!r.busy)first.focus({preventScroll:true});
     if(r.i||r.over)w.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'}); /* лента растёт, кнопка остаётся на виду */
   }
-  function edit(){ clearTimeout(timer); run=null; runLine=-1; old=null; draw(); code(true); }
+  function edit(){ clearTimeout(timer); run=null; runLine=-1; old=null; draw(); code(true); home(); }
 
   /* ---------- отчёт набора: вид check.py, числа для примера ---------- */
   let rep=null;

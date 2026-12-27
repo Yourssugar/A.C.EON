@@ -121,7 +121,8 @@ button.cdl[aria-expanded=true]{background:rgba(24,226,140,.12)}
 .rnl .sba .btn{padding:9px 16px}
 .rne .msg{margin-top:10px}
 .rne .pv{color:var(--muted);font-size:13px}
-.rnx{margin-top:14px;scroll-margin-bottom:24px}
+.rnx{margin-top:14px;scroll-margin:80px 0 24px}
+.sbs{scroll-margin-top:72px}
 
 /* сколько раз подряд */
 .pkg{margin-bottom:12px}

@@ -161,7 +161,7 @@ function renderPanel(gid,sid){
   pn.querySelectorAll('.lv').forEach(function(b){
     b.addEventListener('click',function(){
       var p=$('sayP');
-      if(b.dataset.st==='soon'){p.textContent=I18n.t('s.lsoon')+'. '+I18n.t('g.wip');sfx('select');}
+      if(b.dataset.st==='soon'){p.textContent=I18n.t('s.lsoon')+'.';sfx('select');}
       else if(b.dataset.st==='lock'){p.textContent=I18n.t('s.locked',{n:+b.dataset.l-1});sfx('select');}
       else{sfx('select');location.hash='#play/'+gid+'/'+sid+'/'+b.dataset.l;}
     });

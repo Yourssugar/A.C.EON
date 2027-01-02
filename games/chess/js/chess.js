@@ -1,6 +1,6 @@
 /* Twenty Words CHESS: меню, партия, интерфейс, персонаж Twenty Words, итоги.
    Правила rules.js, движок engine.js, режимы и уровни modes.js, часы clock.js,
-   подсказки coach.js, доска board2d.js, фигуры pieces.js, тексты lang.js. */
+   подсказки coach.js, игра по сети net.js (сам сервер в службе аккаунтов), доска board2d.js, фигуры pieces.js, тексты lang.js. */
 (function(){
 'use strict';
 
@@ -18,7 +18,7 @@ var ART_READY=true,ART=new URL('../art/chess/',location.href).href;
 Store.define('chess',{
   version:2,
   defaults:{
-    settings:{level:'beginner',theme:'wood',view:'2d',side:'r',blitz:300,lclock:0,rotate:'auto',log:true,pieces:'art'},
+    settings:{level:'beginner',theme:'wood',view:'2d',side:'r',blitz:300,lclock:0,rotate:'auto',log:true,pieces:'art',pintime:600,pinside:'r'},
     rating:{adaptive:M.START,blitz:null},
     wins:{},history:[],game:null
   },
@@ -57,11 +57,15 @@ var G={
   history:[],keys:[],uci:[],lastH:null,lastA:null,
   capByHuman:[],capByAi:[],start:0,gameId:0,thinking:false,promo:null,started:false,
   mode:'beginner',lvl:null,undoLeft:0,clock:null,coach:null,hint:null,evalW:null,
-  result:null,lvlChange:null,msg:null
+  result:null,lvlChange:null,msg:null,
+  net:null,    // последний вид партии с сервера, если игра по сети
+  bot:false,   // бот вместо соперника, который не нашёлся
+  keep:false   // в сохранении лежит другая незаконченная партия, не затирать её
 };
 function mode(){return MODES[G.mode];}
 function isLocal(){return mode().kind==='local';}
 /* результат в режиме вдвоём хранится со стороны белых: win = победили белые */
+function isNet(){return mode().kind==='net';}
 function resKey(r){return isLocal()&&r!=='draw'?(r==='win'?'wWin':'bWin'):r;}
 function sideName(c){return t(c==='w'?'side.w':'side.b');}
 function show(id){$(id).classList.remove('hidden');}
@@ -102,6 +106,7 @@ function paintMsg(){
 }
 function turnMsg(){
   if(isLocal()){msg(['msg.turn'+G.st.turn.toUpperCase()]);return;}
+  if(isNet()){netMsg();return;}
   msg(['msg.turnSide',{side:sideName(G.human)}]);
 }
 
@@ -167,54 +172,232 @@ function buildLevels(){
   I18n.apply(list);
 }
 
-/* с другом: на одном устройстве и по сети (сеть пока не готова, только окно с PIN) */
+/* с людьми: на одном устройстве, по PIN-коду, с тем, кто ищет соперника */
 function buildFriends(){
   var list=$('friend-list');list.innerHTML='';
-  var loc=document.createElement('button');
-  loc.type='button';loc.className='lvl-card friend-card';loc.dataset.lvl='local';
-  loc.style.setProperty('--acc',MODES.local.accent);
-  loc.innerHTML=
-    '<span class="lvl-name"><span data-i18n="lvl.local"></span><small data-i18n="sub.local"></small></span>'+
-    '<span class="fr-tag">2P</span>'+
-    '<span class="lvl-pop" role="tooltip">'+
-      '<span class="pop-name" data-i18n="lvl.local"></span>'+
-      '<span class="pop-desc" data-i18n="desc.local"></span>'+
-      popRow('pop.undo',i18nSpan('pop.unlimited'))+
-      popRow('pop.clock',i18nSpan(S.lclock?'pop.min':'pop.no',{n:S.lclock/60}))+
-    '</span>';
-  loc.addEventListener('click',function(){S.level='local';saveDB();paintMenu();Sound.sfx('select');});
-  var net=document.createElement('button');
-  net.type='button';net.className='lvl-card friend-card is-soon';
-  net.style.setProperty('--acc','#ffd23a');
-  net.innerHTML=
-    '<span class="lvl-name"><span data-i18n="lvl.online"></span><small data-i18n="sub.online"></small></span>'+
-    '<span class="fr-tag soon-tag" data-i18n="menu.soon"></span>';
-  net.addEventListener('click',openPin);
-  list.appendChild(loc);list.appendChild(net);
+  function card(key,tag,rows,onClick){
+    var b=document.createElement('button');
+    b.type='button';b.className='lvl-card friend-card';b.dataset.lvl=key;
+    b.style.setProperty('--acc',MODES[key].accent);
+    b.innerHTML=
+      '<span class="lvl-name"><span data-i18n="lvl.'+key+'"></span><small data-i18n="sub.'+key+'"></small></span>'+
+      '<span class="fr-tag">'+tag+'</span>'+
+      '<span class="lvl-pop" role="tooltip">'+
+        '<span class="pop-name" data-i18n="lvl.'+key+'"></span>'+
+        '<span class="pop-desc" data-i18n="desc.'+key+'"></span>'+rows+
+      '</span>';
+    b.addEventListener('click',onClick);
+    list.appendChild(b);
+  }
+  card('local','2P',popRow('pop.undo',i18nSpan('pop.unlimited'))+
+    popRow('pop.clock',i18nSpan(S.lclock?'pop.min':'pop.no',{n:S.lclock/60})),
+    function(){S.level='local';saveDB();paintMenu();Sound.sfx('select');});
+  card('pin','PIN','',function(){openPin();});
+  card('online','WEB','',openFind);
   I18n.apply(list);
 }
 
-/* окно игры по сети: PIN только из цифр, сервер пока не подключён */
-var PIN_LEN=6;
-function openPin(){
+/* ════════ ПО СЕТИ ════════ */
+var PIN_LEN=6,FIND_SEC=60,AVATARS=new URL('../../account/avatars/',location.href).href;
+function note(id,code){
+  var el=$(id);el.textContent=code?t('err.'+(I18n.t('err.'+code)==='err.'+code?'offline':code)):'';
+  if(code){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');}
+}
+
+/* окно PIN */
+function openPin(pin){
   Sound.sfx('select');
-  $('pin-input').value='';$('pin-note').textContent='';
-  paintPin();show('pin-modal');
+  $('pin-input').value=pin||'';note('pin-note');
+  pinStage(null);paintPin();show('pin-modal');
 }
-function paintPin(){
-  var v=$('pin-input').value;
-  $('pin-join').disabled=v.length!==PIN_LEN;
+function pinStage(code){
+  $('pin-setup').classList.toggle('hidden',!!code);
+  $('pin-wait').classList.toggle('hidden',!code);
+  $('pin-code').textContent=code||'';
+  $('pin-close').textContent=t(code?'pin.cancel':'rep.close');
 }
-function newPin(){
-  var a=new Uint32Array(1),n;
-  if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);n=a[0];}else n=Math.floor(Math.random()*4294967295);
-  $('pin-input').value=String(n%Math.pow(10,PIN_LEN)).padStart(PIN_LEN,'0');
-  paintPin();Sound.sfx('select');
+function paintPin(busy){
+  $('pin-join').disabled=busy||$('pin-input').value.length!==PIN_LEN;
+  $('pin-new').disabled=!!busy;
 }
-function joinPin(){
-  var note=$('pin-note');
-  note.textContent=t('pin.notYet');
-  note.classList.remove('shake');void note.offsetWidth;note.classList.add('shake');
+function pinAsk(request){
+  note('pin-note');paintPin(true);
+  request.then(function(v){paintPin();if(v.error)note('pin-note',v.error);});
+}
+function closePin(){
+  hide('pin-modal');
+  if(!Net.active()||isNet())return;
+  Net.cancel().then(function(v){if(v.state==='playing'||v.state==='over')Net.leave();});
+}
+function copyPin(){
+  var link=location.origin+location.pathname+'?pin='+$('pin-code').textContent;
+  function done(){$('pin-note').textContent=t('pin.copied');}
+  function byHand(){$('pin-note').textContent=link;}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,byHand);else byHand();
+}
+
+/* поиск: минуту ждём соперника, потом бот из адаптивного режима */
+var findTimer=null,findEnd=0;
+function openFind(){
+  Sound.sfx('select');
+  note('find-note');hide('report-modal');show('find-modal');
+  findEnd=Date.now()+FIND_SEC*1000;
+  clearInterval(findTimer);findTimer=setInterval(paintFind,250);paintFind();
+  findAsk();
+}
+function findAsk(){
+  Net.find().then(function(v){
+    if(!findTimer){if(v.state==='waiting')Net.leave();return;}   // окно закрыли раньше ответа
+    note('find-note',v.error);
+    if(v.error==='offline')setTimeout(function(){if(findTimer&&!Net.active())findAsk();},3000);
+  });
+}
+function paintFind(){
+  var left=Math.max(0,findEnd-Date.now()),s=Math.ceil(left/1000);
+  $('find-left').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);
+  $('find-fill').style.transform='scaleX('+(left/FIND_SEC/1000).toFixed(3)+')';
+  if(!left)findStop(playBot);
+}
+function closeFind(){clearInterval(findTimer);findTimer=null;hide('find-modal');}
+/* соперник мог найтись в последний миг: тогда сервер вернёт партию, и она начнётся */
+function findStop(then){
+  clearInterval(findTimer);findTimer=null;
+  if(!Net.active()){closeFind();then();return;}
+  Net.cancel().then(function(v){
+    if(v.state==='playing')return;
+    Net.leave();closeFind();then();
+  });
+}
+function playBot(){
+  parkGame();
+  startGame('adaptive',Math.random()<0.5?'w':'b',true);
+}
+/* своя незаконченная партия остаётся в сохранении, пока идёт другая */
+function parkGame(){
+  if(!G.started||G.dead||isNet())return;
+  if(G.keep)abandonCheck();else saveGame();
+}
+function restoreLocal(){
+  G.net=null;
+  if(restoreGame())return;
+  G.mode='beginner';G.lvl=null;G.started=false;G.dead=true;G.clock=null;G.keep=G.bot=false;
+  paintGamePanel();
+}
+
+function oppName(){
+  var o=G.net&&G.net.opp;
+  return !o?t('net.opp'):o.nick||t('net.guest',{n:o.guest});
+}
+function netMsg(){
+  var v=G.net,parts;
+  if(!v||G.dead)return;
+  var mine=G.st.turn===G.human;
+  if(!Net.linked())parts=[['net.link']];
+  else if(v.draw==='opp')parts=[['net.drawOffer']];
+  else if(!v.opp.here)parts=[['net.away']];
+  else if(!mine)parts=[['net.oppTurn']];
+  else if(R.inCheck(G.st.board,G.st.turn))parts=[['msg.check']];
+  else parts=[['msg.turnSide',{side:sideName(G.human)}]];
+  msg(parts,!Net.linked()||v.draw==='opp'||!v.opp.here||(mine&&R.inCheck(G.st.board,G.st.turn)));
+}
+function paintNet(){
+  var net=isNet()&&!!G.net,v=G.net;
+  document.body.classList.toggle('mode-net',net);
+  $('net-opp').classList.toggle('hidden',!net);
+  $('ch-new').classList.toggle('hidden',net&&!G.dead);
+  $('ch-draw').classList.toggle('hidden',!net||G.dead);
+  $('ch-claim').classList.toggle('hidden',!net||G.dead||!v.claim);
+  if(!net){$('rep-new').disabled=false;$('rep-new').querySelector('span').textContent=t(G.bot?'find.again':'game.new');return;}
+  var o=v.opp,name=oppName(),pic=$('net-ava');
+  $('net-opp').classList.toggle('on',o.here);
+  $('net-name').textContent=name;
+  $('net-link').textContent=t(o.here?'net.here':'net.gone');
+  if(pic.dataset.of!==name+o.avatar){
+    pic.dataset.of=name+o.avatar;pic.textContent=o.nick?o.nick.charAt(0).toUpperCase():'?';
+    if(/^[a-z-]{1,24}$/.test(o.avatar||'')){
+      var im=new Image();im.alt='';im.onload=function(){pic.textContent='';pic.appendChild(im);};im.src=AVATARS+o.avatar+'.webp';
+    }
+  }
+  $('ch-draw').textContent=t(v.draw==='opp'?'net.drawTake':v.draw==='me'?'net.drawSent':'net.draw');
+  $('ch-draw').disabled=v.draw==='me';$('ch-draw').classList.toggle('sel',v.draw==='opp');
+  document.querySelector('#ch-clocks .clk-ai span').textContent=name;
+  /* реванш, а если случайный соперник ушёл, сразу новый поиск */
+  var gone=!o.here||!Net.active();
+  $('rep-new').disabled=v.again==='me'&&!gone||gone&&!v.online;
+  $('rep-new').querySelector('span').textContent=t(gone?(v.online?'find.again':'net.left'):v.again==='me'?'net.againSent':v.again==='opp'?'net.againTake':'net.again');
+}
+function onNewGame(){
+  if(isNet()){
+    if(!G.dead)return;
+    if(Net.active()&&G.net.opp.here){Net.act('rematch');return;}
+    if(!G.net.online)return;
+    Net.leave();
+  }else if(!G.bot){newGame();return;}
+  openFind();
+}
+
+/* новый вид партии с сервера. Приходит после каждого события и просто раз в 15 секунд */
+function onNet(v){
+  if(v.state==='waiting'){
+    if(!v.online){pinStage(v.pin);show('pin-modal');}
+    return;
+  }
+  var fresh=!G.net||G.net.game!==v.game||G.net.round!==v.round;
+  if(fresh){
+    if(v.state==='over'&&!isNet()){Net.leave();return;}   // партия кончилась, пока страница была закрыта
+    if(!isNet())parkGame();
+    closeFind();hide('pin-modal');
+    G.net=v;
+    resetGame(v.online?'online':'pin',v.side,null);
+    G.keep=true;
+    if(v.moves.length)replay(v.moves);else{A.trackPlay();Sound.sfx('check');}
+    render();showScreen('game');
+  }
+  G.net=v;
+  if(!fresh)netMoves(v.moves);
+  var old=G.clock;G.clock=null;if(old)old.stop();
+  if(v.clock){
+    G.clock=ChessClock(v.clock,paintClocks,function(){});   // время судит сервер
+    if(v.run&&v.state==='playing')G.clock.start(v.run);
+  }
+  if(fresh)paintGamePanel();
+  paintClocks();
+  if(v.state==='over'&&!G.dead){
+    G.promo=null;hide('promo-modal');resetResign();
+    finish({result:v.reason==='aborted'?'abort':!v.winner?'draw':v.winner===G.human?'win':'lose',reason:'reason.'+v.reason});
+  }else netMsg();
+  paintNet();
+}
+function netMoves(list){
+  var n=G.uci.length,same=G.uci.every(function(m,i){return i>=list.length||m===list[i];});
+  if(same&&n===list.length+1&&G.sending)return;              // свой ход ещё в пути
+  if(!same||n>list.length){replay(list);render();return;}
+  for(var i=n;i<list.length;i++){
+    var mv=R.fromUCI(G.st,list[i]);
+    if(i<list.length-1)record(mv);else play(mv);
+  }
+}
+function netMove(mv){
+  var ply=G.uci.length-1;
+  G.sending=true;
+  Net.act('move',{move:R.toUCI(mv),ply:ply}).then(function(){G.sending=false;});
+  netMsg();
+}
+function onLost(){
+  if(G.net&&isNet()){
+    if(!G.dead)finish({result:'abort',reason:'reason.lost'});
+    paintNet();return;
+  }
+  if(!$('pin-modal').classList.contains('hidden')){pinStage(null);note('pin-note','offline');}
+  if(findTimer)findAsk();
+}
+/* уйти в меню: из партии по сети это сдача, поэтому второе нажатие подтверждает */
+function toMenu(){
+  if(isNet()){
+    if(!G.dead&&!confirmed($('ch-menu').querySelector('span'),'game.menu'))return;
+    Net.leave();restoreLocal();
+  }else if(G.dead&&(G.keep||G.bot))restoreLocal();
+  hide('report-modal');showScreen('menu');
 }
 
 /* превью: кусок доски в выбранной теме */
@@ -233,7 +416,7 @@ function buildPreview(){
 function paintMenu(){
   buildLevels();buildFriends();
   document.querySelectorAll('.lvl-card').forEach(function(b){b.classList.toggle('sel',b.dataset.lvl===S.level);});
-  ['view','theme','side','blitz','lclock','rotate','pieces'].forEach(function(k){
+  ['view','theme','side','blitz','lclock','rotate','pieces','pintime','pinside'].forEach(function(k){
     document.querySelectorAll('#seg-'+k+' .seg-btn').forEach(function(b){b.classList.toggle('sel',b.dataset.v===String(S[k]));});
   });
   var local=S.level==='local';
@@ -265,7 +448,7 @@ function bindSeg(key){
   document.querySelectorAll('#seg-'+key+' .seg-btn').forEach(function(b){
     b.addEventListener('click',function(){
       if(b.classList.contains('soon')){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');return;}
-      S[key]=key==='blitz'||key==='lclock'?parseInt(b.dataset.v,10):b.dataset.v;saveDB();paintMenu();Sound.sfx('select');
+      S[key]=key==='blitz'||key==='lclock'||key==='pintime'?parseInt(b.dataset.v,10):b.dataset.v;saveDB();paintMenu();Sound.sfx('select');
       if(key==='view'&&S.view==='3d'&&has3d())Board3D.load().catch(function(){});   // three.js качается, пока игрок в меню
     });
   });
@@ -291,6 +474,7 @@ function resetGame(modeKey,human,lvl){
   G.history=[];G.keys=[R.positionKey(G.st)];G.uci=[];
   G.lastH=G.lastA=null;G.capByHuman=[];G.capByAi=[];G.start=Date.now();
   G.human=human;G.ai=R.opp(human);G.viewSide='w';clearTimeout(flipTimer);
+  G.keep=G.bot=G.sending=false;if(!isNet())G.net=null;
   G.undoLeft=mode().undo;G.coach=null;G.hint=null;G.evalW=null;
   if(G.clock)G.clock.stop();
   G.clock=null;
@@ -301,8 +485,14 @@ function resetGame(modeKey,human,lvl){
 }
 function newGame(){
   abandonCheck();
-  var key=S.level,local=MODES[key].kind==='local';
-  resetGame(key,local?'w':S.side==='r'?(Math.random()<0.5?'w':'b'):S.side,modeLevel(key));
+  var local=MODES[S.level].kind==='local';
+  startGame(S.level,local?'w':S.side==='r'?(Math.random()<0.5?'w':'b'):S.side,false);
+}
+/* bot: бот вместо соперника, который не нашёлся */
+function startGame(key,human,bot){
+  var local=MODES[key].kind==='local';
+  resetGame(key,human,modeLevel(key));
+  G.bot=bot;G.keep=bot&&!!DB.game;
   if(mode().clock)G.clock=makeClock({w:S.blitz*1000,b:S.blitz*1000});
   else if(local&&S.lclock)G.clock=makeClock({w:S.lclock*1000,b:S.lclock*1000});
   paintGamePanel();
@@ -311,7 +501,8 @@ function newGame(){
   showScreen('game');
   A.trackPlay();
   if(G.clock)G.clock.start(G.st.turn);
-  if(!local&&G.st.turn===G.ai){msg(['msg.aiFirst']);setTimeout(aiMove,500);}
+  if(!local&&G.st.turn===G.ai){msg([bot?'net.noBot':'msg.aiFirst']);setTimeout(aiMove,bot?2500:500);}
+  else if(bot)msg([['net.noBot'],['msg.turnSide',{side:sideName(G.human)}]]);
   else{turnMsg();coachBefore();}
 }
 /* брошенная партия в адаптивных режимах засчитывается как поражение,
@@ -327,10 +518,10 @@ function abandonCheck(){
 }
 
 function paintGamePanel(){
-  var m=mode(),local=isLocal();
+  var m=mode(),local=isLocal(),net=isNet();
   document.body.classList.toggle('mode-local',local);
   $('game-lvl-name').textContent=t('lvl.'+G.mode)+(G.lvl!=null?' '+t('lvl.n',{n:G.lvl}):'');
-  $('game-lvl-bars').innerHTML=local?'':barsHtml(G.lvl!=null?M.levelBars(G.lvl):m.bars);
+  $('game-lvl-bars').innerHTML=local||net?'':barsHtml(G.lvl!=null?M.levelBars(G.lvl):m.bars);
   $('game-lvl-bars').style.setProperty('--acc',m.accent);
   $('ch-side').textContent=local?t('game.local2p'):t('game.you',{side:sideName(G.human)});
   $('ch-undo').classList.toggle('hidden',!m.undo);
@@ -340,9 +531,10 @@ function paintGamePanel(){
   /* подписи часов и взятых: в игре вдвоём белые и чёрные вместо «вы» и «ИИ» */
   function label(el,key){el.dataset.i18n=key;el.textContent=t(key);}
   label(document.querySelector('#ch-clocks .clk-you span'),local?'side.w':'clock.you');
-  label(document.querySelector('#ch-clocks .clk-ai span'),local?'side.b':'clock.ai');
+  label(document.querySelector('#ch-clocks .clk-ai span'),local?'side.b':net?'net.opp':'clock.ai');
   label($('cap-lbl-you'),local?'cap.byW':'cap.you');
-  label($('cap-lbl-ai'),local?'cap.byB':'cap.ai');
+  label($('cap-lbl-ai'),local?'cap.byB':net?'net.opp':'cap.ai');
+  paintNet();
   paintUndo();paintClocks();paintViewBtn();
   fitBoard();
 }
@@ -354,6 +546,7 @@ function paintUndo(){
 
 /* ── сохранение партии: хватает списка ходов, всё остальное восстанавливается повтором ── */
 function saveGame(){
+  if(isNet()||G.keep)return;
   DB.game=G.dead||!G.started?null:{
     level:G.mode,human:G.human,lvl:G.lvl,uci:G.uci.slice(),elapsed:Date.now()-G.start,
     undoLeft:G.undoLeft===Infinity?-1:G.undoLeft,
@@ -420,7 +613,7 @@ function replay(list){
 function play(mv,opts){
   var info=record(mv);
   G.hint=null;
-  if(G.clock&&!G.dead)G.clock.start(G.st.turn);
+  if(G.clock&&!G.dead&&(!isNet()||G.clock.running()))G.clock.start(G.st.turn);
   saveGame();
   var slides=opts&&opts.noSlide?[]:[[mv.r,mv.c,mv.tr,mv.tc]];
   if(mv.castle){var home=mv.r;slides.push(mv.castle==='K'?[home,7,home,5]:[home,0,home,3]);}
@@ -466,21 +659,21 @@ function recordResult(res){
     G.lvlChange={from:from,to:to};
   }
   if(res.result==='win'&&!isLocal())DB.wins[G.mode]=(DB.wins[G.mode]||0)+1;
-  DB.game=null;
+  if(!G.keep)DB.game=null;
   saveDB();
 }
 function finish(res){
   if(G.dead)return;
   G.dead=true;G.thinking=false;G.result=res;G.endTime=Date.now();G.hint=null;E.cancel();
   if(G.clock)G.clock.stop();
-  recordResult(res);
+  if(res.result!=='abort')recordResult(res);
   var local=isLocal();
-  msg([['res.'+resKey(res.result)],[res.reason]],res.result==='lose'&&!local);
+  msg([['res.'+(isNet()&&res.result==='lose'?'netLose':resKey(res.result))],[res.reason]],res.result==='lose'&&!local);
   Bot.react(res.result==='win'?'lose':res.result==='lose'?'win':'draw');
   Sound.duck(0.25,2600);
-  setTimeout(function(){Sound.sfx(local&&res.result!=='draw'?'win':res.result);},350);
+  if(res.result!=='abort')setTimeout(function(){Sound.sfx(local&&res.result!=='draw'?'win':res.result);},350);
   setTimeout(function(){showReport();},650);
-  paintUndo();
+  paintUndo();paintNet();
 }
 
 /* ── часы (блиц) ── */
@@ -523,6 +716,7 @@ function humanMove(mv,opts){
   var before=G.coach&&G.coach.ply===G.uci.length?G.coach.cp:null;
   var info=play(mv,opts);
   paintUndo();
+  if(isNet()){netMove(mv);return;}   // мат, ничью и время объявит сервер
   var res=gameResult();
   if(res){finish(res);return;}
   if(isLocal()){
@@ -729,7 +923,7 @@ function onHint(){if(canAct()&&mode().coach)showHint();}
 
 /* ── ход ИИ ── */
 function aiMove(){
-  if(G.dead||isLocal()||G.st.turn!==G.ai)return;
+  if(G.dead||isLocal()||isNet()||G.st.turn!==G.ai)return;
   var id=G.gameId,m=mode(),P=aiParams();
   G.thinking=true;Bot.react('thinking');
   function stillValid(){return id===G.gameId&&!G.dead&&G.st.turn===G.ai;}
@@ -795,17 +989,26 @@ function localMove(){
   return best[Math.random()*best.length|0];
 }
 
-/* сдаться: второе нажатие подтверждает */
-var resignTimer=null;
-function resetResign(){clearTimeout(resignTimer);var b=$('ch-resign');b.dataset.i18n='game.resign';b.textContent=t('game.resign');b.classList.remove('sel');}
-function onResign(){
-  if(G.dead||!G.history.length)return;
-  var b=$('ch-resign');
-  if(!b.classList.contains('sel')){
-    b.dataset.i18n='game.sure';b.textContent=t('game.sure');b.classList.add('sel');
-    resignTimer=setTimeout(resetResign,3000);return;
-  }
+/* сдаться или выйти из партии по сети: второе нажатие подтверждает */
+var askTimer=null,askEl=null,askKey='';
+function resetResign(){
+  clearTimeout(askTimer);
+  if(!askEl)return;
+  askEl.dataset.i18n=askKey;askEl.textContent=t(askKey);askEl.closest('.btn').classList.remove('sel');askEl=null;
+}
+function confirmed(el,key){
+  var again=askEl===el;
   resetResign();
+  if(again)return true;
+  askEl=el;askKey=key;
+  el.dataset.i18n='game.sure';el.textContent=t('game.sure');el.closest('.btn').classList.add('sel');
+  askTimer=setTimeout(resetResign,3000);
+  return false;
+}
+function onResign(){
+  if(G.dead||(!G.history.length&&!isNet()))return;
+  if(!confirmed($('ch-resign'),'game.resign'))return;
+  if(isNet()){Net.act('resign');return;}
   /* вдвоём сдаётся тот, чей сейчас ход */
   finish({result:isLocal()&&G.st.turn==='b'?'win':'lose',reason:'reason.resigned'});
 }
@@ -954,36 +1157,39 @@ function renderCaptured(){
 }
 
 /* ── итоги ── */
+function esc(s){var d=document.createElement('i');d.textContent=s;return d.innerHTML;}
 function showReport(){
   var res=G.result;if(!res||!G.dead)return;
   var title=$('ch-report-title');
   var local=isLocal();
   title.textContent=t('rep.'+resKey(res.result));
-  title.className='ch-report-title '+(local&&res.result!=='draw'?'win':res.result);
+  var net=isNet();
+  title.className='ch-report-title '+(local&&res.result!=='draw'?'win':res.result==='abort'?'draw':res.result);
   $('ch-report-sub').textContent=t(res.reason);
   var secs=Math.round(((G.endTime||Date.now())-G.start)/1000);
   function row(k,v){return '<div class="ch-rep-row"><span class="ch-rep-k">'+t(k)+'</span><span class="ch-rep-v">'+v+'</span></div>';}
-  var html=(local?'':row('rep.played',sideName(G.human)))+row('rep.mode',t('lvl.'+G.mode));
+  var html=(net?row('net.opp',esc(oppName())):'')+(local?'':row('rep.played',sideName(G.human)))+row('rep.mode',t('lvl.'+G.mode));
   if(G.lvlChange){
     var c=G.lvlChange,arrow=c.to>c.from?' &#9650;':c.to<c.from?' &#9660;':'';
     html+=row('rep.level',c.from===c.to?String(c.to):c.from+' &gt; '+c.to+arrow);
   }else if(G.lvl!=null)html+=row('rep.level',String(G.lvl));
   html+=row('rep.moves',Math.ceil(G.history.length/2))+
         row(local?'rep.capW':'rep.capYou',G.capByHuman.length)+
-        row(local?'rep.capB':'rep.capAi',G.capByAi.length)+
+        row(local?'rep.capB':net?'net.cap':'rep.capAi',G.capByAi.length)+
         row('rep.time',Math.floor(secs/60)+':'+('0'+secs%60).slice(-2));
   if(mode().coach){
     var cnt={inacc:0,mistake:0,blunder:0};
     G.history.forEach(function(h){if(h.side===G.human&&cnt[h.q]!==undefined)cnt[h.q]++;});
     html+=row('q.inacc',cnt.inacc)+row('q.mistake',cnt.mistake)+row('q.blunder',cnt.blunder);
   }
-  $('ch-report-stats').innerHTML=html;
+  $('ch-report-stats').innerHTML=html;paintNet();
   show('report-modal');
 }
 
 /* смена языка: всё, что собрано из кода, перерисовать */
 function onLang(){
   paintMsg();paintGamePanel();Bot.repaint();renderLog();paintMenu();resetResign();
+  $('pin-close').textContent=t($('pin-code').textContent?'pin.cancel':'rep.close');
   if(!$('report-modal').classList.contains('hidden'))showReport();
 }
 
@@ -1000,7 +1206,7 @@ function boot(){
   A.topbar('ch.title');
   Bot.init();
   buildPreview();
-  bindSeg('view');bindSeg('theme');bindSeg('side');bindSeg('blitz');bindSeg('lclock');bindSeg('rotate');
+  bindSeg('view');bindSeg('theme');bindSeg('side');bindSeg('blitz');bindSeg('lclock');bindSeg('rotate');bindSeg('pintime');bindSeg('pinside');
   if(!has3d()){var v3=document.querySelector('#seg-view [data-v="3d"]');v3.classList.add('soon');v3.title='WebGL';}
   I18n.apply();
   I18n.onChange(onLang);
@@ -1017,28 +1223,39 @@ function boot(){
 
   $('btn-play').addEventListener('click',newGame);
   $('btn-continue').addEventListener('click',continueGame);
-  $('ch-new').addEventListener('click',newGame);
+  $('ch-new').addEventListener('click',onNewGame);
   $('ch-resign').addEventListener('click',onResign);
   $('ch-undo').addEventListener('click',onUndo);
   $('ch-hint').addEventListener('click',onHint);
-  $('ch-menu').addEventListener('click',function(){showScreen('menu');});
-  $('rep-new').addEventListener('click',newGame);
-  $('rep-menu').addEventListener('click',function(){hide('report-modal');showScreen('menu');});
+  $('ch-menu').addEventListener('click',toMenu);
+  $('ch-draw').addEventListener('click',function(){Net.act('draw');});
+  $('ch-claim').addEventListener('click',function(){Net.act('claim');});
+  $('rep-new').addEventListener('click',onNewGame);
+  $('rep-menu').addEventListener('click',toMenu);
   $('rep-close').addEventListener('click',function(){hide('report-modal');});
   $('btn-licenses').addEventListener('click',function(){show('lic-modal');});
   $('ch-view').addEventListener('click',toggleView);
   $('b3-reset').addEventListener('click',function(){if(view3d)view3d.resetCamera();Sound.sfx('select');});
   $('pin-input').addEventListener('input',function(){
     var v=this.value.replace(/\D+/g,'').slice(0,PIN_LEN);if(v!==this.value)this.value=v;
-    $('pin-note').textContent='';paintPin();
+    note('pin-note');paintPin();
   });
-  $('pin-new').addEventListener('click',newPin);
-  $('pin-join').addEventListener('click',joinPin);
-  $('pin-close').addEventListener('click',function(){hide('pin-modal');});
+  $('pin-input').addEventListener('keydown',function(e){if(e.key==='Enter'&&!$('pin-join').disabled)$('pin-join').click();});
+  $('pin-new').addEventListener('click',function(){pinAsk(Net.create({time:S.pintime,side:S.pinside}));});
+  $('pin-join').addEventListener('click',function(){pinAsk(Net.join($('pin-input').value));});
+  $('pin-copy').addEventListener('click',copyPin);
+  $('pin-close').addEventListener('click',closePin);
+  $('find-bot').addEventListener('click',function(){findStop(playBot);});
+  $('find-close').addEventListener('click',function(){findStop(function(){});});
   $('lic-close').addEventListener('click',function(){hide('lic-modal');});
 
   if(!restoreGame()){paintGamePanel();render();}
   showScreen('menu');
+  /* вернуться в партию после перезагрузки; иначе открыть приглашение из ссылки ?pin= */
+  var pin=(new URLSearchParams(location.search).get('pin')||'').replace(/\D+/g,'').slice(0,PIN_LEN);
+  if(pin)history.replaceState(null,'',location.pathname);
+  Net.start({view:onNet,link:function(){netMsg();},lost:onLost});
+  Net.resume().then(function(v){if(pin&&v.error)openPin(pin);});
   E.load();   // движок грузится, пока игрок в меню
 }
 

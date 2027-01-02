@@ -6,6 +6,7 @@
        ответ: объект службы или {error:'код'}; без сети или сервера {error:'offline'}
    TWAccount.hint()   {nick, avatar} последнего входа в этом браузере или null.
        Только для показа ника до ответа службы, доступа не даёт.
+   TWAccount.base   адрес службы, по нему же играют в шахматы по сети (games/chess/js/net.js)
    TWAccount.button(a)   превращает ссылку в кнопку аккаунта: "аккаунт" для гостя, аватар и ник
        после входа. Внутри: .acc-pic (значок или аватар), b (заголовок), i (подпись).
        Гость запросов к службе не делает, проверка входа идёт только при сохранённом hint. */
@@ -114,5 +115,5 @@ function button(a){
   if(hint())call('me').then(paint);
 }
 
-window.TWAccount={call:call,hint:hint,button:button};
+window.TWAccount={base:BASE,call:call,hint:hint,button:button};
 })();

@@ -18,7 +18,10 @@ var MODES={
   aceon_expert:      {kind:'fixed',   depth:14,skill:20,movetime:60,contempt:0, undo:0,accent:'#ff8800',think:'msg.thinkExpert',bars:4},
   aceon_grandmaster: {kind:'fixed',   depth:20,skill:20,movetime:60,contempt:50,undo:0,accent:'#ff2d55',think:'msg.thinkGm',bars:5},
   /* вдвоём на одном устройстве: без ИИ, ходят обе стороны по очереди */
-  local:             {kind:'local',   undo:Infinity,friend:true,         accent:'#ff2d78'}
+  local:             {kind:'local',   undo:Infinity,friend:true,         accent:'#ff2d78'},
+  /* по сети: по PIN-коду и со случайным соперником. Ходы, часы и результат ведёт сервер (net.js) */
+  pin:               {kind:'net',     undo:0, friend:true,               accent:'#ffd23a'},
+  online:            {kind:'net',     undo:0, friend:true,               accent:'#00ff88'}
 };
 MODES.beginner.bars=1;
 

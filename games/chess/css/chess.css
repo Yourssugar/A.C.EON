@@ -475,13 +475,10 @@ body.theme-neon{
 
 @media (max-width:760px){.ch-clocks,.ch-eval{max-width:none;}}
 
-/* ── с другом: на одном устройстве и по сети ── */
+/* ── с людьми: на одном устройстве, по PIN-коду, онлайн ── */
 .menu-cols>.menu-friend{grid-column:1/-1;z-index:4;}
-.friend-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;}
+.friend-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .fr-tag{flex-shrink:0;font-size:8px;letter-spacing:1px;padding:5px 7px;border:1px solid var(--acc);color:var(--acc);}
-.soon-tag{border-color:var(--pink);color:var(--pink);font-size:8px;}
-.friend-card.is-soon{opacity:.75;}
-.friend-card.is-soon:hover{opacity:1;}
 @media (hover:hover) and (min-width:761px){
   /* описание открывается вверх, справа места нет */
   .friend-card .lvl-pop{left:0;top:auto;bottom:calc(100% + 12px);transform:translateY(8px);}
@@ -489,17 +486,33 @@ body.theme-neon{
   .friend-card .lvl-pop::before{display:none;}
 }
 @media (max-width:760px){.friend-list{grid-template-columns:1fr;}}
-body.mode-local #aceon-bot{display:none;}
+body.mode-local #aceon-bot,body.mode-net #aceon-bot{display:none;}
 
-/* ── окно PIN ── */
+/* ── окна PIN и поиска ── */
 .pin-box{max-width:440px;display:flex;flex-direction:column;gap:12px;text-align:center;}
-.pin-soon{align-self:center;font-size:8px;letter-spacing:2px;color:var(--pink);border:1px solid var(--pink);padding:6px 10px;}
+.pin-part{display:flex;flex-direction:column;gap:12px;}
+.pin-h{font-size:9px;letter-spacing:2px;line-height:1.5;color:var(--pri);}
+.pin-line{border-top:1px solid #0e2538;padding-top:16px;margin-top:4px;}
+.pin-enter{display:flex;gap:8px;}
+.pin-enter .pin-input{flex:1;min-width:0;}
+.pin-code{font-size:clamp(24px,8vw,36px);letter-spacing:.2em;padding-left:.2em;color:#fff;text-shadow:0 0 18px rgba(0,229,255,.7);user-select:all;-webkit-user-select:all;}
+.find-bar{height:6px;background:#0d2236;border-radius:3px;overflow:hidden;}
+.find-bar i{display:block;height:100%;width:100%;background:var(--pri);transform-origin:left;transition:transform 1s linear;}
+/* соперник по сети */
+.net-opp{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(111,227,242,.14);border-radius:var(--r-in);background:rgba(4,14,28,.7);}
+.net-ava{width:34px;height:34px;flex-shrink:0;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#0d2236;color:var(--pri);font-size:12px;}
+.net-ava img{width:100%;height:100%;object-fit:cover;}
+.net-who{min-width:0;display:flex;flex-direction:column;gap:6px;}
+.net-who b{font-weight:normal;font-size:9px;line-height:1.4;color:#fff;overflow-wrap:anywhere;}
+.net-who small{font-size:8px;color:#ff5566;}
+.net-opp.on .net-who small{color:#00ff88;}
+body.mode-net .clk span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .pin-text{font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.5;color:#bcd6e4;}
 .pin-input{width:100%;padding:14px 10px;background:#020c18;border:2px solid var(--bdr);color:#fff;text-align:center;
   font-family:var(--font);font-size:clamp(18px,6vw,26px);letter-spacing:.45em;padding-left:calc(10px + .45em);outline:none;}
 .pin-input:focus{border-color:var(--pri);box-shadow:0 0 14px rgba(0,229,255,.35);}
 .pin-input::placeholder{color:#1d3a52;}
-.pin-note{min-height:12px;font-size:8px;letter-spacing:1px;color:#ffd23a;}
+.pin-note{min-height:18px;font-family:Tahoma,Arial,sans-serif;font-size:13px;line-height:1.4;color:#ffd23a;}
 .pin-note.shake{animation:segShake .35s;}
 .pin-box .btn:disabled{opacity:.35;cursor:default;}
 .pin-box #pin-close{align-self:center;}
@@ -595,7 +608,7 @@ body{--soft:#6fe3f2;--soft-d:rgba(111,227,242,.22);--soft-b:rgba(111,227,242,.38
 .bars i.on{box-shadow:0 0 4px var(--acc);}
 .lvl-pop{border-radius:14px;}
 .lvl-pop::before{display:none;}
-.fr-tag,.soon-tag,.pin-soon{border-radius:var(--r-pill);padding:5px 9px;}
+.fr-tag{border-radius:var(--r-pill);padding:5px 9px;}
 /* переключатели: таблетки */
 .seg{gap:5px;}
 .seg-btn{border-radius:var(--r-pill);border-color:rgba(111,227,242,.18);background:rgba(4,14,28,.7);padding:8px 10px;}

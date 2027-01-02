@@ -1,0 +1,74 @@
+/* Юна на сайте (shared/yuna.js). Один вид на всех страницах, шрифт системный: его видно на любом языке */
+.yn{--c:#ffb169;--l:18px;--b:44px;position:fixed;inset:0;z-index:90;pointer-events:none;transition:opacity .3s;
+  font:15px/1.5 system-ui,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;text-align:left;color:#eef1f8}
+.yn.yn-away{opacity:0;visibility:hidden}
+.yn *{box-sizing:border-box}
+.yn [hidden]{display:none}
+.yn img{display:block;width:100%;height:100%;object-fit:cover}
+.yn p{margin:0}
+.yn button{font:inherit;letter-spacing:0;text-transform:none;color:inherit;cursor:var(--cur-p,pointer);-webkit-tap-highlight-color:transparent}
+.yn button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* в углу */
+.yn-dock{position:absolute;left:var(--l);bottom:calc(var(--b) + env(safe-area-inset-bottom));width:54px;height:54px;padding:0;border-radius:50%;
+  border:2px solid rgba(255,177,105,.55);background:#0a0a0d;pointer-events:auto;box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .2s,border-color .2s,box-shadow .2s}
+.yn-dock img{border-radius:50%}
+.yn-dock:hover{transform:translateY(-3px) rotate(-4deg);border-color:var(--c);box-shadow:0 6px 24px rgba(255,150,70,.35)}
+.yn-dock.dot::after{content:'';position:absolute;right:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--c);border:2px solid #0a0a0d}
+.yn-busy .yn-dock{display:none}
+/* спрятана: ярлычок у края экрана */
+.yn-dock.tuck{left:0;width:24px;height:46px;border-left:0;border-radius:0 14px 14px 0;transform:none}
+.yn-dock.tuck::before{content:'';position:absolute;left:7px;top:14px;width:5px;height:14px;border-radius:3px;background:var(--c)}
+.yn-dock.tuck::after{display:none}
+
+/* карточка */
+.yn-card{position:absolute;left:var(--l);bottom:calc(var(--b) + env(safe-area-inset-bottom));width:min(372px,calc(100vw - 24px));max-height:calc(100vh - 20px);overflow-y:auto;
+  padding:14px;border:1px solid rgba(255,177,105,.4);border-radius:18px;background:rgba(13,14,24,.985);box-shadow:0 14px 44px rgba(0,0,0,.6);pointer-events:auto;animation:yn-in .32s cubic-bezier(.2,.9,.3,1.1) both}
+.yn-panel,.yn-note{bottom:calc(var(--b) + 64px + env(safe-area-inset-bottom))}
+.yn-tip{bottom:auto;transition:left .25s,top .25s}
+.yn-tip.wide{display:flex;align-items:center;gap:14px;padding:10px 14px}      /* телефон боком */
+.wide .yn-row{flex:1;align-items:center}
+.wide .yn-btns{flex:none;flex-direction:column;margin:0}
+.yn-row{display:flex;gap:14px;align-items:flex-start}
+.yn-pic{flex:none;width:84px;height:84px;padding:0;border:1px solid rgba(255,177,105,.4);border-radius:18px;overflow:hidden;background:#0a0a0d}
+.yn-pic img{animation:yn-face .25s ease both}
+.yn-main{flex:1;min-width:0}
+.yn-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px;padding-right:18px}
+.yn-tip .yn-head{padding-right:0}
+.yn-name{color:var(--c);font-weight:700}
+.yn-step{font-size:13px;color:#a3abc0}
+.yn-sub{margin:12px 0 8px!important;font-size:14px;color:#b9c0d2}
+.yn-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.yn-btn{min-height:42px;padding:8px 16px;border:1px solid rgba(255,177,105,.45);border-radius:12px;background:transparent;font-weight:600!important}
+.yn-btn:hover{border-color:var(--c)}
+.yn .yn-btn.main{background:var(--c);border-color:var(--c);color:#1d1206}
+.yn-btn.main:hover{filter:brightness(1.08)}
+.yn .yn-btn.quiet{border-color:transparent;color:#b9c0d2}
+.yn .yn-btn.quiet:hover{color:#fff}
+.yn-x{position:absolute;right:6px;top:6px;width:32px;height:32px;padding:0;border:0;border-radius:10px;background:transparent;color:#a3abc0!important;font-size:20px!important;line-height:1}
+.yn-x:hover{color:#fff!important}
+.yn-looks{display:flex;gap:10px}
+.yn-look{width:68px;height:68px;padding:0;border:2px solid #353a4c;border-radius:16px;overflow:hidden;background:#0a0a0d}
+.yn-look:hover{border-color:rgba(255,177,105,.6)}
+.yn-look.on{border-color:var(--c);box-shadow:0 0 14px rgba(255,150,70,.35)}
+
+/* куда смотреть: рамка, остальное притемнено */
+.yn-ring{position:absolute;border:2px solid var(--c);border-radius:14px;box-shadow:0 0 0 200vmax rgba(3,4,12,.55),0 0 22px rgba(255,150,70,.5);transition:left .25s,top .25s,width .25s,height .25s}
+
+@keyframes yn-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes yn-face{from{opacity:.2;transform:scale(1.07)}to{opacity:1;transform:none}}
+
+/* где сидит: на каждой странице свой свободный угол */
+@media (max-width:1320px){.yn-home{--l:12px;--b:78px}}
+.yn-core{--b:52px}
+@media (max-width:760px){.yn-core{--l:14px;--b:88px}}
+.yn-arcade{--b:24px}
+/* в меню ARCADE на узком экране свободного места нет: только подсказки при первом заходе */
+@media (max-width:859px){.yn-arcade .yn-dock{display:none}.yn-arcade .yn-note,.yn-arcade .yn-panel{bottom:var(--b)}}
+@media (max-width:600px){
+  .yn{--l:12px}
+  .yn-dock{width:46px;height:46px}
+  .yn-pic{width:68px;height:68px}
+}
+@media (max-height:480px){.yn .yn-offer,.yn .yn-final,.yn .yn-panel{bottom:10px}}
+@media (prefers-reduced-motion:reduce){.yn,.yn *{animation:none!important;transition:none!important}}

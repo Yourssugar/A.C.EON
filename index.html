@@ -625,6 +625,9 @@
 <script src="shared/account.js?v=2"></script>
 <script src="shared/sync.js?v=1"></script>
 <script src="home/watch.js?v=1"></script>
+<!-- Юна: приветствие, подсказки и её угол. Ждёт, пока главная проснётся -->
+<script src="shared/yuna-text.js?v=1" defer></script>
+<script src="shared/yuna.js?v=2" defer></script>
 <script>
 (function(){
   'use strict';
@@ -2493,6 +2496,7 @@
       if(TR){ TR.forget(); TR.event('forget'); }
       try{ ['aceon_visits','aceon_greet_i','aceon_home_mvol'].forEach(function(k){ localStorage.removeItem(k); }); }catch(e){}
       try{ sessionStorage.removeItem('aceon_hint'); }catch(e){}
+      if(window.Yuna)Yuna.forget();
       visits=1; greetIdx=-1;
       document.getElementById('greet').textContent=greetText();
       document.getElementById('resume').textContent='';

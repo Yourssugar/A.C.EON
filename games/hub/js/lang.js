@@ -78,6 +78,7 @@ var L={
 "al.locked": "Not received yet",
 "al.how": "HOW TO GET",
 "al.meta": "Twenty Words",
+"al.near": "CLOSEST",
 "al.progress": "{n} OF {m}",
 "s.rally": "BEST RALLY",
 "s.distM": "BEST RUN (M)"
@@ -158,6 +159,7 @@ var L={
 "al.locked": "Ещё не получена",
 "al.how": "КАК ПОЛУЧИТЬ",
 "al.meta": "Twenty Words",
+"al.near": "БЛИЖЕ ВСЕГО",
 "al.progress": "{n} ИЗ {m}",
 "s.rally": "ЛУЧШИЙ РОЗЫГРЫШ",
 "s.distM": "РЕКОРД (М)"
@@ -238,6 +240,7 @@ var L={
 "al.locked": "Noch nicht erhalten",
 "al.how": "SO BEKOMMST DU SIE",
 "al.meta": "Twenty Words",
+"al.near": "AM NÄCHSTEN",
 "al.progress": "{n} VON {m}",
 "s.rally": "LÄNGSTER BALLWECHSEL",
 "s.distM": "REKORD (M)"
@@ -318,6 +321,7 @@ var L={
 "al.locked": "Pas encore obtenue",
 "al.how": "COMMENT L'OBTENIR",
 "al.meta": "Twenty Words",
+"al.near": "LES PLUS PROCHES",
 "al.progress": "{n} SUR {m}",
 "s.rally": "PLUS LONG ÉCHANGE",
 "s.distM": "RECORD (M)"
@@ -398,6 +402,7 @@ var L={
 "al.locked": "Aún no obtenida",
 "al.how": "CÓMO CONSEGUIRLA",
 "al.meta": "Twenty Words",
+"al.near": "LAS MÁS CERCANAS",
 "al.progress": "{n} DE {m}",
 "s.rally": "MEJOR PELOTEO",
 "s.distM": "RÉCORD (M)"
@@ -478,6 +483,7 @@ var L={
 "al.locked": "Non ancora ottenuta",
 "al.how": "COME OTTENERLA",
 "al.meta": "Twenty Words",
+"al.near": "LE PIÙ VICINE",
 "al.progress": "{n} SU {m}",
 "s.rally": "SCAMBIO PIÙ LUNGO",
 "s.distM": "RECORD (M)"
@@ -558,6 +564,7 @@ var L={
 "al.locked": "Jeszcze nie zdobyta",
 "al.how": "JAK ZDOBYĆ",
 "al.meta": "Twenty Words",
+"al.near": "NAJBLIŻEJ",
 "al.progress": "{n} Z {m}",
 "s.rally": "NAJDŁUŻSZA WYMIANA",
 "s.distM": "REKORD (M)"

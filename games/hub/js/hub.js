@@ -206,6 +206,23 @@ function cardFace(a,small){
     (small?'':'<span class="ac-n">'+esc(ACH.name(a.id))+'</span>')+'</div>';
 }
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+/* полоска «сделано 12 из 30»; пусто, если карточка получена или условие не копится */
+function bar(a){
+  var p=ACH.got(a.id)?null:ACH.progress(a.id);if(!p)return '';
+  return '<span class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="'+p.m+'" aria-valuenow="'+p.n+'"><i style="width:'+(p.f*100).toFixed(1)+'%"></i></span>'+
+    '<span class="pb-n">'+p.n+p.unit+' / '+p.m+p.unit+'</span>';
+}
+function nearHtml(){
+  var l=ACH.near(3);if(!l.length)return '';
+  return '<h3>'+t('al.near')+'</h3>'+l.map(function(a){
+    return '<button class="nr" type="button" data-ach="'+a.id+'">'+cardFace(a,true)+'<span class="nr-x"><b>'+esc(ACH.name(a.id))+'</b><span class="nr-d">'+esc(t('ad.'+a.id))+'</span>'+
+      '<span class="nr-p">'+bar(a)+'</span></span></button>';
+  }).join('');
+}
+function paintNear(){
+  var h=nearHtml();
+  $('near').innerHTML=h;$('near').classList.toggle('hidden',!h);
+}
 function paintAch(game){
   var box=$('i-ach');if(!ACH){box.classList.add('hidden');return;}
   var list=achOf(game),n=0;
@@ -217,6 +234,8 @@ function paintAlbumBtn(){
   if(!ACH)return;
   var all=ACH.list(),n=0;all.forEach(function(a){if(ACH.got(a.id))n++;});
   $('album-n').textContent=n+'/'+all.length;
+  $('album-p').style.width=(n/all.length*100)+'%';
+  paintNear();
 }
 function openAlbum(focus){
   if(!ACH)return;
@@ -224,13 +243,23 @@ function openAlbum(focus){
   var all=ACH.list(),n=0;all.forEach(function(a){if(ACH.got(a.id))n++;});
   $('al-count').textContent=t('al.progress',{n:n,m:all.length});
   $('al-pts').textContent=ACH.points()+' / '+ACH.maxPoints();
+  /* на общей полоске отметки: сколько карточек нужно для meta_6, meta_7 и всего альбома */
+  var bw=$('al-barw');
+  Array.prototype.slice.call(bw.querySelectorAll('b')).forEach(function(x){bw.removeChild(x);});
+  ['meta_6','meta_7'].map(function(id){return ACH.progress(id).m;}).concat(all.length).forEach(function(m){
+    var k=document.createElement('b');k.setAttribute('data-n',m);k.style.left=(m/all.length*100)+'%';k.className=n>=m?'on':'';bw.appendChild(k);
+  });
   $('al-bar').style.width=(n/all.length*100)+'%';
+  $('al-near').innerHTML=nearHtml();
   var h='',groups=C.GAMES.map(function(g){return g.id;}).concat(['meta']);
   groups.forEach(function(gid){
     var list=achOf(gid);if(!list.length)return;
     var g=C.byId(gid);
-    h+='<section class="al-sec" id="al-'+gid+'"><h3 style="--gc:'+(g?g.color:'#ffd23a')+'">'+(g?t('g.'+gid):t('al.meta'))+'</h3><div class="al-row">'+
-      list.map(function(a){return cardFace(a,false);}).join('')+'</div></section>';
+    var k=list.filter(function(a){return ACH.got(a.id);}).length;
+    h+='<section class="al-sec" id="al-'+gid+'"><h3 style="--gc:'+(g?g.color:'#ffd23a')+'">'+(g?t('g.'+gid):t('al.meta'))+'<span>'+k+' / '+list.length+'</span></h3><div class="al-row">'+
+      list.map(function(a){
+        return '<div class="al-c" data-ach="'+a.id+'">'+cardFace(a,false)+(ACH.got(a.id)?'':'<p>'+esc(t('ad.'+a.id))+'</p>'+bar(a))+'</div>';
+      }).join('')+'</div></section>';
   });
   $('album').innerHTML=h;
   $('album-ov').classList.remove('hidden');
@@ -249,6 +278,7 @@ function openCard(id){
   $('cv-r').className='cv-r r-'+a.r;
   $('cv-n').textContent=ACH.name(id);
   $('cv-d').textContent=t('ad.'+id);
+  $('cv-p').innerHTML=bar(a);
   $('cv-date').textContent=got?t('al.got',{d:fmtDate(got)}):t('al.locked');
   var c=$('cv-card');c.classList.remove('flip','tilt');c.style.transform='';
   $('card-ov').classList.remove('hidden');
@@ -268,6 +298,8 @@ function bindAlbum(){
   }
   $('album').addEventListener('click',pick);
   $('i-ach').addEventListener('click',pick);
+  $('near').addEventListener('click',pick);
+  $('al-near').addEventListener('click',pick);
   $('card-ov').addEventListener('pointermove',function(e){
     var c=$('cv-card');if(!c.classList.contains('tilt'))return;
     var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;
@@ -294,9 +326,11 @@ function closeGrid(){$('grid-ov').classList.add('hidden');}
 function layout(){
   var w=window.innerWidth,h=window.innerHeight;
   var cw=Math.round(Math.max(150,Math.min(300,w*0.36,(h-300)*0.75)));
-  if(w<600)cw=Math.round(Math.max(140,Math.min(w*0.52,(h-330)*0.72)));
-  geo.w=cw;
-  document.documentElement.style.setProperty('--cw',cw+'px');
+  /* страница не прокручивается: на низком экране карточка ужимается, иначе кнопки под ней уходят за край */
+  var real=w<=600?Math.min(260,w*0.68,(h-450)/1.45):Math.min(260,(h-(h<=640?365:395))/1.45);
+  real=Math.round(Math.max(130,real));
+  geo.w=w<=600?real*0.78:cw*real/260;
+  document.body.style.setProperty('--cw',real+'px');
   place();
 }
 function startBG(){
@@ -357,7 +391,11 @@ function boot(){
   });
   window.addEventListener('resize',layout);
   /* возврат кнопкой «назад» из игры: снять затемнение */
-  window.addEventListener('pageshow',function(){document.body.classList.remove('leaving');cards.forEach(function(c){c.classList.remove('launch');});});
+  window.addEventListener('pageshow',function(e){
+    /* страница взята из памяти браузера: за это время могли сыграть */
+    if(e.persisted&&ACH){ACH.reload();ACH.check(null);paintAch(list[cur]?list[cur].id:'');}
+    document.body.classList.remove('leaving');cards.forEach(function(c){c.classList.remove('launch');});
+  });
   document.addEventListener('visibilitychange',function(){if(bg)bg.pause(document.hidden);});
   bindAlbum();
   build();layout();

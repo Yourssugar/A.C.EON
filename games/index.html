@@ -7,24 +7,24 @@
 
 <!-- Загрузчик: качает файлы из списка ниже с прогрессом и дописывает к ним ?v=.
      data-v МЕНЯТЬ ПРИ КАЖДОЙ ВЫКЛАДКЕ (и при изменениях в games/shared). -->
-<script src="shared/boot.js" data-v="19" defer></script>
+<script src="shared/boot.js" data-v="20" defer></script>
 <script type="application/json" id="boot-manifest">
 {"files":[
   {"src":"shared/arcade.css","kb":7},
-  {"src":"hub/css/hub.css","kb":16},
+  {"src":"hub/css/hub.css","kb":19},
   {"src":"../shared/account.js","kb":7,"optional":true},
   {"src":"../shared/sync.js","kb":28,"optional":true,"gate":true},
   {"src":"shared/store.js","kb":3},
   {"src":"shared/i18n.js","kb":3},
   {"src":"shared/sound.js","kb":9},
   {"src":"shared/arcade.js","kb":5},
-  {"src":"shared/achievements.js","kb":30},
+  {"src":"shared/achievements.js","kb":37},
   {"src":"shared/three-loader.js","kb":3},
   {"src":"hub/js/lang.js","kb":20},
   {"src":"hub/js/ach-lang.js","kb":24},
   {"src":"hub/js/catalog.js","kb":6},
   {"src":"hub/js/bg3d.js","kb":9},
-  {"src":"hub/js/hub.js","kb":18}
+  {"src":"hub/js/hub.js","kb":21}
 ]}
 </script>
 
@@ -71,9 +71,11 @@
     <div class="i-btns">
       <button class="btn i-play" id="btn-play" type="button">&#9654; <span data-i18n="hub.play"></span></button>
       <button class="btn i-grid" id="btn-grid" type="button"><span class="gi"><i></i><i></i><i></i><i></i></span><span data-i18n="hub.list"></span></button>
-      <button class="btn i-album" id="btn-album" type="button"><img class="ib-i" alt="" src="art/icons/album.webp"><span data-i18n="hub.album"></span><b id="album-n"></b></button>
+      <button class="btn i-album" id="btn-album" type="button"><img class="ib-i" alt="" src="art/icons/album.webp"><span data-i18n="hub.album"></span><b id="album-n"></b><i class="ib-p"><i id="album-p"></i></i></button>
     </div>
   </section>
+  <!-- три карточки, до которых осталось меньше всего; на узком экране одна строкой -->
+  <aside class="near hidden" id="near"></aside>
   <div class="hub-foot"><span id="count"></span> &middot; <span data-i18n="hub.hint"></span></div>
 </main>
 
@@ -85,7 +87,8 @@
       <span class="al-sum"><span id="al-count"></span><span class="al-pts"><img alt="" src="art/icons/coin.webp"><b id="al-pts"></b></span></span>
       <button class="btn" id="album-close" type="button" data-i18n="hub.close"></button>
     </div>
-    <div class="al-bar"><i id="al-bar"></i></div>
+    <div class="al-bar" id="al-barw"><i id="al-bar"></i></div>
+    <div class="al-near" id="al-near"></div>
     <div class="album" id="album"></div>
   </div>
 </div>
@@ -99,6 +102,7 @@
     <div class="cv-n" id="cv-n"></div>
     <div class="cv-h" data-i18n="al.how"></div>
     <div class="cv-d" id="cv-d"></div>
+    <div class="cv-p" id="cv-p"></div>
     <div class="cv-date" id="cv-date"></div>
     <button class="btn" id="cv-close" type="button" data-i18n="hub.close"></button>
   </div>

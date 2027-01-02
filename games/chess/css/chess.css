@@ -111,8 +111,8 @@ body.screen-game #menu{display:none;}
 @keyframes fxFall{0%{transform:none;}18%{transform:rotate(-9deg);}62%{transform:translateY(6%) rotate(92deg);}76%{transform:translateY(6%) rotate(80deg);}100%{transform:translateY(6%) rotate(88deg);}}
 .ch-pw.ch-fallen{transform:translateY(6%) rotate(88deg);}
 /* начало партии */
-.pc.fx-deal{animation:fxDeal .24s cubic-bezier(.2,.8,.4,1.2) both;}
-@keyframes fxDeal{from{transform:translateY(-45%) scale(1.15);opacity:0;}to{transform:none;opacity:1;}}
+.pc.fx-deal{animation:fxDeal .38s ease-out both;}
+@keyframes fxDeal{0%{transform:translateY(-70%) scale(1.25);opacity:0;}30%{opacity:1;}68%{transform:none;}82%{transform:translateY(2%) scale(1.07,.92);}100%{transform:none;opacity:1;}}
 /* превращение пешки */
 .pc.fx-promo{animation:fxPromo .5s ease-out both;}
 @keyframes fxPromo{0%{transform:scale(.3);opacity:0;filter:brightness(3);}45%{transform:scale(1.25);opacity:1;filter:brightness(1.8);}100%{transform:none;opacity:1;filter:var(--pc-shadow);}}

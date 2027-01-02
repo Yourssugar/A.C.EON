@@ -18,6 +18,8 @@
           drop:[r,c] фигуру поставили рукой, back:{r,c,x,y} бросили мимо (точка экрана), deal:true расстановка
    view.topple(r, c, ms)      король падает (мат или сдача); scene.fallen:r*8+c держит его лежащим
 
+   view.dealing()             сколько мс ещё идёт расстановка
+
    Какие анимации включены: Board2D.fx */
 (function(){
 'use strict';
@@ -27,8 +29,12 @@ function pieceSvg(p){return ChessPieces.svg(p[1],p[0]);}
 
 var FX={move:true,take:true,check:true,fall:true,deal:true,pick:true,promo:true};
 
+/* расстановка: когда выходит каждый вид фигур, мс */
+var DEAL_MS=2050,DEAL_AT={P:0,R:520,N:790,B:1060,Q:1360,K:1660};
+function HOME(r,c){return r===1?'bP':r===6?'wP':r===0?'b'+'RNBQKBNR'[c]:r===7?'w'+'RNBQKBNR'[c]:null;}
+
 window.Board2D=function(el){
-  var flip=false,overEl=null;
+  var flip=false,overEl=null,dealEnd=0;
 
   function cell(r,c){return el.querySelector('.ch-cell[data-r="'+r+'"][data-c="'+c+'"]');}
 
@@ -55,7 +61,10 @@ window.Board2D=function(el){
     }
     el.innerHTML=html;
     overEl=null;
-    if(anim&&!reducedMotion())play(s,anim);
+    if(reducedMotion())return;
+    if(anim&&anim.deal&&FX.deal)dealEnd=performance.now()+DEAL_MS;
+    if(dealing())deal(s);
+    if(anim)play(s,anim);
   }
 
   function play(s,anim){
@@ -68,7 +77,6 @@ window.Board2D=function(el){
     if(anim.promo&&FX.promo)promote(anim.slides&&anim.slides[0],anim.drop,anim.promo,ms);
     if(s.check!=null&&FX.check)alarm(s.check>>3,s.check&7,hit);
     if(anim.back&&FX.move)goBack(anim.back);
-    if(anim.deal&&FX.deal)deal();
   }
 
   /* эффект на самой фигуре; обёртку .ch-pw в это время двигает ход */
@@ -135,12 +143,16 @@ window.Board2D=function(el){
     pw.addEventListener('transitionend',function(){pw.classList.remove('moving');},{once:true});
   }
 
-  /* начало партии: фигуры волной встают на доску, всё вместе меньше полсекунды */
-  function deal(){
-    el.querySelectorAll('.ch-cell').forEach(function(e,n){
-      var pc=e.querySelector('.pc');if(!pc)return;
-      var vr=n>>3,vc=n&7;
-      pc.style.animationDelay=(vc*22+(vr<4?vr:7-vr)*45)+'ms';
+  /* начало партии: фигуры выходят по видам, король последним. Ждать конца не нужно:
+     если доску перерисовали раньше (выбор фигуры, ход соперника), остальные выходят дальше с того же места */
+  function dealing(){return Math.max(0,dealEnd-performance.now());}
+  function deal(s){
+    var gone=DEAL_MS-dealing();
+    el.querySelectorAll('.ch-cell').forEach(function(e){
+      var r=+e.dataset.r,c=+e.dataset.c,p=s.board[r][c],pc=e.querySelector('.ch-pw:not(.ch-taken) .pc');
+      if(!pc||p!==HOME(r,c)||e.classList.contains('ch-sel'))return;
+      var mid=Math.abs(c-3.5)-.5;                       // пешки от середины к краям, парные фигуры почти вместе
+      pc.style.animationDelay=Math.round(DEAL_AT[p[1]]+(p[1]==='P'?mid*75:c>3?60:0)-gone)+'ms';
       pc.classList.add('fx-deal');
     });
   }
@@ -186,7 +198,7 @@ window.Board2D=function(el){
     overEl=e;
   }
 
-  return {el:el,draw:draw,squareAt:squareAt,cellSize:cellSize,lift:lift,over:over,topple:topple};
+  return {el:el,draw:draw,squareAt:squareAt,cellSize:cellSize,lift:lift,over:over,topple:topple,dealing:dealing};
 };
 Board2D.fx=FX;
 })();

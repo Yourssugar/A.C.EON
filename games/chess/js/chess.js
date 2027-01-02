@@ -502,8 +502,14 @@ function startGame(key,human,bot){
   showScreen('game');
   render({deal:true});
   A.trackPlay();
-  if(G.clock)G.clock.start(G.st.turn);
-  if(!local&&G.st.turn===G.ai){msg([bot?'net.noBot':'msg.aiFirst']);setTimeout(aiMove,bot?2500:500);}
+  /* часы и первый ход бота ждут, пока фигуры встанут на доску; игрок может ходить сразу */
+  var id=G.gameId,wait=view.dealing?view.dealing():0;
+  function untouched(){return id===G.gameId&&!G.dead&&!G.uci.length;}
+  if(G.clock)setTimeout(function(){if(untouched()&&!G.clock.running()&&document.body.classList.contains('screen-game'))G.clock.start(G.st.turn);},wait);
+  if(!local&&G.st.turn===G.ai){
+    msg([bot?'net.noBot':'msg.aiFirst']);
+    setTimeout(function(){if(untouched()&&!G.thinking)aiMove();},Math.max(bot?2500:500,wait+150));
+  }
   else if(bot)msg([['net.noBot'],['msg.turnSide',{side:sideName(G.human)}]]);
   else{turnMsg();coachBefore();}
 }

@@ -19,7 +19,7 @@ var LIST=[
     v.draw(sc(pos('wKg1 wRd8 bKg8 bPf7 bPg7 bPh7'),{check:6}),{slides:[[7,3,0,3]]});v.topple(0,6,450);}],
   ['promo','Превращение пешки','пешка доходит и вспыхивает новой фигурой',function(v){
     v.draw(sc(pos('wKg1 wQc8 bKh6')),{slides:[[1,2,0,2]],promo:'wP'});}],
-  ['deal','Начало партии','фигуры волной встают на доску',function(v){v.draw(sc(START),{deal:true});}],
+  ['deal','Начало партии','фигуры встают по видам: пешки, ладьи, кони, слоны, ферзи, короли',function(v){v.draw(sc(START),{deal:true});}],
   ['pick','Выбор фигуры','выбранная фигура приподнята, точки ходов появляются плавно',function(v){
     v.draw(sc(pos('wKg1 wNf3 bKg8 bPe5'),{sel:{r:5,c:5},hints:{28:'cap',30:'go',35:'go',39:'go',51:'go',55:'go',60:'go'}}));}]
 ];

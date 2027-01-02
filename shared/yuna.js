@@ -4,10 +4,12 @@
 
    При первом заходе здоровается и предлагает подсказки. Согласились: по одному разу
    показывает подсказки на каждой из трёх страниц. "Пропустить помощь" выключает их везде.
-   Дальше сидит в углу: там подсказки ещё раз, три образа и "спрятать".
+   Дальше сидит в углу: там подсказки ещё раз, три образа, шутки и "спрятать".
+   Вернувшемуся человеку раз за визит говорит шутку к случаю (QUIPS).
 
    Память лежит внутри памяти сайта, 'aceon:trace' -> yuna: {look: a|b|c, help: on|off, offers,
-   at:{страница: подсказка}, done:{страница: когда}, tuck: 'y' спрятана, hi: поздоровалась с аккаунтом}.
+   at:{страница: подсказка}, done:{страница: когда}, tuck: 'y' спрятана, hi: поздоровалась с аккаунтом,
+   quips:[последние шутки к случаю], said: визит, в котором уже шутила, mute: 'y' не шутить при входе}.
    Поэтому у вошедшего в аккаунт её без доработок хранит shared/sync.js, а слово FORGET стирает.
    'aceon:yuna' копия этого браузера: новому аккаунту не показывать всё заново.
 
@@ -18,7 +20,7 @@
 if(window.Yuna||!window.YUNA_TEXT)return;
 
 var KEY='aceon:trace', HERE='aceon:yuna', LOOKS=['a','b','c'];
-var DIR=new URL('.',document.currentScript.src), VER='?v=1';
+var DIR=new URL('.',document.currentScript.src), VER='?v=2';
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 var coarse=window.matchMedia('(pointer: coarse)');
 
@@ -32,7 +34,7 @@ var PAGES={
       return !document.body.classList.contains('booting')&&!document.body.classList.contains('tx-on')&&has('#routes','on')
         &&!has('#lang-ov','on')&&!has('#uni-ov','on')&&!has('#portal-host','open')&&$('#stage').style.display!=='none';
     },
-    wait:3500,
+    wait:3500, quips:true,
     tips:[
       {id:'core',at:'#btn-core',mood:'smile'},
       {id:'acc',at:'#tw-acc',mood:'thinking',text:function(){ return account()?'accIn':'acc'; }},
@@ -45,7 +47,7 @@ var PAGES={
   core:{
     is:function(){ return !!window.CORE_NODES&&!!$('#labels'); },
     calm:function(){ return has('#map','on'); },
-    wait:2600,
+    wait:2600, quips:true,
     tips:[
       {id:'sector',at:'#labels .nl:nth-child(2) .nl-in',mood:'smile',pad:34,text:function(){ return coarse.matches?'sectorTouch':'sector'; }},
       {id:'map',at:'#map-toggle, #map',one:true,mood:'thinking'},
@@ -74,6 +76,7 @@ function read(k){
 function load(){
   var m=(read(KEY)||{}).yuna||read(HERE)||{};
   ['at','done'].forEach(function(k){ if(!m[k]||typeof m[k]!=='object')m[k]={}; });
+  if(!Array.isArray(m.quips))m.quips=[];
   if(LOOKS.indexOf(m.look)<0)m.look='a';
   return m;
 }
@@ -162,9 +165,10 @@ function say(mood,text){
   if(!card)return;
   card.pic.textContent=''; card.pic.appendChild(face(mood)); card.text.textContent=text; hop(card.pic);
 }
-function note(mood,text){
-  open('note',mood,text,{more:[h('button','yn-x',{text:'×',label:T('close'),click:close})]});
-  noteTimer=setTimeout(function(){ if(card&&card.kind==='note')close(); },7000);
+function note(mood,text,o){
+  o=o||{}; o.more=[h('button','yn-x',{text:'×',label:T('close'),click:close})];
+  open('note',mood,text,o);
+  noteTimer=setTimeout(function(){ if(card&&card.kind==='note')close(); },Math.max(7000,text.length*95));
 }
 /* три образа, те же, что в лаунчере */
 function looks(){
@@ -189,7 +193,7 @@ function looks(){
 /* ── знакомство ── */
 function offer(){
   var a=account();
-  change(function(m){ m.offers=(m.offers||0)+1; if(a)m.hi=1; });
+  change(function(m){ m.offers=(m.offers||0)+1; if(a)m.hi=1; m.said=(read(KEY)||{}).sessStart; });
   paintDock();
   (function draw(){
     open('offer','hello',a?T('offerName',{name:a.nick}):T('offer'),{redraw:draw,more:[buttons(
@@ -282,15 +286,95 @@ function place(){
   placed.x=x; placed.y=y; placed.w=card.offsetWidth; placed.c=card.offsetHeight;
 }
 
-/* ── угол: подсказки ещё раз, образ, спрятать ── */
+/* ── шутки к случаю: по памяти сайта о визитах (shared/trace.js) и по сохранениям ARCADE ──
+   Порядок важен: вернувшемуся человеку Юна говорит первую подходящую, которой давно не было.
+   Если по ней щёлкать, берёт любую подходящую. when: false нет повода, иначе числа и имена для текста.
+   node: о том же умеет говорить сама главная (home/watch.js), дважды подряд не повторяем. */
+var DAY=864e5, HALLS=['home','A.C.EON_Core','info'];
+var DOORS=['games','Music archive','CIPHER','astro','forge','chat','fragment02','idolls'];
+function hall(id){        // имена разделов общие для всех языков, кроме пары русских
+  var n=window.Trace&&id?Trace.name(id):'';
+  return n&&(words()===YUNA_TEXT.ru||!/[а-яё]/i.test(n))?{sec:n}:false;
+}
+function count(o){ return o&&typeof o==='object'?Object.keys(o).length:0; }
+function atLeast(n,min){ return n>=min?{n:n}:false; }
+var QUIPS=[
+  {id:'away_long',mood:'surprised',node:'away_long',when:function(c){ return atLeast(Math.floor(c.D.gap/DAY),21); }},
+  {id:'away',mood:'hello',node:'away',when:function(c){ var d=Math.floor(c.D.gap/DAY); return d>=3&&d<21?{n:d}:false; }},
+  {id:'second',mood:'hello',when:function(c){ return c.D.sessions===2; }},
+  {id:'round',mood:'proud',node:'milestone',when:function(c){ return [10,25,50,100,200,500].indexOf(c.D.sessions)>=0?{n:c.D.sessions}:false; }},
+  {id:'holiday',mood:'laugh',when:function(c){ var m=c.now.getMonth(), d=c.now.getDate(); return m===11&&d>=24||m===0&&d<=7; }},
+  {id:'nights',mood:'sleepy',node:'night_always',when:function(c){ return c.hour<5&&c.D.hours.slice(0,5).reduce(function(a,b){ return a+b; },0)>=3; }},
+  {id:'night',mood:'sleepy',node:'night',when:function(c){ return c.hour<5; }},
+  {id:'early',mood:'sleepy',when:function(c){ return c.hour>=5&&c.hour<7; }},
+  {id:'again',mood:'wink',node:'today',when:function(c){ return atLeast(c.D.today,3); }},
+  {id:'friday',mood:'laugh',when:function(c){ return c.now.getDay()===5&&c.hour>=17; }},
+  {id:'monday',mood:'thinking',when:function(c){ return c.now.getDay()===1&&c.hour<12; }},
+  {id:'left',mood:'curious',node:'left',when:function(c){
+    var l=c.D.last, ago=l?c.now-l.ts:0; return ago>2*36e5&&ago<7*DAY&&hall(l.id); }},
+  {id:'fav',mood:'wink',node:'favorite',when:function(c){
+    var id=Object.keys(c.D.sec).filter(function(k){ return HALLS.indexOf(k)<0&&c.D.sec[k].t>=600; })
+      .sort(function(a,b){ return c.D.sec[b].t-c.D.sec[a].t; })[0];
+    return hall(id); }},
+  {id:'codes',mood:'proud',node:'codes',when:function(c){ return atLeast(count(c.D.codes),1); }},
+  {id:'keys',mood:'laugh',node:'keys',when:function(c){ return !count(c.D.codes)&&atLeast(c.D.ev['pw.fail']||0,5); }},
+  {id:'album',mood:'proud',when:function(){ return atLeast(count((read('aceon:achieve')||{}).got),3); }},
+  {id:'plays',mood:'wink',when:function(){ var n=0; try{ n=parseInt(localStorage.getItem('aceon_plays'),10)||0; }catch(e){} return atLeast(n,20); }},
+  {id:'door',mood:'curious',node:'door',when:function(c){
+    return c.D.sessions>=3&&hall(any(DOORS.filter(function(d){ return !Object.keys(c.D.sec).some(function(k){ return k===d||k.indexOf(d+'/')===0; }); }))); }},
+  {id:'friends',mood:'smile',node:'month',when:function(c){ return !!c.D.first&&atLeast(Math.floor((c.now-c.D.first)/DAY),30); }},
+  {id:'worlds',mood:'surprised',node:'reality',when:function(c){ return atLeast(c.D.ev['uni.change']||0,3); }},
+  {id:'tongue',mood:'thinking',node:'tongue',when:function(c){ return (c.D.ev['lang.change']||0)>=3; }},
+  {id:'music',mood:'wink',node:'music_off',when:function(c){ return (c.D.ev['music.off']||0)>=2; }},
+  {id:'nick',mood:'smile',when:function(){ var a=account(); return !!a&&{name:a.nick}; }},
+  {id:'many',mood:'laugh',when:function(c){ return atLeast(c.D.sessions,12); }},
+  /* эти только в ответ на щелчок */
+  {id:'long',mood:'surprised',poke:true,when:function(c){ return !!c.D.sessStart&&c.now-c.D.sessStart>90*6e4; }},
+  {id:'poked',mood:'surprised',poke:true,when:function(){ return pokes>=10&&pokes%10===0?{n:pokes}:false; }}
+];
+var pokes=0;
+function quip(poke){
+  var D=Object.assign({sec:{},ev:{},codes:{},seen:{},hours:[],sessions:0,today:0,gap:0},read(KEY)), now=new Date();
+  var c={D:D,now:now,hour:now.getHours()}, was=mem.quips||[];
+  var fit=QUIPS.map(function(q){
+    if(was.indexOf(q.id)>=0&&q.id!=='poked'||q.poke&&!poke)return null;
+    if(!poke&&q.node&&now-(D.seen['w.'+q.node]||0)<12e4)return null;
+    var v=q.when(c);
+    return v?{id:q.id,mood:q.mood,vars:v,text:function(){ return put(words().mem[q.id],v); }}:null;
+  }).filter(Boolean);
+  var q=poke?fit.filter(function(f){ return f.id==='poked'; })[0]||any(fit):fit[0];
+  if(q&&q.id!=='poked')change(function(m){ m.quips=(m.quips||[]).concat(q.id).slice(-8); });
+  return q;
+}
+/* одна шутка на визит, и только вернувшемуся: в первый раз хватает знакомства */
+function quipOnce(){
+  var D=read(KEY)||{};
+  if(!P.quips||mem.mute||!(D.sessions>1)||mem.said===D.sessStart)return;
+  var q=quip();
+  if(!q)return;
+  change(function(m){ m.said=D.sessStart; });
+  (function draw(){ note(q.mood,q.text(),{redraw:draw,poke:panel}); })();
+}
+
+/* ── угол: подсказки ещё раз, образ, шутки при входе, спрятать ── */
 function panel(){
-  var joke='';
-  function poke(){ joke=any(words().jokes,joke); say(any(['laugh','wink','surprised','curious','proud']),joke); }
+  var joke=null, mood;
+  function pick(){
+    var q=(pokes%10===0||Math.random()<.6)&&quip(true);
+    if(q){ joke=q.text; mood=q.mood; return; }
+    var l=words().jokes, was=joke&&joke.i, i=any(l.map(function(x,n){ return n; }),was);
+    joke=function(){ return words().jokes[i]; }; joke.i=i;
+    mood=any(['laugh','wink','surprised','curious','proud']);
+  }
+  function poke(){ pokes++; pick(); say(mood,joke()); }
+  pick();
   (function draw(){
-    joke=any(words().jokes,joke);
-    open('panel',idle(),joke,{redraw:draw,poke:poke,more:[
+    var chat=btn('',function(){ change(function(m){ m.mute=m.mute?'':'y'; }); label(); },'quiet');
+    function label(){ chat.textContent=words().chat[mem.mute?1:0]; }
+    label();
+    open('panel',mood||idle(),joke(),{redraw:draw,poke:poke,more:[
       h('p','yn-sub',{text:T('look')}),looks(),
-      buttons(btn(T('tips'),function(){ change(function(m){ delete m.at[page]; }); tour(); },'main'),btn(T('hide'),tuck,'quiet')),
+      buttons(btn(T('tips'),function(){ change(function(m){ delete m.at[page]; }); tour(); },'main'),btn(T('hide'),tuck,'quiet'),chat),
       h('button','yn-x',{text:'×',label:T('close'),click:close})]});
   })();
 }
@@ -305,7 +389,8 @@ function greet(){
   var a=account();
   if(!mem.help){ if(!mem.offers)offer(); return; }
   if(mem.help==='on'&&!mem.done[page]){ tour(true); return; }
-  if(a&&!mem.hi){ change(function(m){ m.hi=1; }); note('proud',T('known',{name:a.nick})); }
+  if(a&&!mem.hi){ change(function(m){ m.hi=1; }); note('proud',T('known',{name:a.nick})); return; }
+  quipOnce();
 }
 function tick(){
   if(document.hidden)return;

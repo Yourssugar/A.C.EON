@@ -70,5 +70,5 @@
   .yn-dock{width:46px;height:46px}
   .yn-pic{width:68px;height:68px}
 }
-@media (max-height:480px){.yn .yn-offer,.yn .yn-final,.yn .yn-panel{bottom:10px}}
+@media (max-height:480px){.yn-sub{margin:7px 0 6px!important}.yn-btns{margin-top:9px}.yn .yn-offer,.yn .yn-final,.yn .yn-panel{bottom:10px}}
 @media (prefers-reduced-motion:reduce){.yn,.yn *{animation:none!important;transition:none!important}}

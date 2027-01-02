@@ -7,6 +7,13 @@
 (function(){
 'use strict';
 
+// Пароль вводят только по https. По http служба вход с сайта всё равно не пустит.
+// Страница может стоять в окне портала главной, поэтому переводится вся вкладка.
+if(location.protocol==='http:'&&location.hostname!=='localhost'){
+  top.location.replace('https://'+location.host+location.pathname+location.hash);
+  return;
+}
+
 var t=I18n.t, api=TWAccount.call;
 var app=document.getElementById('app');
 var AGE_KEY='aceon:agegate';   // ответ "младше 16" держится сутки, чтобы не перебирать год

@@ -10,7 +10,7 @@
 var BASE=new URL('.',document.currentScript.src);   // .../games/shared/
 
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}}
-function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function lsSet(k,v){if(window.TWSync&&TWSync.stale())return;try{localStorage.setItem(k,v);}catch(e){}}
 function getHi(id){return parseInt(lsGet('aceon_hi_'+id,'0'),10)||0;}
 function setHi(id,sc){if(sc>getHi(id))lsSet('aceon_hi_'+id,sc);return getHi(id);}
 function trackPlay(){var n=(parseInt(lsGet('aceon_plays','0'),10)||0)+1;lsSet('aceon_plays',n);if(window.Achieve)try{Achieve.played();}catch(e){}return n;}

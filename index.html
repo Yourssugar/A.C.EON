@@ -617,12 +617,13 @@
 <audio id="bgm" preload="none" crossorigin="anonymous"></audio>
 
 <!-- язык общий с аркадой: Store('site').lang, ключ aceon:site -->
-<script src="games/shared/store.js?v=1"></script>
+<script src="games/shared/store.js?v=2"></script>
 <script src="games/shared/i18n.js?v=1"></script>
 <script src="home/lang.js?v=4"></script>
-<!-- память о посетителе (только этот браузер) и правила, что узел скажет вернувшемуся -->
-<script src="shared/trace.js?v=1"></script>
-<script src="shared/account.js?v=1"></script>
+<!-- память о посетителе и правила, что узел скажет вернувшемуся. У вошедшего в аккаунт память сохраняет sync.js -->
+<script src="shared/trace.js?v=2"></script>
+<script src="shared/account.js?v=2"></script>
+<script src="shared/sync.js?v=1"></script>
 <script src="home/watch.js?v=1"></script>
 <script>
 (function(){
@@ -2763,6 +2764,8 @@
   });
   var btnAcc=document.getElementById('tw-acc');
   if(window.TWAccount)TWAccount.button(btnAcc);
+  /* вошёл, но ещё не решил, переносить ли прогресс гостя */
+  if(window.TWSync)TWSync.onChange(function(){ if(!portalOpen)TWSync.ask(); });
   btnAcc.addEventListener('click',function(e){
     if(reduceMotion||e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();

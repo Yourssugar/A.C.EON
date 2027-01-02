@@ -105,17 +105,35 @@ function run(op,args,fn){
   app.querySelectorAll('button[type=submit]').forEach(function(b){ b.disabled=true; });
   return api(op,args).then(function(r){
     busy=false;
-    if(r.error==='unauthorized'&&me){ me=null; form={}; view='login'; fail(errText(r)); return; }
+    if(r.error==='unauthorized'&&me){ TWSync.leave(); me=null; form={}; view='login'; fail(errText(r)); return; }
     if(r.error==='needs_accept'){ go('accept'); return; }
     if(r.error){ fail(errText(r)); return; }
     fn(r);
   });
 }
+/* прогресс аккаунта встаёт на место гостевого; если его ещё не было, спросить о переносе */
+function progress(){
+  if(!me||me.needs_accept)return;
+  TWSync.enter(me).then(function(r){ TWSync.ask(); paintProgress(); });
+}
+var progRow=null;
+function paintProgress(){
+  if(!progRow||!progRow.isConnected)return;
+  var s=TWSync.status(), row=progRow;
+  row.textContent='';
+  var key={saved:'progSaved',wait:'progWait',ask:'progAsk',accept:'progAccept',full:'progFull'}[s.state]||'progOff';
+  row.appendChild(el('p',{'class':'hint',text:t(key,{d:s.at?new Date(s.at).toLocaleString(I18n.lang,{dateStyle:'medium',timeStyle:'short'}):''})}));
+  if(s.state==='ask')row.appendChild(el('div',{'class':'acts'},btn(t('progAskBtn'),TWSync.ask,'btn main')));
+  if(s.state==='wait'||s.state==='guest')row.appendChild(el('div',{'class':'acts'},btn(t('retry'),progress)));
+}
+TWSync.onChange(paintProgress);
+
 function signedIn(a,key){
   me=a; form={}; pick=nickEdit=mailSent=false;
   clearInterval(resendTimer);
   go(a.needs_accept?'accept':'cabinet');
   toast(t(key,{nick:a.nick}));
+  progress();
 }
 
 /* ── экраны ── */
@@ -246,7 +264,7 @@ V.accept=function(){
   return card(t('acceptTitle'),function(){
     run('info',null,function(i){
       info=i;
-      run('accept',{terms:i.terms,privacy:i.privacy},function(r){ me=r.account; go('cabinet'); });
+      run('accept',{terms:i.terms,privacy:i.privacy},function(r){ me=r.account; go('cabinet'); progress(); });
     });
   },[
     el('p',{text:t('acceptText')}),docLinks(),errBox(),
@@ -262,6 +280,14 @@ function face(a,cls){
 function saveMe(patch,key){
   return run('update',patch,function(r){ me=r.account; pick=nickEdit=false; render(); toast(t(key)); });
 }
+/* сначала отправить прогресс, потом выйти: после выхода служба его не примет */
+function logout(){
+  busy=true; render();
+  TWSync.push().then(function(){
+    busy=false;
+    run('logout',null,function(){ TWSync.leave(); me=null; form={}; go('login'); toast(t('loggedOut')); });
+  });
+}
 /* block: раздел кабинета; ошибка показывается внутри того раздела, где нажали */
 var errAt='';
 function block(id,title,goFn,kids,cls){
@@ -275,7 +301,7 @@ V.cabinet=function(){
     el('div',{'class':'who-t'},el('div',{'class':'who-n',text:me.nick}),
       el('div',{'class':'hint',text:me.email||''}),
       el('div',{'class':'hint',text:t('createdRow')+': '+day(me.created)})),
-    btn(t('logout'),function(){ errAt='who'; run('logout',null,function(){ me=null; form={}; go('login'); toast(t('loggedOut')); }); }))];
+    btn(t('logout'),function(){ errAt='who'; logout(); }))];
   if(nickEdit)who.push(field('nick',t('nick'),{hint:t('nickHint'),max:20}),
     el('div',{'class':'acts'},submitBtn(t('save')),btn(t('cancel'),function(){ nickEdit=false; error=''; render(); })));
   else who.push(el('div',{'class':'links'},
@@ -309,6 +335,8 @@ V.cabinet=function(){
     });
   });
 
+  progRow=el('div',{}); setTimeout(paintProgress,0);
+
   var del=submitBtn(t('deleteBtn'),'btn bad');
   return el('div',{'class':'cab'},
     me.needs_accept&&block('acc',t('acceptTitle'),null,[el('div',{'class':'acts'},btn(t('next'),function(){ go('accept'); },'btn main'))],'wide'),
@@ -317,6 +345,7 @@ V.cabinet=function(){
       if(val('nick')===me.nick){ nickEdit=false; return render(); }
       saveMe({nick:val('nick')},'nickSaved');
     },who,'wide'),
+    block('prog',t('progTitle'),null,[el('p',{text:t('progText')}),progRow],'wide'),
     block('pass',t('passwordTitle'),function(){
       if(!form.oldPass||!form.newPass)return fail(t('err.need_fields'));
       run('password',{old:form.oldPass,'new':form.newPass},function(){ form.oldPass=form.newPass=''; render(); toast(t('passwordChanged')); });
@@ -342,7 +371,7 @@ V.cabinet=function(){
     block('del',t('deleteTitle'),function(){
       if(!form.delPass)return fail(t('err.need_fields'));
       if(!del.classList.contains('sure')){ del.classList.add('sure'); del.textContent=t('deleteSure'); return; }   // второе нажатие удаляет
-      run('remove',{password:form.delPass},function(){ me=null; form={}; go('login'); toast(t('deleted')); });
+      run('remove',{password:form.delPass},function(){ TWSync.leave(true); me=null; form={}; go('login'); toast(t('deleted')); });
     },[
       el('p',{'class':'hint',text:t('deleteText')}),
       field('delPass',t('password'),{type:'password',auto:'current-password',max:200}),
@@ -402,7 +431,7 @@ function boot(){
   var m=/^#invite=([\w-]{1,40})$/.exec(location.hash);
   if(m){ form.invite=m[1].toUpperCase(); history.replaceState(null,'',location.pathname); }
   api('me').then(function(r){
-    if(r.account){ me=r.account; return go(me.needs_accept?'accept':'cabinet'); }
+    if(r.account){ me=r.account; go(me.needs_accept?'accept':'cabinet'); return progress(); }
     if(r.error==='offline')return go('offline');
     if(form.invite)return startRegister();
     go('login');

@@ -37,6 +37,7 @@ var OPS={
   sessions:['GET','/v1/me/sessions'],
   endSession:['DELETE','/v1/me/sessions/'],
   exportData:['GET','/v1/me/export'],
+  saves:['POST','/v1/me/saves'],
   remove:['DELETE','/v1/me']
 };
 
@@ -53,15 +54,17 @@ function remember(a){
   try{ if(a)localStorage.setItem(KEY,JSON.stringify({v:1,nick:a.nick,avatar:a.avatar||''})); else localStorage.removeItem(KEY); }catch(e){}
 }
 
-function call(op,args){
+/* opts.keepalive: запрос доживёт до конца, даже если страницу закрывают (тело до 64 КБ) */
+function call(op,args,opts){
   var o=OPS[op], body=args?Object.assign({},args):null, path=o[1];
   if(op==='endSession'){ path+=encodeURIComponent(body.id); body=null; }
   if(o[2]&&o[2].device)body.device=device();
+  var text=body?JSON.stringify(body):undefined;
   var ctl=new AbortController(), timer=setTimeout(function(){ ctl.abort(); },TIMEOUT);
   return fetch(BASE+path,{
     method:o[0], credentials:'include', cache:'no-store', signal:ctl.signal,
     headers:body?{'Content-Type':'application/json'}:{},
-    body:body?JSON.stringify(body):undefined
+    body:text, keepalive:!!(opts&&opts.keepalive&&text&&text.length<20000)
   }).then(function(r){
     return r.json().catch(function(){ return {}; }).then(function(d){
       if(!r.ok){

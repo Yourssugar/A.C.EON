@@ -6,6 +6,7 @@
    Store.define('chess', {version:1, defaults:{...}, legacy:fn, migrate:fn})
    Store.get('chess')   объект раздела (всегда есть, с дефолтами)
    Store.save('chess')  записать после изменений
+   Store.held('chess')  объект, если раздел уже загружен этой страницей, иначе null
 
    Раздел 'site' (общие настройки сайта) описан здесь же. */
 (function(){
@@ -46,11 +47,13 @@ function get(ns){
   data=fill(data,d.defaults);
   data.v=d.version;
   cache[ns]=data;
-  writeJSON(PREFIX+ns,data);
+  if(!foreign(ns))writeJSON(PREFIX+ns,data);
   return data;
 }
+/* пока страница была открыта, в браузере сменился игрок (shared/sync.js): его прогресс не затирать */
+function foreign(ns){return ns!=='site'&&!!window.TWSync&&TWSync.stale();}
 /* после сохранения игры проверить достижения (shared/achievements.js, если подключён) */
-function save(ns){if(cache[ns])writeJSON(PREFIX+ns,cache[ns]);if(window.Achieve&&ns!=='site'&&ns!=='hub')Achieve.later(ns);}
+function save(ns){if(foreign(ns))return;if(cache[ns])writeJSON(PREFIX+ns,cache[ns]);if(window.Achieve&&ns!=='site'&&ns!=='hub')Achieve.later(ns);}
 
 /* общие настройки сайта */
 define('site',{
@@ -65,5 +68,5 @@ define('site',{
   }
 });
 
-window.Store={define:define,get:get,save:save};
+window.Store={define:define,get:get,save:save,held:function(ns){return cache[ns]||null;}};
 })();

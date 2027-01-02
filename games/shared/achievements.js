@@ -46,7 +46,7 @@ function load(){
   S.v=1;S.got=S.got||{};S.played=S.played||{};S.days=S.days||{};S.night=S.night||0;S.album=S.album||0;
   return S;
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function save(){if(window.TWSync&&TWSync.stale())return;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function countGot(){var n=0;for(var k in S.got)n++;return n;}
 
 /* ── список: id карточки = имя картинки; игра = часть до _ ── */
@@ -213,6 +213,7 @@ function toast(list){
 
 window.Achieve={
   check:check,later:later,played:played,
+  reload:function(){S=null;cache={};},   // карточки пришли из аккаунта (shared/sync.js)
   album:function(){load();if(!S.album){S.album=1;save();}return check(null);},
   list:function(){return LIST;},
   got:function(id){load();return S.got[id]||0;},

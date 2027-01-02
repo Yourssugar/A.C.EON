@@ -1,5 +1,6 @@
 /* Twenty Words: память сайта о посетителе.
-   Всё хранится только в этом браузере (localStorage 'aceon:trace'), на сервер ничего не уходит.
+   Хранится в этом браузере (localStorage 'aceon:trace'). У гостя на сервер ничего не уходит,
+   у вошедшего в аккаунт память сохраняет и возвращает shared/sync.js.
    Подключение на любой странице: <script src="<путь до корня>/shared/trace.js"></script>
    Страница записывается сама. Если страница открыта в портале главной (iframe), учёт ведёт главная.
 
@@ -135,7 +136,7 @@ if(!inPortal&&selfId){
   };
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='hidden')flush();
-    else{ shown=Date.now(); touch(Date.now()); save(); }
+    else{ shown=Date.now(); load(); touch(Date.now()); save(); }
   });
   window.addEventListener('pagehide',flush);
   setInterval(flush,30000);

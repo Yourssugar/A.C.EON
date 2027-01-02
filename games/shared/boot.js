@@ -111,7 +111,7 @@ var manifest;
 try{manifest=JSON.parse(document.getElementById('boot-manifest').textContent);}
 catch(e){manifest={files:[]};}
 var files=(manifest.files||[]).map(function(f){
-  return {src:f.src,href:url(f.src,f.nov),kb:f.kb||10,got:0,optional:!!f.optional,kind:/\.css$/.test(f.src)?'css':/\.js$/.test(f.src)&&!f.prefetch?'js':'data'};
+  return {src:f.src,href:url(f.src,f.nov),kb:f.kb||10,got:0,optional:!!f.optional,gate:!!f.gate,kind:/\.css$/.test(f.src)?'css':/\.js$/.test(f.src)&&!f.prefetch?'js':'data'};
 });
 var total=files.reduce(function(s,f){return s+f.kb*1024;},0)*1.05;   // 5% на шрифты и запуск
 
@@ -139,7 +139,7 @@ function run(){
     /* 2. подключить стили, потом скрипты по порядку (из кэша) */
     return Promise.all(files.filter(function(f){return f.kind==='css';}).map(function(f){return addCss(f.href);}));
   }).then(function(){
-    return files.filter(function(f){return f.kind==='js';}).reduce(function(p,f){return p.then(function(){return addJs(f.href);});},Promise.resolve());
+    return files.filter(function(f){return f.kind==='js';}).reduce(function(p,f){return p.then(function(){return addJs(f.href).then(function(){return f.gate&&window.TWSync?TWSync.ready:null;},function(e){if(!f.optional)throw e;});});},Promise.resolve());
   }).then(function(){
     /* 3. дождаться шрифта, чтобы текст не прыгал */
     var sample=document.body.innerText.slice(0,200)||'A';

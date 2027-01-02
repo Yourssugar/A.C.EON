@@ -322,6 +322,7 @@ function boot(){
     var acc=document.createElement('a');acc.className='arc-acc';
     bar.insertBefore(acc,bar.querySelector('.arc-set'));
     TWAccount.button(acc);
+    if(window.TWSync){TWSync.onChange(TWSync.ask);TWSync.ask();}
   }
   I18n.apply();I18n.onChange(onLang);
   var cb=$('cats');

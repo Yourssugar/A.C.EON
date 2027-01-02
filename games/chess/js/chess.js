@@ -352,6 +352,7 @@ function onNet(v){
     G.keep=true;
     if(v.moves.length)replay(v.moves);else{A.trackPlay();Sound.sfx('check');}
     render();showScreen('game');
+    if(!v.moves.length)render({deal:true});
   }
   G.net=v;
   if(!fresh)netMoves(v.moves);
@@ -397,7 +398,7 @@ function toMenu(){
     if(!G.dead&&!confirmed($('ch-menu').querySelector('span'),'game.menu'))return;
     Net.leave();restoreLocal();
   }else if(G.dead&&(G.keep||G.bot))restoreLocal();
-  hide('report-modal');showScreen('menu');
+  clearTimeout(reportTimer);hide('report-modal');showScreen('menu');
 }
 
 /* превью: кусок доски в выбранной теме */
@@ -479,7 +480,7 @@ function resetGame(modeKey,human,lvl){
   if(G.clock)G.clock.stop();
   G.clock=null;
   G.started=true;
-  hide('report-modal');hide('promo-modal');resetResign();
+  clearTimeout(reportTimer);hide('report-modal');hide('promo-modal');resetResign();
   paintGamePanel();paintEval();
   Bot.mode();Bot.react('idle');
 }
@@ -499,9 +500,16 @@ function startGame(key,human,bot){
   saveGame();
   render();
   showScreen('game');
+  render({deal:true});
   A.trackPlay();
-  if(G.clock)G.clock.start(G.st.turn);
-  if(!local&&G.st.turn===G.ai){msg([bot?'net.noBot':'msg.aiFirst']);setTimeout(aiMove,bot?2500:500);}
+  /* часы и первый ход бота ждут, пока фигуры встанут на доску; игрок может ходить сразу */
+  var id=G.gameId,wait=view.dealing?view.dealing():0;
+  function untouched(){return id===G.gameId&&!G.dead&&!G.uci.length;}
+  if(G.clock)setTimeout(function(){if(untouched()&&!G.clock.running()&&document.body.classList.contains('screen-game'))G.clock.start(G.st.turn);},wait);
+  if(!local&&G.st.turn===G.ai){
+    msg([bot?'net.noBot':'msg.aiFirst']);
+    setTimeout(function(){if(untouched()&&!G.thinking)aiMove();},Math.max(bot?2500:500,wait+150));
+  }
   else if(bot)msg([['net.noBot'],['msg.turnSide',{side:sideName(G.human)}]]);
   else{turnMsg();coachBefore();}
 }
@@ -617,7 +625,10 @@ function play(mv,opts){
   saveGame();
   var slides=opts&&opts.noSlide?[]:[[mv.r,mv.c,mv.tr,mv.tc]];
   if(mv.castle){var home=mv.r;slides.push(mv.castle==='K'?[home,7,home,5]:[home,0,home,3]);}
-  render({slides:slides,burst:info.captured?[mv.tr,mv.tc]:null});
+  render({slides:slides,burst:info.captured?[mv.tr,mv.tc]:null,
+    drop:slides.length&&!(opts&&opts.noSlide)?null:[mv.tr,mv.tc],
+    taken:info.captured?{p:info.captured,r:mv.enPassant?mv.r:mv.tr,c:mv.tc,dr:mv.tr-mv.r,dc:mv.tc-mv.c}:null,
+    promo:mv.promo?R.opp(G.st.turn)+'P':null});
   Sound.sfx(info.check?'check':info.captured?'capture':'move');
   return {captured:!!info.captured,check:info.check};
 }
@@ -662,6 +673,7 @@ function recordResult(res){
   if(!G.keep)DB.game=null;
   saveDB();
 }
+var reportTimer=null;
 function finish(res){
   if(G.dead)return;
   G.dead=true;G.thinking=false;G.result=res;G.endTime=Date.now();G.hint=null;E.cancel();
@@ -672,8 +684,18 @@ function finish(res){
   Bot.react(res.result==='win'?'lose':res.result==='lose'?'win':'draw');
   Sound.duck(0.25,2600);
   if(res.result!=='abort')setTimeout(function(){Sound.sfx(local&&res.result!=='draw'?'win':res.result);},350);
-  setTimeout(function(){showReport();},650);
+  /* король проигравшего падает, итоги ждут, пока он упадёт */
+  var k=fallenKing(),falls=k!=null&&view.topple&&view.topple(k>>3,k&7,450);
+  clearTimeout(reportTimer);reportTimer=setTimeout(showReport,falls?1500:650);
   paintUndo();paintNet();
+}
+
+/* клетка короля, который проиграл матом или сдался; иначе null */
+function fallenKing(){
+  var res=G.result;
+  if(!G.dead||!res||(res.reason!=='reason.mate'&&res.reason!=='reason.resigned')||(res.result!=='win'&&res.result!=='lose'))return null;
+  var k=R.findKing(G.st.board,res.result==='win'?G.ai:G.human);
+  return k[0]*8+k[1];
 }
 
 /* ── часы (блиц) ── */
@@ -726,7 +748,7 @@ function humanMove(mv,opts){
   }
   if(info.check)Bot.react('aiChecked');else if(info.captured)Bot.react('hurt');
   if(mode().coach){coachAfter(before);return;}
-  setTimeout(aiMove,(info.captured||info.check)?600:250);
+  setTimeout(aiMove,(info.captured||info.check)?750:450);   // сначала доигрывает анимация своего хода
 }
 
 /* вдвоём: доска поворачивается к тому, чей ход, после того как фигура доехала */
@@ -737,7 +759,7 @@ function autoFlip(){
   flipTimer=setTimeout(function(){
     if(!isLocal()||G.viewSide===G.st.turn)return;
     G.viewSide=G.st.turn;render();
-  },650);
+  },800);
 }
 
 var drag=null;   // {r,c,x,y,wasSel,moving,ghost,size}
@@ -811,7 +833,7 @@ function onUp(e){
   if(d.moving){
     var sq=view.squareAt(e.clientX,e.clientY,true);
     if(sq&&!(sq.r===d.r&&sq.c===d.c)&&tryHumanMove(d.r,d.c,sq.r,sq.c,{noSlide:true}))return;
-    render();
+    render(d.ghost?{back:{r:d.r,c:d.c,x:e.clientX,y:e.clientY}}:null);
     return;
   }
   if(d.wasSel){G.sel=null;render();}
@@ -1120,9 +1142,9 @@ function scene(){
   if(G.sel)R.legal(st,G.sel.r,G.sel.c).forEach(function(m){hints[m.tr*8+m.tc]=st.board[m.tr][m.tc]||m.enPassant?'cap':'go';});
   if(R.inCheck(st.board,st.turn)){var k=R.findKing(st.board,st.turn);check=k[0]*8+k[1];}
   var flip=isLocal()?G.viewSide==='b':G.human==='b';
-  return {board:st.board,flip:flip,sel:G.sel,hints:hints,lastH:G.lastH,lastA:G.lastA,check:check,coach:G.hint,theme:S.theme};
+  return {board:st.board,flip:flip,sel:G.sel,hints:hints,lastH:G.lastH,lastA:G.lastA,check:check,coach:G.hint,theme:S.theme,fallen:fallenKing()};
 }
-/* anim: {slides:[[r,c,tr,tc],...], burst:[r,c]} */
+/* anim: см. board2d.js */
 function render(anim){
   fitBoard();
   view.draw(scene(),anim);

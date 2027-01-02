@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<!-- Здесь вводят пароль, поэтому чужие скрипты запрещены, а формы не могут уйти по адресу страницы -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://accounts.twentywordsstudio.com http://localhost:8795; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>TWENTY WORDS · ACCOUNT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css?v=1">
+</head>
+<body>
+<div id="sky"></div>
+<div id="shade"></div>
+
+<div class="wrap">
+  <div class="top">
+    <a class="pill back" href="../" id="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="home"></span></a>
+    <select class="lang" id="lang" aria-label="Language"></select>
+  </div>
+
+  <header class="hero">
+    <div class="kicker">TWENTY WORDS</div>
+    <h1 class="h1" data-i18n="title"></h1>
+    <p class="lead" data-i18n="same"></p>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+  <noscript><p class="lead">JavaScript is required for this page.</p></noscript>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="../games/shared/store.js?v=1"></script>
+<script src="../games/shared/i18n.js?v=1"></script>
+<script src="../shared/account.js?v=1"></script>
+<script src="lang.js?v=1"></script>
+<script src="account.js?v=1"></script>
+</body>
+</html>

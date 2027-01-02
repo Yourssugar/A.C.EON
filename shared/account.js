@@ -5,7 +5,10 @@
    TWAccount.call('login', {login, password})   запрос по имени из списка OPS
        ответ: объект службы или {error:'код'}; без сети или сервера {error:'offline'}
    TWAccount.hint()   {nick, avatar} последнего входа в этом браузере или null.
-       Только для показа ника до ответа службы, доступа не даёт. */
+       Только для показа ника до ответа службы, доступа не даёт.
+   TWAccount.button(a)   превращает ссылку в кнопку аккаунта: "аккаунт" для гостя, аватар и ник
+       после входа. Внутри: .acc-pic (значок или аватар), b (заголовок), i (подпись).
+       Гость запросов к службе не делает, проверка входа идёт только при сохранённом hint. */
 (function(){
 'use strict';
 if(window.TWAccount)return;
@@ -13,6 +16,7 @@ if(window.TWAccount)return;
 var LOCAL=location.hostname==='localhost';           // проверка на своём компьютере
 var BASE=LOCAL?'http://localhost:8795':'https://accounts.twentywordsstudio.com';
 var KEY='aceon:account', TIMEOUT=15000;
+var ROOT=new URL('../',document.currentScript.src);
 
 /* device: добавить название браузера, оно видно в списке устройств */
 var OPS={
@@ -72,5 +76,40 @@ function call(op,args){
   }).catch(function(){ return {error:'offline'}; }).then(function(d){ clearTimeout(timer); return d; });
 }
 
-window.TWAccount={call:call,hint:hint};
+/* заголовок и подпись кнопки для гостя, подпись после входа */
+var TEXT={
+  en:['ACCOUNT','SIGN IN OR SIGN UP','MY ACCOUNT'],
+  ru:['АККАУНТ','ВХОД И РЕГИСТРАЦИЯ','МОЙ АККАУНТ'],
+  de:['KONTO','ANMELDEN ODER ERSTELLEN','MEIN KONTO'],
+  fr:['COMPTE','CONNEXION, INSCRIPTION','MON COMPTE'],
+  es:['CUENTA','ACCESO Y REGISTRO','MI CUENTA'],
+  it:['ACCOUNT','ACCESSO E REGISTRAZIONE','IL MIO ACCOUNT'],
+  pl:['KONTO','LOGOWANIE I REJESTRACJA','MOJE KONTO']
+};
+var USER='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="3"/><path d="M2.4 14c.5-3.1 2.7-4.6 5.6-4.6s5.1 1.5 5.6 4.6"/></svg>';
+
+function button(a){
+  a.innerHTML='<span class="acc-pic"></span><span class="acc-t"><b></b><i></i></span>';
+  a.href=new URL('account/',ROOT).href;
+  var pic=a.querySelector('.acc-pic'), name=a.querySelector('b'), sub=a.querySelector('i');
+  function paint(){
+    var h=hint(), x=TEXT[document.documentElement.lang]||TEXT.en;
+    a.classList.toggle('in',!!h);
+    name.textContent=h?h.nick:x[0]; sub.textContent=h?x[2]:x[1];
+    a.title=name.textContent+' / '+sub.textContent;
+    if(!h){ pic.innerHTML=USER; return; }
+    pic.textContent='';
+    if(!/^[a-z-]{1,24}$/.test(h.avatar)){ pic.textContent=h.nick.charAt(0).toUpperCase(); return; }
+    var im=new Image(); im.alt=''; im.src=new URL('account/avatars/'+h.avatar+'.webp',ROOT).href;
+    im.onerror=function(){ im.remove(); pic.textContent=h.nick.charAt(0).toUpperCase(); };
+    pic.appendChild(im);
+  }
+  paint();
+  if(window.I18n)I18n.onChange(paint);
+  /* вход или выход на странице аккаунта, открытой в портале или другой вкладке */
+  window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===null)paint(); });
+  if(hint())call('me').then(paint);
+}
+
+window.TWAccount={call:call,hint:hint,button:button};
 })();

@@ -318,6 +318,11 @@ function boot(){
   var bar=Arcade.topbar('hub.title');
   var back=bar.querySelector('.arc-back');
   if(back){back.href='../';var sp=back.querySelector('[data-i18n]');if(sp){sp.setAttribute('data-i18n','hub.site');}}
+  if(window.TWAccount){
+    var acc=document.createElement('a');acc.className='arc-acc';
+    bar.insertBefore(acc,bar.querySelector('.arc-set'));
+    TWAccount.button(acc);
+  }
   I18n.apply();I18n.onChange(onLang);
   var cb=$('cats');
   C.CATS.forEach(function(c){

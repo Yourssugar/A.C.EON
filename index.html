@@ -113,6 +113,27 @@
     #tw-dl b { display:block; font-weight:400; font-size:9px; letter-spacing:4px; }
     #tw-dl i { display:block; font-style:normal; font-size:7px; letter-spacing:3px; color:#5b9fd0; margin-top:2px; }
     #tw-dl:hover i { color:#4DAFFF; }
+    /* вход в аккаунт: в том же столбце, разметку внутри ставит shared/account.js */
+    #tw-acc {
+      display:inline-flex; align-items:center; gap:9px; margin-top:10px; pointer-events:auto; max-width:210px;
+      font-family:'JetBrains Mono',monospace; text-decoration:none; text-align:left; line-height:1.35;
+      color:#5ff0b0; background:rgba(0,14,12,.86); border:1px solid #17563f; padding:7px 13px 7px 10px;
+      clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+      cursor:var(--cur-p); transition:border-color .2s, box-shadow .2s, color .2s;
+    }
+    #tw-acc:empty { display:none; }
+    #tw-acc:hover { border-color:#4ff0a0; color:#d6ffe9; box-shadow:inset 0 0 14px rgba(79,240,160,.28); }
+    #tw-acc svg { width:15px; height:15px; display:block; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; }
+    #tw-acc .acc-pic { flex:none; font-size:12px; letter-spacing:0; }
+    #tw-acc.in .acc-pic { width:26px; height:26px; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:#123f33; }
+    #tw-acc img { width:100%; height:100%; display:block; object-fit:cover; }
+    #tw-acc .acc-t { min-width:0; }
+    #tw-acc b { display:block; font-weight:400; font-size:9px; letter-spacing:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    #tw-acc.in b { font-size:11px; letter-spacing:1px; }
+    #tw-acc i { display:block; font-style:normal; font-size:7px; letter-spacing:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#4fa98a; margin-top:2px; }
+    #tw-acc:hover i { color:#4ff0a0; }
+    /* узкий экран: справа вверху она легла бы на логотип, поэтому встаёт слева внизу в ряд с музыкой */
+    @media (max-width:1320px){ #tw-acc { position:fixed; left:12px; bottom:30px; margin:0; max-width:calc(100vw - 180px); height:36px; padding:0 10px 0 8px; } #tw-acc i { letter-spacing:1px; } }
     /* лаунчер только для Windows: на телефонах и планшетах кнопку не показываем */
     @media (pointer:coarse){ #tw-dl { display:none; } }
     #hud-l { position:fixed; top:14px; left:18px; z-index:50; font-size:9px; letter-spacing:3px; line-height:2.1; color:#8193c8; pointer-events:none; transition:opacity .6s; }
@@ -503,6 +524,7 @@
   <div class="hg"  id="ns1">OBSERVING</div>
   <div class="hg"  id="nc1">SIG: 01</div>
   <div class="hgg" id="ut1">UP: 00:00:00</div>
+  <div><a id="tw-acc" href="account/"></a></div>
   <a id="tw-dl" href="https://github.com/Yourssugar/twenty-words-launcher/releases/latest/download/Twenty-Words-Launcher-Setup.exe" title="Twenty Words Launcher: games and books of the studio. Windows 10/11, free.">
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v8.4M4.4 6.8 8 10.4l3.6-3.6M2.6 13.6h10.8"/></svg>
     <span><b>TW LAUNCHER</b><i>DOWNLOAD &middot; WINDOWS</i></span>
@@ -600,6 +622,7 @@
 <script src="home/lang.js?v=3"></script>
 <!-- память о посетителе (только этот браузер) и правила, что узел скажет вернувшемуся -->
 <script src="shared/trace.js?v=1"></script>
+<script src="shared/account.js?v=1"></script>
 <script src="home/watch.js?v=1"></script>
 <script>
 (function(){
@@ -2075,7 +2098,7 @@
   function portalTrack(){
     if(!TR||!portalFrame)return;
     var href; try{ href=portalFrame.contentWindow.location.href; }catch(e){ return; }
-    var id=TR.idFromUrl(href); if(!id||id==='home')return;
+    var id=TR.idFromUrl(href); if(!id||id==='home'||id==='account')return;   /* аккаунт не раздел: узел о нём не говорит */
     if(ptrack&&ptrack.id===id)return;
     portalFlush();
     TR.visit(id,href);
@@ -2737,6 +2760,13 @@
     if(reduceMotion)return;
     e.preventDefault();
     goVortex(btnCore.getAttribute('href'),T('warp.core'));
+  });
+  var btnAcc=document.getElementById('tw-acc');
+  if(window.TWAccount)TWAccount.button(btnAcc);
+  btnAcc.addEventListener('click',function(e){
+    if(reduceMotion||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    goVortex(btnAcc.href,T('warp.info'));
   });
 
   /* HUD / часы */

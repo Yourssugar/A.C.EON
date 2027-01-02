@@ -402,6 +402,12 @@ function boot(){
   });
 }
 
+/* пришли из ARCADE: "назад" ведёт туда же */
+if(/\/games\/(index\.html)?$/.test(document.referrer.split(/[?#]/)[0])&&document.referrer.indexOf(location.origin)===0){
+  var backLink=document.getElementById('back');
+  backLink.setAttribute('href','../games/'); backLink.querySelector('span').dataset.i18n='youngBack';
+}
+
 var sel=document.getElementById('lang');
 I18n.langs.forEach(function(l){ sel.appendChild(el('option',{value:l.code,text:l.name})); });
 sel.value=I18n.lang;
